@@ -413,11 +413,12 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
 def render_legal_page(legal_template: str, site: dict, t: dict, page_key: str, site_url: str) -> str:
     lang = t["lang"]
     default_lang = site.get("defaultLang", "he")
-    asset_prefix = "./" if lang == default_lang else "../"
+    # Legal pages live inside /<page_key>/index.html or /<lang>/<page_key>/index.html
+    asset_prefix = "../" if lang == default_lang else "../../"
     brand_name = site["names"].get(lang, site["names"]["he"])
     brand = site["brand"]
     page = t["legal"][page_key]
-    canonical_url = f"{site_url}{route_path(lang, default_lang)}{page_key}.html"
+    canonical_url = f"{site_url}{route_path(lang, default_lang)}{page_key}/"
 
     body_parts = []
     for sec in page.get("sections", []):
@@ -530,7 +531,9 @@ def main() -> None:
         (out_dir / "index.html").write_text(rendered, encoding="utf-8")
         for page_key in ("accessibility", "privacy", "terms"):
             legal_html = render_legal_page(legal_template, site, all_langs[lang], page_key, site_url)
-            (out_dir / f"{page_key}.html").write_text(legal_html, encoding="utf-8")
+            legal_dir = out_dir / page_key
+            legal_dir.mkdir(parents=True, exist_ok=True)
+            (legal_dir / "index.html").write_text(legal_html, encoding="utf-8")
 
     # Write SEO files
     (DIST_DIR / "sitemap.xml").write_text(build_sitemap(site_url, default_lang), encoding="utf-8")

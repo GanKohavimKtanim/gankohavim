@@ -217,7 +217,7 @@
     "successMessage": "We'll be in touch soon to set up a visit at the kindergarten.",
     "errorMessage": "Something went wrong sending the form. Feel free to message us on WhatsApp or call directly.",
     "demoNotice": "Test mode active (connect your Google Sheets URL in content/site.json).",
-    "consentHtml": "I have read and agree to the <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Terms of Use</a> and <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>, and voluntarily submit my details so you can contact me.",
+    "consentHtml": "I have read and agree to the <a href=\"terms/\" target=\"_blank\" rel=\"noopener\">Terms of Use</a> and <a href=\"privacy/\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>, and voluntarily submit my details so you can contact me.",
     "privacyNote": "Providing your details is completely voluntary. They are used only to contact you about the kindergarten and are never shared."
   },
   "location": {

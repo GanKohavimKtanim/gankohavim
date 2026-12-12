@@ -217,7 +217,7 @@
     "successMessage": "נחזור אליכם בהקדם לתיאום ביקור בגן.",
     "errorMessage": "משהו השתבש בשליחה. אפשר תמיד לכתוב לנו בוואטסאפ או להתקשר.",
     "demoNotice": "מצב בדיקה פעיל (חברו את קישור ה-Google Sheets ב-content/site.json).",
-    "consentHtml": "אני מאשר/ת שקראתי את <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">תנאי השימוש</a> ואת <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">מדיניות הפרטיות</a>, ומסכים/ה למסירת הפרטים מרצוני החופשי לצורך יצירת קשר בלבד.",
+    "consentHtml": "אני מאשר/ת שקראתי את <a href=\"terms/\" target=\"_blank\" rel=\"noopener\">תנאי השימוש</a> ואת <a href=\"privacy/\" target=\"_blank\" rel=\"noopener\">מדיניות הפרטיות</a>, ומסכים/ה למסירת הפרטים מרצוני החופשי לצורך יצירת קשר בלבד.",
     "privacyNote": "אין חובה חוקית למסור את הפרטים. המידע משמש ליצירת קשר לגבי הגן בלבד ולא מועבר לצד שלישי."
   },
   "location": {
