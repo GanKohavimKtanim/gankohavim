@@ -294,7 +294,9 @@
     "errorMessage": "We couldn't send the form. You can send the same details on WhatsApp in one tap:",
     "errorRequired": "Please fill in this field.",
     "errorConsent": "Please tick the consent box to send your details.",
-    "errorPhone": "Please enter a valid phone number (9 to 15 digits).",
+    "errorName": "Please enter a valid name (at least 2 letters).",
+    "errorAge": "Please enter your child's age (e.g. 1 year 4 months).",
+    "errorPhone": "Please enter a valid Israeli phone number (e.g. 050-123-4567 or +972-50-123-4567).",
     "requiredNote": "Fields marked with * are required.",
     "consentHtml": "I agree that Little Stars Kindergarten may contact me about the kindergarten using the details I have provided, and I have read the <a href=\"privacy/\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>.",
     "privacyNote": {

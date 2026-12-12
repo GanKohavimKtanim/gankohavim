@@ -253,17 +253,17 @@
               <div class="form-grid">
                 <div class="field">
                   <label for="parentName">שם ההורה <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="parentName" name="parentName" required placeholder="לדוגמה: שרה כהן" autocomplete="name" />
+                  <input type="text" id="parentName" name="parentName" required maxlength="100" placeholder="לדוגמה: שרה כהן" autocomplete="name" />
                 </div>
 
                 <div class="field">
                   <label for="phone">מספר טלפון <span class="req" aria-hidden="true">*</span></label>
-                  <input type="tel" id="phone" name="phone" required placeholder="050-000-0000" autocomplete="tel" dir="ltr" />
+                  <input type="tel" id="phone" name="phone" required maxlength="20" inputmode="tel" placeholder="050-000-0000" autocomplete="tel" dir="ltr" />
                 </div>
 
                 <div class="field">
                   <label for="childAge">גיל הילד/ה <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="childAge" name="childAge" required placeholder="לדוגמה: שנה ו-4 חודשים" />
+                  <input type="text" id="childAge" name="childAge" required maxlength="50" placeholder="לדוגמה: שנה ו-4 חודשים" />
                 </div>
 
                 <div class="field">
@@ -285,7 +285,7 @@
 
                 <div class="field field-full">
                   <label for="notes">הערות או שאלות (אופציונלי)</label>
-                  <textarea id="notes" name="notes" rows="2" placeholder="מתי נוח שנדבר, או כל שאלה שתרצו לשאול..." aria-describedby="notes-hint"></textarea>
+                  <textarea id="notes" name="notes" rows="2" maxlength="1000" placeholder="מתי נוח שנדבר, או כל שאלה שתרצו לשאול..." aria-describedby="notes-hint"></textarea>
                   <small class="field-hint" id="notes-hint">נא לא לכתוב כאן פרטים רפואיים או מידע רגיש אחר.</small>
                 </div>
 
@@ -678,7 +678,7 @@
   </div>
 
   <script type="application/json" id="reg-data">{"openDate": "2027-01-01", "badge": {"before": "ההרשמה לשנת הלימודים 2027-2028 נפתחת ב-1.1", "tomorrow": "ההרשמה לשנת הלימודים 2027-2028 נפתחת מחר!", "days": {"two": "ההרשמה לשנת הלימודים 2027-2028 נפתחת בעוד יומיים", "other": "ההרשמה לשנת הלימודים 2027-2028 נפתחת בעוד {n} ימים"}, "open": "ההרשמה לשנת הלימודים 2027-2028 פתוחה!"}, "pill": {"before": "הרשמה ל-2027-2028 | נפתחת ב-1.1", "tomorrow": "הרשמה ל-2027-2028 | נפתחת מחר!", "days": {"two": "הרשמה ל-2027-2028 | נפתחת בעוד יומיים", "other": "הרשמה ל-2027-2028 | נפתחת בעוד {n} ימים"}, "open": "ההרשמה ל-2027-2028 פתוחה!"}}</script>
-  <script type="application/json" id="ui-strings">{"close": "סגירה", "lightboxLabel": "תצוגה מוגדלת", "openLarger": "לצפייה בגדול", "errorRequired": "נא למלא את השדה הזה.", "errorConsent": "נא לסמן את תיבת ההסכמה כדי לשלוח את הפרטים.", "errorPhone": "נא להזין מספר טלפון תקין (9 עד 15 ספרות).", "holidayPast": "(הסתיים)", "holidayNext": "(החופשה הבאה)"}</script>
+  <script type="application/json" id="ui-strings">{"close": "סגירה", "lightboxLabel": "תצוגה מוגדלת", "openLarger": "לצפייה בגדול", "errorRequired": "נא למלא את השדה הזה.", "errorConsent": "נא לסמן את תיבת ההסכמה כדי לשלוח את הפרטים.", "errorName": "נא להזין שם תקין (לפחות 2 אותיות).", "errorAge": "נא להזין את גיל הילד/ה (לדוגמה: שנה ו-4 חודשים).", "errorPhone": "נא להזין מספר טלפון ישראלי תקין (לדוגמה: 050-123-4567 או +972-50-123-4567).", "holidayPast": "(הסתיים)", "holidayNext": "(החופשה הבאה)"}</script>
   <script src="./main.js" defer></script>
 </body>
 </html>

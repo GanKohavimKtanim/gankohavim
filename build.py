@@ -465,6 +465,8 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
             "openLarger": t["a11y"]["openLarger"],
             "errorRequired": t["form"]["errorRequired"],
             "errorConsent": t["form"]["errorConsent"],
+            "errorName": t["form"]["errorName"],
+            "errorAge": t["form"]["errorAge"],
             "errorPhone": t["form"]["errorPhone"],
             "holidayPast": t["a11y"]["holidayPast"],
             "holidayNext": t["a11y"]["holidayNext"],

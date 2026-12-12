@@ -253,17 +253,17 @@
               <div class="form-grid">
                 <div class="field">
                   <label for="parentName">Имя родителя <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="parentName" name="parentName" required placeholder="Например: Анна Иванова" autocomplete="name" />
+                  <input type="text" id="parentName" name="parentName" required maxlength="100" placeholder="Например: Анна Иванова" autocomplete="name" />
                 </div>
 
                 <div class="field">
                   <label for="phone">Номер телефона <span class="req" aria-hidden="true">*</span></label>
-                  <input type="tel" id="phone" name="phone" required placeholder="050-000-0000" autocomplete="tel" dir="ltr" />
+                  <input type="tel" id="phone" name="phone" required maxlength="20" inputmode="tel" placeholder="050-000-0000" autocomplete="tel" dir="ltr" />
                 </div>
 
                 <div class="field">
                   <label for="childAge">Возраст ребёнка <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="childAge" name="childAge" required placeholder="Например: 1 год 4 месяца" />
+                  <input type="text" id="childAge" name="childAge" required maxlength="50" placeholder="Например: 1 год 4 месяца" />
                 </div>
 
                 <div class="field">
@@ -285,7 +285,7 @@
 
                 <div class="field field-full">
                   <label for="notes">Комментарий или вопросы (необязательно)</label>
-                  <textarea id="notes" name="notes" rows="2" placeholder="Когда удобно поговорить, или любой ваш вопрос..." aria-describedby="notes-hint"></textarea>
+                  <textarea id="notes" name="notes" rows="2" maxlength="1000" placeholder="Когда удобно поговорить, или любой ваш вопрос..." aria-describedby="notes-hint"></textarea>
                   <small class="field-hint" id="notes-hint">Пожалуйста, не указывайте здесь медицинские или другие конфиденциальные сведения.</small>
                 </div>
 
@@ -678,7 +678,7 @@
   </div>
 
   <script type="application/json" id="reg-data">{"openDate": "2027-01-01", "badge": {"before": "Запись на 2027-2028 учебный год открывается 1 января", "tomorrow": "Запись на 2027-2028 учебный год открывается завтра!", "days": {"one": "Запись на 2027-2028 учебный год откроется через {n} день", "few": "Запись на 2027-2028 учебный год откроется через {n} дня", "many": "Запись на 2027-2028 учебный год откроется через {n} дней", "other": "Запись на 2027-2028 учебный год откроется через {n} дня"}, "open": "Запись на 2027-2028 учебный год открыта!"}, "pill": {"before": "2027-2028 учебный год | Открытие 1 января", "tomorrow": "2027-2028 учебный год | Открытие завтра!", "days": {"one": "2027-2028 учебный год | Через {n} день", "few": "2027-2028 учебный год | Через {n} дня", "many": "2027-2028 учебный год | Через {n} дней", "other": "2027-2028 учебный год | Через {n} дня"}, "open": "Запись на 2027-2028 открыта!"}}</script>
-  <script type="application/json" id="ui-strings">{"close": "Закрыть", "lightboxLabel": "Увеличенный просмотр", "openLarger": "Открыть крупнее", "errorRequired": "Пожалуйста, заполните это поле.", "errorConsent": "Пожалуйста, отметьте согласие, чтобы отправить заявку.", "errorPhone": "Пожалуйста, введите правильный номер телефона (от 9 до 15 цифр).", "holidayPast": "(прошло)", "holidayNext": "(следующий)"}</script>
+  <script type="application/json" id="ui-strings">{"close": "Закрыть", "lightboxLabel": "Увеличенный просмотр", "openLarger": "Открыть крупнее", "errorRequired": "Пожалуйста, заполните это поле.", "errorConsent": "Пожалуйста, отметьте согласие, чтобы отправить заявку.", "errorName": "Пожалуйста, введите корректное имя (минимум 2 буквы).", "errorAge": "Пожалуйста, укажите возраст ребёнка (например: 1 год 4 месяца).", "errorPhone": "Пожалуйста, введите корректный израильский номер телефона (например: 050-123-4567 или +972-50-123-4567).", "holidayPast": "(прошло)", "holidayNext": "(следующий)"}</script>
   <script src="../main.js" defer></script>
 </body>
 </html>

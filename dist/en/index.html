@@ -253,17 +253,17 @@
               <div class="form-grid">
                 <div class="field">
                   <label for="parentName">Parent&#x27;s Name <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="parentName" name="parentName" required placeholder="e.g. Sarah Cohen" autocomplete="name" />
+                  <input type="text" id="parentName" name="parentName" required maxlength="100" placeholder="e.g. Sarah Cohen" autocomplete="name" />
                 </div>
 
                 <div class="field">
                   <label for="phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
-                  <input type="tel" id="phone" name="phone" required placeholder="050-000-0000" autocomplete="tel" dir="ltr" />
+                  <input type="tel" id="phone" name="phone" required maxlength="20" inputmode="tel" placeholder="050-000-0000" autocomplete="tel" dir="ltr" />
                 </div>
 
                 <div class="field">
                   <label for="childAge">Child&#x27;s Age <span class="req" aria-hidden="true">*</span></label>
-                  <input type="text" id="childAge" name="childAge" required placeholder="e.g. 1 year 4 months" />
+                  <input type="text" id="childAge" name="childAge" required maxlength="50" placeholder="e.g. 1 year 4 months" />
                 </div>
 
                 <div class="field">
@@ -285,7 +285,7 @@
 
                 <div class="field field-full">
                   <label for="notes">Notes or Questions (Optional)</label>
-                  <textarea id="notes" name="notes" rows="2" placeholder="Best time to call, or anything you&#x27;d like to ask..." aria-describedby="notes-hint"></textarea>
+                  <textarea id="notes" name="notes" rows="2" maxlength="1000" placeholder="Best time to call, or anything you&#x27;d like to ask..." aria-describedby="notes-hint"></textarea>
                   <small class="field-hint" id="notes-hint">Please don&#x27;t include medical or other sensitive details.</small>
                 </div>
 
@@ -678,7 +678,7 @@
   </div>
 
   <script type="application/json" id="reg-data">{"openDate": "2027-01-01", "badge": {"before": "2027-2028 School Year Registration Opens January 1", "tomorrow": "2027-2028 School Year Registration Opens Tomorrow!", "days": {"other": "2027-2028 School Year Registration Opens in {n} Days"}, "open": "2027-2028 School Year Registration Is Open!"}, "pill": {"before": "2027-2028 School Year | Opens Jan 1", "tomorrow": "2027-2028 School Year | Opens Tomorrow!", "days": {"other": "2027-2028 School Year | Opens in {n} Days"}, "open": "2027-2028 Registration Is Open!"}}</script>
-  <script type="application/json" id="ui-strings">{"close": "Close", "lightboxLabel": "Enlarged view", "openLarger": "View larger", "errorRequired": "Please fill in this field.", "errorConsent": "Please tick the consent box to send your details.", "errorPhone": "Please enter a valid phone number (9 to 15 digits).", "holidayPast": "(past)", "holidayNext": "(next)"}</script>
+  <script type="application/json" id="ui-strings">{"close": "Close", "lightboxLabel": "Enlarged view", "openLarger": "View larger", "errorRequired": "Please fill in this field.", "errorConsent": "Please tick the consent box to send your details.", "errorName": "Please enter a valid name (at least 2 letters).", "errorAge": "Please enter your child's age (e.g. 1 year 4 months).", "errorPhone": "Please enter a valid Israeli phone number (e.g. 050-123-4567 or +972-50-123-4567).", "holidayPast": "(past)", "holidayNext": "(next)"}</script>
   <script src="../main.js" defer></script>
 </body>
 </html>

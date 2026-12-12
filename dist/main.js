@@ -580,7 +580,7 @@
   const statusEl = document.getElementById("form-status");
   const submitBtn = document.getElementById("form-submit-btn");
   const errorWaBtn = document.getElementById("form-error-wa");
-  const SUBMIT_TIMEOUT_MS = 15000;
+  const SUBMIT_TIMEOUT_MS = 20000;
 
   function fieldLabel(el) {
     const label =
@@ -679,13 +679,33 @@
     return el.required || el.getAttribute("aria-required") === "true";
   }
 
+  function isValidIsraeliPhone(raw) {
+    // Reject letters or unexpected symbols; allow digits, spaces, -, (), ., optional leading +
+    if (!/^\+?[\d\s\-().]+$/.test(raw)) return false;
+    let normalized = raw.replace(/[\s\-().]/g, "");
+    if (normalized.startsWith("+972")) {
+      normalized = "0" + normalized.slice(4);
+    } else if (normalized.startsWith("972") && (normalized.length === 11 || normalized.length === 12)) {
+      normalized = "0" + normalized.slice(3);
+    }
+    // Israeli mobile (05X-XXXXXXX), VoIP/07X (07X-XXXXXXX), or landline (02/03/04/08/09-XXXXXXX)
+    return /^05[0-9]\d{7}$/.test(normalized) || /^07[1-9]\d{7}$/.test(normalized) || /^0[23489]\d{7}$/.test(normalized);
+  }
+
   function errorFor(el) {
     if (el.type === "checkbox") return isRequired(el) && !el.checked ? UI.errorConsent || "" : "";
     const value = el.value.trim();
     if (el.required && !value) return UI.errorRequired || "";
+    if (el.name === "parentName" && value) {
+      // Must contain at least 2 Hebrew, Latin, or Cyrillic letters and no digits
+      const letters = value.match(/[A-Za-z\u0590-\u05FF\u0400-\u04FF]/g) || [];
+      if (letters.length < 2 || /\d/.test(value)) return UI.errorName || UI.errorRequired || "";
+    }
     if (el.type === "tel" && value) {
-      const digits = value.replace(/\D/g, "").length;
-      if (digits < 9 || digits > 15) return UI.errorPhone || "";
+      if (!isValidIsraeliPhone(value)) return UI.errorPhone || "";
+    }
+    if (el.name === "childAge" && value) {
+      if (!/[A-Za-z0-9\u0590-\u05FF\u0400-\u04FF]/.test(value)) return UI.errorAge || UI.errorRequired || "";
     }
     return "";
   }
@@ -774,24 +794,43 @@
       submitBtn.disabled = true;
       submitBtn.textContent = form.dataset.submitting || "...";
 
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
+      // Apps Script containers can cold-start or drop a transient 302 on the
+      // very first hit. One automatic retry is safe because the script
+      // deduplicates identical payloads for 10 minutes via SHA-256 fingerprint.
+      async function postOnce() {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
+        try {
+          // text/plain keeps this a "simple" CORS request (no preflight), which
+          // Apps Script web apps answer with a readable JSON body.
+          const res = await fetch(endpoint, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            signal: controller.signal,
+          });
+          const data = await res.json();
+          if (!data || data.ok !== true) throw new Error((data && data.error) || "not ok");
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       try {
-        // text/plain keeps this a "simple" CORS request (no preflight), which
-        // Apps Script web apps answer with a readable JSON body.
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload),
-          signal: controller.signal,
-        });
-        const data = await res.json();
-        if (!data || data.ok !== true) throw new Error((data && data.error) || "not ok");
+        try {
+          await postOnce();
+        } catch (firstErr) {
+          // Do not retry explicit server rejections like rate_limited or invalid.
+          if (firstErr && (firstErr.message === "rate_limited" || firstErr.message === "invalid")) {
+            throw firstErr;
+          }
+          await new Promise((r) => setTimeout(r, 600));
+          await postOnce();
+        }
         showSuccess(false);
       } catch (err) {
         showError(waUrl);
-      } finally {
-        clearTimeout(timer);
       }
     });
   }
