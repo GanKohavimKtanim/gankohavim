@@ -191,6 +191,25 @@
     });
   });
 
+  // 3c. Mobile Weekly Menu Day Tabs
+  const menuTabs = document.querySelectorAll(".menu-day-tab");
+  const menuPanels = document.querySelectorAll(".menu-day-panel");
+  if (menuTabs.length && menuPanels.length) {
+    menuTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-day-index");
+        menuTabs.forEach((t) => {
+          const isActive = t.getAttribute("data-day-index") === target;
+          t.classList.toggle("active", isActive);
+          t.setAttribute("aria-selected", String(isActive));
+        });
+        menuPanels.forEach((p) => {
+          p.hidden = p.getAttribute("data-day-panel") !== target;
+        });
+      });
+    });
+  }
+
   // 4. Lead Form -> Google Sheets (Google Apps Script Web App)
   const form = document.getElementById("lead-form");
   const formSuccess = document.getElementById("form-success");

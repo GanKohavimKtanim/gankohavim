@@ -12,6 +12,7 @@
   "nav": {
     "about": "About",
     "schedule": "Daily Routine",
+    "menu": "Menu",
     "gallery": "Gallery",
     "reviews": "Reviews",
     "location": "Location & Hours",
@@ -101,6 +102,53 @@
       { "time": "12:00 - 13:00", "title": "Warm Home-Cooked Lunch", "desc": "Freshly cooked lunch served warm." },
       { "time": "13:00 - 15:00", "title": "Nap Time", "desc": "Quiet, cozy rest for each group." },
       { "time": "15:00 - 16:30", "title": "Afternoon Snack & Pickup", "desc": "Light snack, story time, and play until parents arrive." }
+    ]
+  },
+  "menu": {
+    "eyebrow": "Weekly Menu",
+    "title": "Little Stars Weekly Meal Menu",
+    "subtitle": "Fresh kosher meals cooked daily in our kitchen by our private cook.",
+    "meals": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "snack": "Afternoon Snack"
+    },
+    "days": [
+      {
+        "name": "Sunday",
+        "short": "Sun",
+        "breakfast": ["Cut vegetables or salad", "Bread", "Tahini", "White cheese", "Omelette", "Yellow cheese"],
+        "lunch": ["Chicken patties", "Rice", "Lentils in sauce"],
+        "snack": ["Sandwich", "Fresh fruit"]
+      },
+      {
+        "name": "Monday",
+        "short": "Mon",
+        "breakfast": ["Cut vegetables or salad", "Bread", "Tahini", "Cottage cheese", "Tuna / sardines", "Olives"],
+        "lunch": ["Beef bolognese", "Pasta", "Carrots in sauce"],
+        "snack": ["Sandwich", "Fresh fruit"]
+      },
+      {
+        "name": "Tuesday",
+        "short": "Tue",
+        "breakfast": ["Cut vegetables or salad", "Bread", "Tahini", "White cheese", "Hard-boiled egg", "Yellow cheese"],
+        "lunch": ["Chicken (quarters)", "Couscous", "Soup", "Vegetables"],
+        "snack": ["Sandwich", "Fresh fruit"]
+      },
+      {
+        "name": "Wednesday",
+        "short": "Wed",
+        "breakfast": ["Cut vegetables or salad", "Bread", "Tahini", "Cottage cheese", "Tuna / sardines", "Olives"],
+        "lunch": ["Turkey patties", "Israeli couscous (ptitim)", "Green beans"],
+        "snack": ["Sandwich", "Fresh fruit"]
+      },
+      {
+        "name": "Thursday",
+        "short": "Thu",
+        "breakfast": ["Cut vegetables or salad", "Bread", "Tahini", "White cheese", "Omelette"],
+        "lunch": ["Oven-baked chicken schnitzel", "Rice", "Green peas"],
+        "snack": ["Sandwich", "Fresh fruit"]
+      }
     ]
   },
   "gallery": {

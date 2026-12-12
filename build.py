@@ -191,6 +191,58 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         for idx, item in enumerate(t["schedule"]["items"])
     )
 
+    # Weekly Menu (Desktop 5-day table + Mobile day tabs)
+    menu = t.get("menu", {})
+    menu_days = menu.get("days", [])
+    meals_meta = menu.get("meals", {})
+
+    day_headers_html = "".join(f'<th scope="col">{esc(d["name"])}</th>' for d in menu_days)
+
+    def meal_row_html(meal_key: str, meal_label: str) -> str:
+        cells = []
+        for d in menu_days:
+            items = "".join(f"<li>{esc(x)}</li>" for x in d.get(meal_key, []))
+            cells.append(f'<td><ul class="menu-cell-list">{items}</ul></td>')
+        return f'<tr><th scope="row" class="menu-meal-col">{esc(meal_label)}</th>{"".join(cells)}</tr>'
+
+    menu_table_html = (
+        '<table class="menu-table">'
+        f'<thead><tr><th scope="col" class="menu-corner"></th>{day_headers_html}</tr></thead>'
+        "<tbody>"
+        + meal_row_html("breakfast", meals_meta.get("breakfast", ""))
+        + meal_row_html("lunch", meals_meta.get("lunch", ""))
+        + meal_row_html("snack", meals_meta.get("snack", ""))
+        + "</tbody></table>"
+    )
+
+    menu_tabs_html = "".join(
+        f'<button type="button" class="menu-day-tab{" active" if i == 0 else ""}" '
+        f'role="tab" aria-selected="{"true" if i == 0 else "false"}" data-day-index="{i}">'
+        f'{esc(d["short"])}</button>'
+        for i, d in enumerate(menu_days)
+    )
+
+    menu_panels_html = []
+    for i, d in enumerate(menu_days):
+        hidden_attr = "" if i == 0 else " hidden"
+        b_items = "".join(f"<li>{esc(x)}</li>" for x in d.get("breakfast", []))
+        l_items = "".join(f"<li>{esc(x)}</li>" for x in d.get("lunch", []))
+        s_items = "".join(f"<li>{esc(x)}</li>" for x in d.get("snack", []))
+        menu_panels_html.append(
+            f'<div class="menu-day-panel" role="tabpanel" data-day-panel="{i}"{hidden_attr}>'
+            f'<h3 class="menu-mobile-day-title">{esc(d["name"])}</h3>'
+            f'<div class="menu-mobile-meal"><h4>{esc(meals_meta.get("breakfast", ""))}</h4><ul>{b_items}</ul></div>'
+            f'<div class="menu-mobile-meal"><h4>{esc(meals_meta.get("lunch", ""))}</h4><ul>{l_items}</ul></div>'
+            f'<div class="menu-mobile-meal"><h4>{esc(meals_meta.get("snack", ""))}</h4><ul>{s_items}</ul></div>'
+            f"</div>"
+        )
+    menu_mobile_html = (
+        f'<div class="menu-mobile">'
+        f'<div class="menu-day-tabs" role="tablist">{menu_tabs_html}</div>'
+        f'{"".join(menu_panels_html)}'
+        f"</div>"
+    )
+
     # Gallery
     captions = t["gallery"]["captions"]
     gallery_html = "\n          ".join(
@@ -256,6 +308,7 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{json_ld}}": build_json_ld(site, t, canonical_url, site_url),
         "{{nav_about}}": esc(t["nav"]["about"]),
         "{{nav_schedule}}": esc(t["nav"]["schedule"]),
+        "{{nav_menu}}": esc(t["nav"].get("menu", "")),
         "{{nav_gallery}}": esc(t["nav"]["gallery"]),
         "{{nav_reviews}}": esc(t["nav"]["reviews"]),
         "{{nav_location}}": esc(t["nav"]["location"]),
@@ -280,6 +333,11 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{schedule_title}}": esc(t["schedule"]["title"]),
         "{{schedule_subtitle}}": esc(t["schedule"]["subtitle"]),
         "{{schedule_items_html}}": schedule_html,
+        "{{menu_eyebrow}}": esc(menu.get("eyebrow", "")),
+        "{{menu_title}}": esc(menu.get("title", "")),
+        "{{menu_subtitle}}": esc(menu.get("subtitle", "")),
+        "{{menu_table_html}}": menu_table_html,
+        "{{menu_mobile_html}}": menu_mobile_html,
         "{{gallery_eyebrow}}": esc(t["gallery"]["eyebrow"]),
         "{{gallery_title}}": esc(t["gallery"]["title"]),
         "{{gallery_subtitle}}": esc(t["gallery"]["subtitle"]),

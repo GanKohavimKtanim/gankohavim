@@ -924,6 +924,161 @@ a {
   color: var(--ink-soft);
 }
 
+/* Weekly Meal Menu */
+.menu-header-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  margin: 0 auto 0.45rem;
+}
+
+.menu-desktop {
+  max-width: 1020px;
+  margin-inline: auto;
+  overflow-x: auto;
+}
+
+.menu-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--white);
+  border: 1.5px solid #E3DAC6;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(27, 59, 89, 0.05);
+}
+
+.menu-table th,
+.menu-table td {
+  padding: 0.95rem 0.85rem;
+  vertical-align: top;
+  border-bottom: 1px solid #ECE5D6;
+  border-inline-end: 1px solid #ECE5D6;
+}
+
+.menu-table tr:last-child th,
+.menu-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.menu-table th:last-child,
+.menu-table td:last-child {
+  border-inline-end: 0;
+}
+
+.menu-table thead th {
+  background: #EAF4FA;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 400;
+  text-align: center;
+  padding-block: 0.85rem;
+}
+
+.menu-table thead th.menu-corner {
+  background: #F4F9FC;
+  width: 135px;
+}
+
+.menu-meal-col {
+  background: #F4F9FC;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 400;
+  text-align: center;
+  vertical-align: middle !important;
+  white-space: nowrap;
+}
+
+.menu-cell-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  text-align: center;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+/* Mobile Menu Tabs */
+.menu-mobile {
+  display: none;
+}
+
+.menu-day-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 1.15rem;
+}
+
+.menu-day-tab {
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  min-height: 42px;
+  border-radius: 12px;
+  border: 1.5px solid #E3DAC6;
+  background: var(--white);
+  color: var(--ink-soft);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.menu-day-tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.menu-day-panel {
+  background: var(--white);
+  border: 1.5px solid #E3DAC6;
+  border-radius: 18px;
+  padding: 1.2rem 1.25rem;
+}
+
+.menu-mobile-day-title {
+  margin: 0 0 0.85rem;
+  font-size: 1.2rem;
+  color: var(--ink);
+  text-align: center;
+}
+
+.menu-mobile-meal {
+  padding-block: 0.75rem;
+  border-top: 1px dashed #E3DAC6;
+}
+
+.menu-mobile-meal h4 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--primary-dark);
+}
+
+.menu-mobile-meal ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.menu-mobile-meal li::before {
+  content: "• ";
+  color: #D9A441;
+}
+
 /* Reviews — Open Heartfelt Parent Quotes (No Boxes) */
 .rating-badge {
   display: inline-flex;
@@ -1302,6 +1457,12 @@ a {
   }
   .rhythm-time {
     justify-self: start;
+  }
+  .menu-desktop {
+    display: none;
+  }
+  .menu-mobile {
+    display: block;
   }
   .map-frame,
   .map-frame iframe {

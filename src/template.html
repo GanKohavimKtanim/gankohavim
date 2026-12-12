@@ -69,9 +69,10 @@
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="#gallery">{{nav_gallery}}</a>
         <a href="#about">{{nav_about}}</a>
+        <a href="#gallery">{{nav_gallery}}</a>
         <a href="#schedule">{{nav_schedule}}</a>
+        <a href="#menu">{{nav_menu}}</a>
         <a href="#reviews">{{nav_reviews}}</a>
         <a href="#location">{{nav_location}}</a>
       </nav>
@@ -271,6 +272,29 @@
 
     <!-- Illustrated Section Splitter: Meadow -> Cream -->
     <div class="section-splitter split-sage-to-cream" aria-hidden="true">
+      <img src="{{asset_prefix}}images/splitter.png" alt="" loading="lazy" />
+    </div>
+
+    <!-- Weekly Kosher Meal Menu -->
+    <section id="menu" class="section">
+      <div class="container">
+        <div class="section-header">
+          <img class="menu-header-icon" src="{{asset_prefix}}images/icons/apple.png" alt="" width="44" height="44" loading="lazy" />
+          <span class="section-kicker">{{menu_eyebrow}}</span>
+          <h2>{{menu_title}}</h2>
+          <p class="section-lead">{{menu_subtitle}}</p>
+        </div>
+
+        <div class="menu-desktop">
+          {{menu_table_html}}
+        </div>
+
+        {{menu_mobile_html}}
+      </div>
+    </section>
+
+    <!-- Illustrated Section Splitter: Cream -> Cream -->
+    <div class="section-splitter split-cream" aria-hidden="true">
       <img src="{{asset_prefix}}images/splitter.png" alt="" loading="lazy" />
     </div>
 
