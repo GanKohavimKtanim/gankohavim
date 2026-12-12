@@ -83,7 +83,7 @@ body {
 :lang(ru) h1,
 :lang(ru) h2,
 :lang(ru) h3 {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 h1, h2, h3 {
@@ -189,6 +189,7 @@ a {
 
 .main-nav a {
   text-decoration: none;
+  white-space: nowrap;
   font-size: 0.98rem;
   font-weight: 600;
   color: var(--ink-soft);
@@ -1758,34 +1759,6 @@ html.a11y-readable h3 {
     padding: 0.28rem 0.5rem;
     font-size: 0.78rem;
   }
-  .main-nav {
-    display: none;
-    position: absolute;
-    inset-block-start: 62px;
-    inset-inline: 0;
-    background: var(--cream);
-    border-bottom: 1px solid var(--border-warm);
-    flex-direction: column;
-    padding: 1.15rem;
-    gap: 0.4rem;
-    box-shadow: 0 12px 24px rgba(27, 59, 89, 0.08);
-  }
-  .main-nav a {
-    padding: 0.6rem 0.5rem;
-    width: 100%;
-    text-align: center;
-    font-size: 1.05rem;
-  }
-  .main-nav.open {
-    display: flex;
-  }
-  .menu-toggle {
-    display: flex;
-    min-width: 40px;
-    min-height: 40px;
-    align-items: center;
-    justify-content: center;
-  }
   .hero {
     padding-block: 1rem 2rem;
   }
@@ -2082,5 +2055,61 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   .theme-toggle {
     width: 36px;
     height: 36px;
+  }
+}
+
+/* Collapse the main nav into the hamburger menu before the header row gets crowded
+   (7 links + brand + language pills + theme toggle). */
+@media (max-width: 1180px) {
+  .main-nav {
+    display: none;
+    position: absolute;
+    inset-block-start: 62px;
+    inset-inline: 0;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border-warm);
+    flex-direction: column;
+    padding: 1.15rem;
+    gap: 0.4rem;
+    box-shadow: 0 12px 24px rgba(27, 59, 89, 0.08);
+  }
+  .main-nav a {
+    padding: 0.6rem 0.5rem;
+    width: 100%;
+    text-align: center;
+    font-size: 1.05rem;
+  }
+  .main-nav.open {
+    display: flex;
+  }
+  .menu-toggle {
+    display: flex;
+    min-width: 40px;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 721px) {
+  .brand-name {
+    white-space: nowrap;
+  }
+}
+
+/* Desktop header: the brand keeps its natural width; the nav tightens instead. */
+@media (min-width: 1181px) {
+  .brand {
+    flex: none;
+  }
+}
+
+@media (min-width: 1181px) and (max-width: 1400px) {
+  .main-nav {
+    gap: 1.05rem;
+  }
+
+  .main-nav a {
+    font-size: 0.93rem;
   }
 }
