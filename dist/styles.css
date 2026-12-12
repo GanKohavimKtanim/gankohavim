@@ -1314,10 +1314,27 @@ a {
   transform: scale(1.06);
 }
 
-/* Skip to Content Link (Keyboard Accessibility IS 5568) */
+/* Skip to Content Link (Screen-reader / Keyboard Tab ONLY — invisible during normal browsing) */
 .skip-link {
   position: absolute;
-  inset-block-start: -100px;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  inset-block-start: 12px;
   inset-inline-start: 16px;
   z-index: 200;
   background: var(--ink);
@@ -1328,8 +1345,17 @@ a {
   text-decoration: none;
 }
 
-.skip-link:focus {
-  inset-block-start: 12px;
+.legal-back-link {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.legal-back-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 :focus-visible {
