@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://example-kindergarten.co.il/sitemap.xml
+Sitemap: https://gonkohavim.com/sitemap.xml

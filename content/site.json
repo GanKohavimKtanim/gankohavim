@@ -1,5 +1,5 @@
 {
-  "siteUrl": "https://example-kindergarten.co.il",
+  "siteUrl": "https://gonkohavim.com",
   "defaultLang": "he",
   "registrationOpenDate": "2027-01-01",
   "brand": {
@@ -48,7 +48,7 @@
   "images": {
     "logo": "images/logo.png",
     "hero": "images/banner.jpg",
-    "ogImage": "images/banner.jpg",
+    "ogImage": "images/og-banner.jpg",
     "gallery": [
       {
         "src": "images/gallery-playroom.svg",
