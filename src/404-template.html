@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  <meta charset="UTF-8" />
+  <!-- CSP: build.py fills in the policy plus sha256 hashes of the inline script and style blocks -->
+  <meta http-equiv="Content-Security-Policy" content="{{csp}}" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script>
+    /* Apply the saved or system theme before first paint (no light flash in dark mode). */
+    (function () {
+      try {
+        var t = localStorage.getItem("kg_theme");
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{page_title}} | {{brand_name}}</title>
+  <meta name="robots" content="noindex" />
+  <!-- Served for any missing path, so every URL here is root-absolute. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&family=Varela+Round&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="/{{logo_src}}" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    :root {
+      --primary: {{color_primary}};
+      --primary-dark: {{color_primary_dark}};
+      --primary-text: {{color_primary_text}};
+      --primary-text-hover: {{color_primary_text_hover}};
+      --ink: {{color_secondary}};
+      --honey: {{color_accent}};
+      --sage: {{color_sage}};
+      --cream: {{color_bg_warm}};
+      --sky: {{color_bg_soft}};
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="{{brand_name}}">
+        <img src="/{{logo_src}}" alt="{{brand_name}}" class="brand-logo" width="44" height="44" />
+        <span class="brand-name">{{brand_short}}</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" class="legal-main">
+    <div class="container legal-container">
+      <div class="legal-body">
+        {{not_found_blocks_html}}
+      </div>
+    </div>
+  </main>
+</body>
+</html>

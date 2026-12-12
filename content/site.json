@@ -1,6 +1,12 @@
 {
   "siteUrl": "https://gankohavim.com",
   "defaultLang": "he",
+  "license": {
+    "institutionCode": "82214",
+    "holder": "גן ילדים כוכבים קטנים",
+    "validFrom": "2026-09-01",
+    "validTo": "2027-08-31"
+  },
   "registrationOpenDate": "2027-01-01",
   "holidays": [
     { "key": "roshHashana", "from": "2026-09-11", "to": "2026-09-13" },
@@ -18,21 +24,21 @@
     { "key": "yearEnd", "from": "2027-08-08", "to": "2027-08-08" }
   ],
   "brand": {
-    "primaryColor": "#E2785E",
-    "primaryDark": "#C96147",
-    "primaryText": "#B3513A",
-    "primaryTextHover": "#9A4532",
-    "secondaryColor": "#1B3B59",
+    "primaryColor": "#F6B49B",
+    "primaryDark": "#E8957A",
+    "primaryText": "#A94C36",
+    "primaryTextHover": "#8F3F2C",
+    "secondaryColor": "#2E4560",
     "accentColor": "#F4C553",
-    "sageColor": "#7BA87E",
-    "bgWarm": "#FAF8F0",
-    "bgSoft": "#EAF4FA"
+    "sageColor": "#8CCBB0",
+    "bgWarm": "#FFF8F2",
+    "bgSoft": "#EAF7F1"
   },
   "contact": {
     "phoneDisplay": "050-791-9763",
     "phoneHref": "+972507919763",
     "whatsappNumber": "972507919763",
-    "email": "mom-kindergarten@example.com",
+    "email": "",
     "address": {
       "he": "שלמה המלך 25, קרית גת",
       "en": "25 Shlomo HaMelech St, Kiryat Gat",

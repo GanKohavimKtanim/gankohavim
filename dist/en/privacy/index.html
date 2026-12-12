@@ -2,6 +2,9 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
+  <!-- CSP: build.py fills in the policy plus sha256 hashes of the inline script and style blocks -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SZj4xwCzL1v867ZgCnDyWKJ2kmETQ+5N6+6ERmuD/i8='; style-src 'self' https://fonts.googleapis.com 'sha256-sfdlWmpP+pqLO4kc6nEdAsbIvO+fztC+hMEP/4dbIek='; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>
     /* Apply the saved or system theme before first paint (no light flash in dark mode). */
     (function () {
@@ -24,15 +27,15 @@
   <link rel="stylesheet" href="../../styles.css" />
   <style>
     :root {
-      --primary: #E2785E;
-      --primary-dark: #C96147;
-      --primary-text: #B3513A;
-      --primary-text-hover: #9A4532;
-      --ink: #1B3B59;
+      --primary: #F6B49B;
+      --primary-dark: #E8957A;
+      --primary-text: #A94C36;
+      --primary-text-hover: #8F3F2C;
+      --ink: #2E4560;
       --honey: #F4C553;
-      --sage: #7BA87E;
-      --cream: #FAF8F0;
-      --sky: #EAF4FA;
+      --sage: #8CCBB0;
+      --cream: #FFF8F2;
+      --sky: #EAF7F1;
     }
   </style>
 </head>
@@ -62,16 +65,19 @@
       <p class="legal-updated">Last updated: 12.12.2026</p>
       <div class="legal-body">
         <h2>Overview</h2>
-        <p>This Privacy Policy explains how Little Stars Kindergarten (25 Shlomo HaMelech St, Kiryat Gat) collects, stores, and uses personal information submitted through this website, in compliance with Israel&#x27;s Privacy Protection Law, 1981 (including Amendment 13).</p>
+        <p>This Privacy Policy explains how Little Stars Kindergarten (licence holder: גן ילדים כוכבים קטנים, 25 Shlomo HaMelech St, Kiryat Gat) collects, stores, and uses personal information submitted through this website, in accordance with Israel&#x27;s Privacy Protection Law, 1981 (including Amendment 13).</p>
         <h2>Information We Collect</h2>
-        <p>You can browse this site without registering. The only personal details we collect are those you voluntarily enter in the visit/registration form: parent&#x27;s name, phone number, child&#x27;s age, desired start date, preferred contact method, and optional notes.</p>
+        <p>You can browse this site without registering. The only personal details we receive are those you choose to enter in the visit/registration form: parent&#x27;s name, phone number, child&#x27;s age, desired start date, preferred contact method, and notes. Please don&#x27;t include medical or other sensitive details in the notes.</p>
+        <p>As with any website, when pages load, your IP address and technical details about your browser reach the services that run the site: the hosting service (DigitalOcean and Cloudflare), Google Fonts, and Google Maps when the map loads. We don&#x27;t use this information to identify you.</p>
         <p>You are under no legal obligation to provide any personal details on this website. If you prefer not to use the form, you can always call us directly at 050-791-9763.</p>
         <h2>How We Use Your Information</h2>
         <p>Your details are used solely to respond to your inquiry, answer questions, and coordinate a visit or registration at Little Stars Kindergarten. We never sell, rent, or share your details with marketers, and we do not send unsolicited promotional messages.</p>
-        <h2>Third-Party Services &amp; Cookies</h2>
-        <ul><li>Inquiry storage: Form submissions are stored securely using Google services (Google Sheets / Google Apps Script) strictly for managing kindergarten inquiries. Whenever that service isn&#x27;t available, submitting the form opens WhatsApp with the details you entered, and they reach us only if you send that WhatsApp message.</li><li>Maps &amp; fonts: The site embeds Google Maps for directions and loads fonts from Google Fonts.</li><li>Cookies &amp; tracking: We do not run advertising pixels or third-party behavioral trackers. Local browser storage (localStorage) is used strictly to remember your chosen language, accessibility settings and light or dark display mode.</li></ul>
+        <h2>Who Receives Information: Third-Party Services &amp; Cookies</h2>
+        <ul><li>WhatsApp (a Meta service): while the form is not connected to inquiry storage, submitting it opens WhatsApp with the details you entered, and they reach the kindergarten only if you press send there. If saving an inquiry fails, you are also offered to send the details on WhatsApp.</li><li>Google (inquiry storage): when the form is connected to inquiry storage, your details are saved in a Google Sheets spreadsheet in the kindergarten&#x27;s Google account (through Google Apps Script), and an alert email about each inquiry is sent to the kindergarten through Gmail.</li><li>Google Maps and Google Fonts: the site embeds a Google Maps map and loads fonts from Google Fonts, so Google receives your IP address when pages or the map load. The map may use Google cookies.</li><li>Hosting: the site is hosted on DigitalOcean and served through Cloudflare&#x27;s CDN, which sets a technical cookie named __cf_bm to tell visitors apart from automated bots. This cookie is not used for advertising.</li><li>Cookies &amp; tracking: the site itself does not run advertising tools, marketing pixels or third-party trackers. Local browser storage (localStorage) is used only to remember your chosen language, accessibility settings and light or dark display mode.</li></ul>
+        <h2>Storage Outside Israel</h2>
+        <p>The services named here (Meta&#x27;s WhatsApp, Google, DigitalOcean and Cloudflare) may store and process information on servers outside Israel.</p>
         <h2>Your Privacy Rights</h2>
-        <p>Under Israeli privacy law, you have the right to access, correct, or request deletion of your personal details at any time. To make a request, please contact us at 050-791-9763 and we will handle it promptly.</p>
+        <p>Under Israel&#x27;s Privacy Protection Law, you have the right to see the information kept about you and to ask for it to be corrected, and you can also ask us to delete it. For any such request, contact us by phone or WhatsApp at 050-791-9763 and we will handle it promptly.</p>
       </div>
     </div>
   </main>
@@ -89,7 +95,7 @@
       </div>
       <div class="footer-bottom">
         <span class="copyright">© 2026 Little Stars Kindergarten. All rights reserved.</span>
-        <nav class="footer-legal-links" aria-label="Legal">
+        <nav class="footer-legal-links" aria-label="Legal information">
           <a href="../privacy/">Privacy Policy</a>
           <span class="footer-sep" aria-hidden="true">·</span>
           <a href="../terms/">Terms of Use</a>

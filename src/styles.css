@@ -13,19 +13,27 @@
 :root {
   --ink-soft: #4F6478;
   --border-warm: #E7E2D2;
-  --sage-soft: #EFF6EB;
+  --sage-soft: #F3EEFB;
   --honey-soft: #FDF2CE;
   --white: #FFFFFF;
   --surface: #FFFFFF;
   --solid: var(--ink);
   --primary-btn: var(--primary-text);
   --primary-btn-hover: var(--primary-text-hover);
-  --header-bg: rgba(250, 248, 240, 0.97);
+  --header-bg: rgba(255, 248, 242, 0.97);
+  /* Sticky header height (main.js refines it at runtime); used for scroll-padding so
+     focused elements and anchor targets don't end up under the header. */
+  --header-h: 75px;
+  /* Focus ring on the dark-blue footer (the coral ring is too weak there). */
+  --focus-on-dark: #FDF0C7;
+  /* Past holiday rows: muted, but still >= 4.5:1 on the table background. */
+  --past-text: #4F6478;
   /* Light-theme values of the palette; html[data-theme="dark"] redefines them. */
   --s-fffdf9: #FFFDF9;
+  --s-faf8f0: #FAF8F0;
   --s-fffbf5: #FFFBF5;
-  --s-f4f9fc: #F4F9FC;
-  --s-eaf4fa: #EAF4FA;
+  --s-f4f9fc: #F2FAF6;
+  --s-eaf4fa: #E6F5EE;
   --s-f1ece0: #F1ECE0;
   --s-f9e2b6: #F9E2B6;
   --s-fbf1e4: #FBF1E4;
@@ -51,7 +59,12 @@
   --t-5b3b18: #5B3B18;
   --t-6b471c: #6B471C;
   --t-c0392b: #C0392B;
-  --t-1b3b59: #1B3B59;
+  --t-1b3b59: #2E4560;
+  /* High-contrast mode (Accessibility Menu): identical in light and dark themes. */
+  --hc-bg: #000000;
+  --hc-text: #FFFFFF;
+  --hc-accent: #FFFF00;
+  --hc-muted: #BFBFBF;
   --font-display: "Varela Round", "Nunito", sans-serif;
   --font-body: "Assistant", "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -60,6 +73,7 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   overflow-x: clip;
+  scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
 body {
@@ -406,6 +420,52 @@ a {
   grid-column: 1 / -1;
 }
 
+/* Radio group: a real fieldset/legend that looks like the other fields. */
+fieldset.field-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field-group legend {
+  padding: 0;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.required-note {
+  margin: 0 0 0.7rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.field-hint {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+/* Inline validation messages (main.js) */
+.field-error {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--t-c0392b);
+  line-height: 1.4;
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--t-c0392b);
+}
+
+.field-consent .field-error {
+  padding-inline-start: calc(20px + 0.55rem);
+}
+
 .field label {
   font-weight: 600;
   font-size: 0.9rem;
@@ -432,7 +492,15 @@ a {
 .field textarea:focus {
   outline: none;
   border-color: var(--primary-text);
-  box-shadow: 0 0 0 3px rgba(217, 107, 79, 0.14);
+  box-shadow: 0 0 0 3px rgba(217, 107, 79, 0.35);
+}
+
+/* Native radios/checkboxes don't show the border change above, so give them a real ring. */
+.field input[type="radio"]:focus-visible,
+.field input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--primary-text);
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 /* Custom Cute Select Dropdown (replaces default browser/Chrome select UI) */
@@ -533,7 +601,7 @@ a {
 }
 
 .custom-select-option:hover,
-.custom-select-option:focus {
+.custom-select-option.active {
   background: var(--s-fdf2ce);
   outline: none;
 }
@@ -862,7 +930,25 @@ a {
   transition: transform 0.25s ease;
 }
 
-.gallery-card:hover img {
+.gallery-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.gallery-open:focus-visible {
+  outline-offset: 3px;
+}
+
+.gallery-card:hover img,
+.gallery-open:focus-visible img {
   transform: scale(1.02);
 }
 
@@ -889,7 +975,7 @@ a {
   border-radius: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 64px 1fr;
+  grid-template-columns: 64px minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
   box-shadow: none;
@@ -911,6 +997,7 @@ a {
 .about-card h3 {
   margin: 0 0 0.3rem;
   font-size: 1.15rem;
+  overflow-wrap: break-word;
 }
 
 .about-card p {
@@ -1282,7 +1369,7 @@ a {
 
 /* Warm Footer (Storybook Navy from Logo) */
 .site-footer {
-  background: #1B3B59;
+  background: #2E4560;
   color: #FAF8F0;
   padding-block: 2rem 1.5rem;
 }
@@ -1346,7 +1433,7 @@ a {
 
 .footer-langs .lang-pill.active {
   background: var(--white);
-  color: #1B3B59;
+  color: #2E4560;
 }
 
 .copyright {
@@ -1456,6 +1543,9 @@ a {
 /* Footer Legal Links */
 .footer-legal-links {
   display: inline-flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
   align-items: center;
   gap: 0.65rem;
   font-size: 0.88rem;
@@ -1605,7 +1695,7 @@ a {
   padding: 0.45rem 0.75rem;
   border-radius: 10px;
   border: 1.5px solid var(--l-dce3ea);
-  background: #FAF8F0;
+  background: var(--s-faf8f0);
   color: var(--ink);
   font-family: inherit;
   font-size: 0.92rem;
@@ -1638,30 +1728,119 @@ a {
 }
 
 /* Accessibility Modes */
-html.a11y-contrast body,
-html.a11y-contrast .section,
-html.a11y-contrast .hero,
-html.a11y-contrast .site-header,
-html.a11y-contrast .reg-card,
-html.a11y-contrast .menu-table,
-html.a11y-contrast .menu-day-panel {
-  background: #000000 !important;
-  color: #FFFF00 !important;
-  border-color: #FFFF00 !important;
+/* High contrast: every surface black, text white, links/focus/active states yellow,
+   on every component and in both themes (the theme palette is bypassed on purpose). */
+html.a11y-contrast,
+html.a11y-contrast *,
+html.a11y-contrast *::before,
+html.a11y-contrast *::after {
+  background-color: var(--hc-bg) !important;
+  background-image: none !important;
+  color: var(--hc-text) !important;
+  border-color: var(--hc-text) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
 }
 
-html.a11y-contrast h1,
-html.a11y-contrast h2,
-html.a11y-contrast h3,
-html.a11y-contrast h4,
-html.a11y-contrast p,
-html.a11y-contrast span,
-html.a11y-contrast label,
-html.a11y-contrast td,
-html.a11y-contrast th,
-html.a11y-contrast li,
+html.a11y-contrast {
+  color-scheme: dark;
+}
+
+html.a11y-contrast a,
+html.a11y-contrast a *,
+html.a11y-contrast .faq-item summary::after,
+html.a11y-contrast .field-error,
+html.a11y-contrast .form-status,
+html.a11y-contrast .custom-select-chevron,
+html.a11y-contrast .custom-select-check {
+  color: var(--hc-accent) !important;
+}
+
 html.a11y-contrast a {
-  color: #FFFF00 !important;
+  text-decoration: underline !important;
+}
+
+/* Cards, pills, inputs and panels keep a visible edge on the black page. */
+html.a11y-contrast .btn,
+html.a11y-contrast .reg-card,
+html.a11y-contrast .reg-pill,
+html.a11y-contrast .lang-pill,
+html.a11y-contrast .radio-pill,
+html.a11y-contrast .faq-item,
+html.a11y-contrast .menu-table,
+html.a11y-contrast .menu-day-tab,
+html.a11y-contrast .menu-day-panel,
+html.a11y-contrast .custom-select-trigger,
+html.a11y-contrast .custom-select-menu,
+html.a11y-contrast .theme-toggle,
+html.a11y-contrast .a11y-toggle,
+html.a11y-contrast .a11y-panel,
+html.a11y-contrast .a11y-controls button,
+html.a11y-contrast .floating-wa,
+html.a11y-contrast .lightbox-close,
+html.a11y-contrast .field input,
+html.a11y-contrast .field select,
+html.a11y-contrast .field textarea {
+  /* An inset ring instead of a border so nothing shifts or wraps. */
+  box-shadow: inset 0 0 0 2px var(--hc-text) !important;
+}
+
+html.a11y-contrast .site-header,
+html.a11y-contrast .enrollment-ribbon,
+html.a11y-contrast .site-footer {
+  border-bottom: 2px solid var(--hc-text) !important;
+}
+
+html.a11y-contrast .site-footer {
+  border-top: 2px solid var(--hc-text) !important;
+}
+
+/* Selected / active / "next" states: inverted (black on yellow). */
+html.a11y-contrast .lang-pill.active,
+html.a11y-contrast .menu-day-tab.active,
+html.a11y-contrast .a11y-controls button.active,
+html.a11y-contrast .custom-select-option.active,
+html.a11y-contrast .custom-select-option.active *,
+html.a11y-contrast .holidays-table tr.is-next th,
+html.a11y-contrast .holidays-table tr.is-next td,
+html.a11y-contrast .holidays-table tr.is-next * {
+  background-color: var(--hc-accent) !important;
+  color: var(--hc-bg) !important;
+  border-color: var(--hc-accent) !important;
+}
+
+html.a11y-contrast .radio-pill:has(input:checked) {
+  border-color: var(--hc-accent) !important;
+  outline: 2px solid var(--hc-accent);
+}
+
+/* Past holidays use a muted text colour normally; use the high-contrast text here. */
+html.a11y-contrast .holidays-table tr.is-past th,
+html.a11y-contrast .holidays-table tr.is-past td {
+  color: var(--hc-text) !important;
+}
+
+/* Hamburger lines are drawn with a background colour. */
+html.a11y-contrast .menu-toggle span {
+  background-color: var(--hc-text) !important;
+}
+
+html.a11y-contrast input,
+html.a11y-contrast textarea {
+  accent-color: var(--hc-accent);
+}
+
+html.a11y-contrast ::placeholder {
+  color: var(--hc-muted) !important;
+}
+
+html.a11y-contrast :focus-visible {
+  outline: 3px solid var(--hc-accent) !important;
+  outline-offset: 2px;
+}
+
+html.a11y-contrast .lightbox {
+  background-color: var(--hc-bg) !important;
 }
 
 html.a11y-grayscale {
@@ -1747,6 +1926,9 @@ html.a11y-readable h3 {
   .enrollment-ribbon {
     font-size: 0.84rem;
   }
+  :root {
+    --header-h: 63px;
+  }
   .header-inner {
     min-height: 62px;
     gap: 0.5rem;
@@ -1780,7 +1962,7 @@ html.a11y-readable h3 {
     grid-template-columns: 1fr;
   }
   .about-card {
-    grid-template-columns: 56px 1fr;
+    grid-template-columns: 56px minmax(0, 1fr);
     padding: 1.1rem;
   }
   .rhythm-item {
@@ -1850,8 +2032,10 @@ html.a11y-readable h3 {
   color: var(--t-6b471c);
 }
 
-.holidays-table tr.is-past {
-  opacity: 0.5;
+/* Past holidays: muted colour (not opacity, which failed 4.5:1), still readable. */
+.holidays-table tr.is-past th,
+.holidays-table tr.is-past td {
+  color: var(--past-text);
 }
 
 .holidays-table tr.is-next th,
@@ -1899,6 +2083,7 @@ html.a11y-readable h3 {
 
 .faq-item summary::after {
   content: "+";
+  content: "+" / ""; /* alt text "" keeps the glyph out of the accessible name */
   flex: none;
   color: var(--primary-text);
   font-size: 1.4rem;
@@ -1907,6 +2092,7 @@ html.a11y-readable h3 {
 
 .faq-item[open] summary::after {
   content: "−";
+  content: "−" / "";
 }
 
 .faq-item summary:focus-visible {
@@ -1952,7 +2138,10 @@ html[data-theme="dark"] {
   --primary-btn: #B3513A;
   --primary-btn-hover: #C95E45;
   --header-bg: rgba(18, 29, 39, 0.97);
+  --focus-on-dark: #FDF0C7;
+  --past-text: #AFBDCA;
   --s-fffdf9: #1D2C39;
+  --s-faf8f0: #1D2C39;
   --s-fffbf5: #1D2C39;
   --s-f4f9fc: #182836;
   --s-eaf4fa: #1A2D3C;
@@ -2091,6 +2280,37 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   }
 }
 
+/* Same hamburger layout on wider screens when the header row doesn't fit, e.g. with
+   the accessibility toolbar's larger text (main.js sets html.nav-collapsed). */
+html.nav-collapsed .main-nav {
+  display: none;
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border-warm);
+  flex-direction: column;
+  padding: 1.15rem;
+  gap: 0.4rem;
+  box-shadow: 0 12px 24px rgba(27, 59, 89, 0.08);
+}
+html.nav-collapsed .main-nav a {
+  padding: 0.6rem 0.5rem;
+  width: 100%;
+  text-align: center;
+  font-size: 1.05rem;
+}
+html.nav-collapsed .main-nav.open {
+  display: flex;
+}
+html.nav-collapsed .menu-toggle {
+  display: flex;
+  min-width: 40px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
 @media (min-width: 721px) {
   .brand-name {
     white-space: nowrap;
@@ -2112,4 +2332,27 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   .main-nav a {
     font-size: 0.93rem;
   }
+}
+
+/* Focus ring on the dark footer: the coral ring is only ~2.3:1 on #2E4560. Placed last
+   (and with an extra type selector) so it beats component :focus-visible rules. */
+html .site-footer :focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.holidays-wrap:focus-visible {
+  outline: 3px solid var(--primary-text);
+  outline-offset: 2px;
 }

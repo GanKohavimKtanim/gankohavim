@@ -1,9 +1,9 @@
 # Google Business Profile (GBP) & Parent Reviews Guide
 
-Creating and optimizing a **Google Business Profile** puts your mom's kindergarten on **Google Maps** and dramatically boosts the landing page's ranking when parents search the kindergarten name.
+Creating and optimizing a **Google Business Profile** puts the kindergarten on **Google Maps** and dramatically boosts the landing page's ranking when parents search the kindergarten name.
 
 ## 1. Create & Verify the Profile
-1. Go to [business.google.com](https://business.google.com) signed into your mom's Google account (or a dedicated kindergarten Gmail).
+1. Go to [business.google.com](https://business.google.com) signed into the kindergarten owner's Google account (preferably a dedicated kindergarten Google account with 2-Step Verification).
 2. **Business Name:** Use the exact official name of the kindergarten (avoid extra keywords in the title).
 3. **Primary Category:** `Kindergarten` (you can add `Preschool` or `Day care center` as secondary categories).
 4. **Location:** Enter the exact street address and drag the map pin right onto the entrance gate/door.

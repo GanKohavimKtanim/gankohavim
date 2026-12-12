@@ -2,6 +2,9 @@
 <html lang="{{lang}}" dir="{{dir}}">
 <head>
   <meta charset="UTF-8" />
+  <!-- CSP: build.py fills in the policy plus sha256 hashes of the inline script and style blocks -->
+  <meta http-equiv="Content-Security-Policy" content="{{csp}}" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>
     /* Apply the saved or system theme before first paint (no light flash in dark mode). */
     (function () {
@@ -59,7 +62,7 @@
   <main id="main-content" class="legal-main">
     <div class="container legal-container">
       <h1>{{page_title}}</h1>
-      <p class="legal-updated">{{last_updated_label}}: {{today_date}}</p>
+      <p class="legal-updated">{{last_updated_label}}: {{updated_date}}</p>
       <div class="legal-body">
         {{page_body_html}}
       </div>
@@ -79,7 +82,7 @@
       </div>
       <div class="footer-bottom">
         <span class="copyright">© {{year}} {{brand_name}}. {{footer_rights}}</span>
-        <nav class="footer-legal-links" aria-label="Legal">
+        <nav class="footer-legal-links" aria-label="{{a11y_legal_nav}}">
           <a href="../privacy/">{{legal_privacy}}</a>
           <span class="footer-sep" aria-hidden="true">·</span>
           <a href="../terms/">{{legal_terms}}</a>
@@ -99,7 +102,7 @@
     <div class="a11y-panel" id="a11y-panel" hidden role="dialog" aria-label="{{a11y_menu_label}}">
       <div class="a11y-panel-head">
         <strong>{{a11y_menu_label}}</strong>
-        <button type="button" class="a11y-close" id="a11y-close" aria-label="Close">×</button>
+        <button type="button" class="a11y-close" id="a11y-close" aria-label="{{a11y_close}}">×</button>
       </div>
       <div class="a11y-controls">
         <button type="button" data-a11y="font-inc">{{a11y_font_inc}}</button>

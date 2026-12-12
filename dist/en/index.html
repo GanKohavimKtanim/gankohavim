@@ -2,6 +2,9 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
+  <!-- CSP: build.py fills in the policy plus sha256 hashes of the inline script and style blocks -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SZj4xwCzL1v867ZgCnDyWKJ2kmETQ+5N6+6ERmuD/i8='; style-src 'self' https://fonts.googleapis.com 'sha256-sfdlWmpP+pqLO4kc6nEdAsbIvO+fztC+hMEP/4dbIek='; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>
     /* Apply the saved or system theme before first paint (no light flash in dark mode). */
     (function () {
@@ -14,8 +17,8 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Little Stars Kindergarten | Daycare in Kiryat Gat, Ages 0-3</title>
-  <meta name="description" content="Private daycare in Kiryat Gat for ages 6 months to 3, supervised by the Ministry of Education. Fresh kosher meals, 2 yards, music &amp; animal classes. Places available!" />
-  <meta name="keywords" content="Little Stars, Little Stars Kindergarten, private kindergarten Kiryat Gat, Ministry of Education kindergarten Kiryat Gat, kosher kindergarten Kiryat Gat, daycare Kiryat Gat, גן כוכבים קטנים" />
+  <meta name="description" content="Licensed daycare in Kiryat Gat for ages 6 months to 3, Ministry of Education code 82214. Fresh home-cooked meals, 2 yards, music &amp; animal classes. Places available!" />
+  <meta name="keywords" content="Little Stars, Little Stars Kindergarten, private kindergarten Kiryat Gat, licensed daycare Kiryat Gat, toddler daycare Kiryat Gat, daycare Kiryat Gat, גן כוכבים קטנים" />
   <meta name="robots" content="index, follow" />
 
   <!-- Canonical & Trilingual hreflang for Google SEO -->
@@ -30,7 +33,7 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Little Stars Kindergarten" />
   <meta property="og:title" content="Little Stars Kindergarten | Daycare in Kiryat Gat, Ages 0-3" />
-  <meta property="og:description" content="Private daycare in Kiryat Gat for ages 6 months to 3, supervised by the Ministry of Education. Fresh kosher meals, 2 yards, music &amp; animal classes. Places available!" />
+  <meta property="og:description" content="Licensed daycare in Kiryat Gat for ages 6 months to 3, Ministry of Education code 82214. Fresh home-cooked meals, 2 yards, music &amp; animal classes. Places available!" />
   <meta property="og:url" content="https://gankohavim.com/en/" />
   <meta property="og:image" content="https://gankohavim.com/images/og-banner.jpg" />
   <meta property="og:image:secure_url" content="https://gankohavim.com/images/og-banner.jpg" />
@@ -50,15 +53,15 @@
   <link rel="stylesheet" href="../styles.css" />
   <style>
     :root {
-      --primary: #E2785E;
-      --primary-dark: #C96147;
-      --primary-text: #B3513A;
-      --primary-text-hover: #9A4532;
-      --ink: #1B3B59;
+      --primary: #F6B49B;
+      --primary-dark: #E8957A;
+      --primary-text: #A94C36;
+      --primary-text-hover: #8F3F2C;
+      --ink: #2E4560;
       --honey: #F4C553;
-      --sage: #7BA87E;
-      --cream: #FAF8F0;
-      --sky: #EAF4FA;
+      --sage: #8CCBB0;
+      --cream: #FFF8F2;
+      --sky: #EAF7F1;
     }
   </style>
 
@@ -76,11 +79,10 @@
     "גן כוכבים קטנים",
     "Детский сад «Маленькие звёздочки»"
   ],
-  "description": "Private daycare in Kiryat Gat for ages 6 months to 3, supervised by the Ministry of Education. Fresh kosher meals, 2 yards, music & animal classes. Places available!",
+  "description": "Licensed daycare in Kiryat Gat for ages 6 months to 3, Ministry of Education code 82214. Fresh home-cooked meals, 2 yards, music & animal classes. Places available!",
   "url": "https://gankohavim.com/en/",
   "image": "https://gankohavim.com/images/og-banner.jpg",
   "telephone": "+972507919763",
-  "email": "mom-kindergarten@example.com",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "25 Shlomo HaMelech St, Kiryat Gat",
@@ -202,16 +204,16 @@
       </nav>
 
       <div class="header-actions">
-        <div class="lang-switcher" role="navigation" aria-label="Language switcher">
-          <a href="../" class="lang-pill" data-lang="he" title="עברית">עב</a>
-          <a href="../en/" class="lang-pill active" data-lang="en" title="English" aria-current="page">EN</a>
-          <a href="../ru/" class="lang-pill" data-lang="ru" title="Русский">RU</a>
+        <div class="lang-switcher" role="navigation" aria-label="Choose language">
+          <a href="../" class="lang-pill" data-lang="he" lang="he" hreflang="he" title="עברית">עב</a>
+          <a href="../en/" class="lang-pill active" data-lang="en" lang="en" hreflang="en" title="English" aria-current="page">EN</a>
+          <a href="../ru/" class="lang-pill" data-lang="ru" lang="ru" hreflang="ru" title="Русский">RU</a>
         </div>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
           <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Navigation menu" aria-expanded="false" aria-controls="main-nav">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -239,30 +241,33 @@
                   data-lang="en"
                   data-submitting="Sending..."
                   data-submit-label="Send Details"
-                  data-error-msg="We couldn&#x27;t send the form. You can send the same details on WhatsApp in one tap:">
+                  data-error-msg="We couldn&#x27;t send the form. You can send the same details on WhatsApp in one tap:"
+                  data-policy-version="2026-12-12">
               <div class="hp-field" aria-hidden="true">
                 <label for="website">Website</label>
                 <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
               </div>
 
+              <p class="required-note" id="required-note">Fields marked with * are required.</p>
+
               <div class="form-grid">
                 <div class="field">
-                  <label for="parentName">Parent&#x27;s Name *</label>
+                  <label for="parentName">Parent&#x27;s Name <span class="req" aria-hidden="true">*</span></label>
                   <input type="text" id="parentName" name="parentName" required placeholder="e.g. Sarah Cohen" autocomplete="name" />
                 </div>
 
                 <div class="field">
-                  <label for="phone">Phone Number *</label>
+                  <label for="phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
                   <input type="tel" id="phone" name="phone" required placeholder="050-000-0000" autocomplete="tel" dir="ltr" />
                 </div>
 
                 <div class="field">
-                  <label for="childAge">Child&#x27;s Age *</label>
+                  <label for="childAge">Child&#x27;s Age <span class="req" aria-hidden="true">*</span></label>
                   <input type="text" id="childAge" name="childAge" required placeholder="e.g. 1 year 4 months" />
                 </div>
 
                 <div class="field">
-                  <label for="startDate">Desired Start Date</label>
+                  <label for="startDate" id="startDate-label">Desired Start Date</label>
                   <select id="startDate" name="startDate">
                     <option value="now">Immediate / Coming months</option>
                 <option value="sep2027">September 2027 (2027-28)</option>
@@ -270,23 +275,24 @@
                   </select>
                 </div>
 
-                <div class="field field-full">
-                  <label>How should we reach you?</label>
+                <fieldset class="field field-full field-group">
+                  <legend>How should we reach you?</legend>
                   <div class="radio-group">
                     <label class="radio-pill"><input type="radio" name="contactPref" value="whatsapp" checked /><span>WhatsApp</span></label>
                 <label class="radio-pill"><input type="radio" name="contactPref" value="phone" /><span>Phone Call</span></label>
                   </div>
-                </div>
+                </fieldset>
 
                 <div class="field field-full">
                   <label for="notes">Notes or Questions (Optional)</label>
-                  <textarea id="notes" name="notes" rows="2" placeholder="Best time to call, or anything you&#x27;d like to ask..."></textarea>
+                  <textarea id="notes" name="notes" rows="2" placeholder="Best time to call, or anything you&#x27;d like to ask..." aria-describedby="notes-hint"></textarea>
+                  <small class="field-hint" id="notes-hint">Please don&#x27;t include medical or other sensitive details.</small>
                 </div>
 
-                <div class="field field-full">
+                <div class="field field-full field-consent">
                   <label class="consent-label">
-                    <input type="checkbox" id="legalConsent" name="legalConsent" required />
-                    <span>I have read and agree to the <a href="terms/" target="_blank" rel="noopener">Terms of Use</a> and <a href="privacy/" target="_blank" rel="noopener">Privacy Policy</a>, and voluntarily submit my details so you can contact me.</span>
+                    <input type="checkbox" id="legalConsent" name="legalConsent" aria-required="true" />
+                    <span>I agree that Little Stars Kindergarten may contact me about the kindergarten using the details I have provided, and I have read the <a href="privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</span>
                   </label>
                 </div>
               </div>
@@ -295,14 +301,14 @@
                 Send Details
               </button>
 
-              <p class="privacy-note">Providing your details is completely voluntary. They are stored in the kindergarten&#x27;s Google account, used only to get back to you, and deleted on request by WhatsApp or phone.</p>
+              <p class="privacy-note">You are under no legal obligation to provide these details. Pressing send opens WhatsApp with your details, and they reach the kindergarten through WhatsApp (a Meta service) only when you press send there. They are used only to get back to you, and you can ask to see, correct or delete them by phone or WhatsApp.</p>
               <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
               <a href="https://wa.me/972507919763?text=Hi%21%20I%27d%20love%20to%20hear%20more%20about%20Little%20Stars%20Kindergarten%20and%20schedule%20a%20visit." id="form-error-wa" class="btn btn-whatsapp btn-block" target="_blank" rel="noopener noreferrer" hidden>Send on WhatsApp</a>
             </form>
 
             <div id="form-success" class="form-success" hidden>
               <div class="success-mark" aria-hidden="true">✓</div>
-              <h3 id="form-success-title" data-wa-text="Almost done!">Thank you! We got your details</h3>
+              <h3 id="form-success-title" tabindex="-1" data-wa-text="Almost done!">Thank you! We got your details</h3>
               <p id="form-success-message" data-wa-text="Send us your details on WhatsApp and we&#x27;ll get back to you soon.">We&#x27;ll be in touch soon to set up a visit at the kindergarten.</p>
               <a href="https://wa.me/972507919763?text=Hi%21%20I%27d%20love%20to%20hear%20more%20about%20Little%20Stars%20Kindergarten%20and%20schedule%20a%20visit." id="form-success-wa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-wa-text="Send on WhatsApp">
                 Message on WhatsApp
@@ -321,7 +327,7 @@
             <img src="../images/icons/star.webp" alt="" class="hero-title-icon" width="38" height="38" />
             <span>Little Stars Kindergarten in Kiryat Gat</span>
           </h1>
-          <p class="hero-sub">A warm private kindergarten in Kiryat Gat under Ministry of Education supervision, with security cameras by law, 4 age groups, 2 separate playgrounds, fresh kosher food made daily by our private cook, and Hebrew, English &amp; Russian speaking staff.</p>
+          <p class="hero-sub">A warm private kindergarten in Kiryat Gat licensed as a toddler daycare by the Ministry of Education, with security cameras by law, 4 age groups, 2 separate playgrounds, fresh home-cooked food made daily by our private cook, and Hebrew, English &amp; Russian speaking staff.</p>
 
           <div class="hero-tags">
             <span class="hero-tag"><img src="../images/icons/blocks.webp" alt="" width="28" height="28" /><span>Ages half a year to 3</span></span>
@@ -374,10 +380,10 @@
         </div>
 
         <div class="about-grid">
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/ministry.svg" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Private Kindergarten Under Ministry of Education Supervision</h3><p>A warm private kindergarten operating under full Ministry of Education supervision.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/camera.svg" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Security Cameras by Law</h3><p>Equipped with security cameras in full compliance with the law for parents&#x27; complete peace of mind.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/book.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Licensed Toddler Daycare (Ministry of Education)</h3><p>Licensed to operate as a toddler daycare under the Daycare Centers for Toddlers Supervision Law, 2018 (Ministry of Education institution code 82214), with attention to high standards.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/camera.svg" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Security Cameras as Required by Law</h3><p>The kindergarten has security cameras as required by law.</p></div></article>
           <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/heart.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Experienced, Steady Team</h3><p>4 of our caregivers have been here for all 12 years since opening day, alongside warm staff who know every child.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/apple.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Fresh Kosher Food by a Private Cook</h3><p>Tasty, nutritious kosher meals cooked fresh every single day by our private in-house cook.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/apple.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Fresh Home-Cooked Food by a Private Cook</h3><p>Tasty, nutritious home-cooked meals made fresh every single day by our private in-house cook.</p></div></article>
           <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/slide.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>2 Separate Playgrounds Split by Age</h3><p>Two separate shaded outdoor playgrounds: one designed specially for babies and one for older toddlers.</p></div></article>
           <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/music.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>2 Weekly Classes: Music &amp; Movement + Animals</h3><p>Every week the kids enjoy a Music &amp; Movement class and an Animals class they look forward to.</p></div></article>
           <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/balloons.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Every Holiday &amp; Every Birthday</h3><p>We celebrate every holiday together and make every child&#x27;s birthday a joyful day.</p></div></article>
@@ -415,22 +421,22 @@
       <img src="../images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
     </div>
 
-    <!-- Photo Gallery -->
+    <!-- Gallery (illustrations until real photos are added) -->
     <section id="gallery" class="section section-sky">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Photos</span>
+          <span class="section-kicker">Illustrations</span>
           <h2>A Peek Inside Our Kindergarten</h2>
-          <p class="section-lead">Click any photo to view it larger.</p>
+          <p class="section-lead">These are illustrations, not photos taken at the kindergarten. Click any illustration to view it larger.</p>
         </div>
 
         <div class="gallery-grid">
-          <figure class="gallery-card" tabindex="0"><img src="../images/gallery-playroom.svg" alt="Main playroom" loading="lazy" width="600" height="450" /><figcaption>Main playroom</figcaption></figure>
-          <figure class="gallery-card" tabindex="0"><img src="../images/gallery-yard.svg" alt="Our 2 separate playgrounds (for babies and older toddlers)" loading="lazy" width="600" height="450" /><figcaption>Our 2 separate playgrounds (for babies and older toddlers)</figcaption></figure>
-          <figure class="gallery-card" tabindex="0"><img src="../images/gallery-art.svg" alt="Arts and crafts corner" loading="lazy" width="600" height="450" /><figcaption>Arts and crafts corner</figcaption></figure>
-          <figure class="gallery-card" tabindex="0"><img src="../images/gallery-reading.svg" alt="Story and reading corner" loading="lazy" width="600" height="450" /><figcaption>Story and reading corner</figcaption></figure>
-          <figure class="gallery-card" tabindex="0"><img src="../images/gallery-meals.svg" alt="Dining area for home-cooked meals" loading="lazy" width="600" height="450" /><figcaption>Dining area for home-cooked meals</figcaption></figure>
-          <figure class="gallery-card" tabindex="0"><img src="../images/gallery-music.svg" alt="Music and movement time" loading="lazy" width="600" height="450" /><figcaption>Music and movement time</figcaption></figure>
+          <figure class="gallery-card"><button type="button" class="gallery-open" aria-label="Illustration: Main playroom – View larger"><img src="../images/gallery-playroom.svg" alt="" loading="lazy" width="600" height="450" /></button><figcaption>Illustration: Main playroom</figcaption></figure>
+          <figure class="gallery-card"><button type="button" class="gallery-open" aria-label="Illustration: Our 2 separate playgrounds (for babies and older toddlers) – View larger"><img src="../images/gallery-yard.svg" alt="" loading="lazy" width="600" height="450" /></button><figcaption>Illustration: Our 2 separate playgrounds (for babies and older toddlers)</figcaption></figure>
+          <figure class="gallery-card"><button type="button" class="gallery-open" aria-label="Illustration: Arts and crafts corner – View larger"><img src="../images/gallery-art.svg" alt="" loading="lazy" width="600" height="450" /></button><figcaption>Illustration: Arts and crafts corner</figcaption></figure>
+          <figure class="gallery-card"><button type="button" class="gallery-open" aria-label="Illustration: Story and reading corner – View larger"><img src="../images/gallery-reading.svg" alt="" loading="lazy" width="600" height="450" /></button><figcaption>Illustration: Story and reading corner</figcaption></figure>
+          <figure class="gallery-card"><button type="button" class="gallery-open" aria-label="Illustration: Dining area for home-cooked meals – View larger"><img src="../images/gallery-meals.svg" alt="" loading="lazy" width="600" height="450" /></button><figcaption>Illustration: Dining area for home-cooked meals</figcaption></figure>
+          <figure class="gallery-card"><button type="button" class="gallery-open" aria-label="Illustration: Music and movement time – View larger"><img src="../images/gallery-music.svg" alt="" loading="lazy" width="600" height="450" /></button><figcaption>Illustration: Music and movement time</figcaption></figure>
         </div>
       </div>
     </section>
@@ -466,21 +472,21 @@
       <img src="../images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
     </div>
 
-    <!-- Weekly Kosher Meal Menu -->
+    <!-- Weekly Meal Menu -->
     <section id="menu" class="section">
       <div class="container">
         <div class="section-header">
           <img class="menu-header-icon" src="../images/icons/apple.webp" alt="" width="44" height="44" loading="lazy" />
           <span class="section-kicker">Weekly Menu</span>
           <h2>Little Stars Weekly Meal Menu</h2>
-          <p class="section-lead">Fresh kosher meals cooked daily in our kitchen by our private cook.</p>
+          <p class="section-lead">Fresh home-cooked meals made daily in our kitchen by our private cook.</p>
         </div>
 
         <div class="menu-desktop">
           <table class="menu-table"><thead><tr><th scope="col" class="menu-corner"></th><th scope="col">Sunday</th><th scope="col">Monday</th><th scope="col">Tuesday</th><th scope="col">Wednesday</th><th scope="col">Thursday</th></tr></thead><tbody><tr><th scope="row" class="menu-meal-col">Breakfast</th><td><ul class="menu-cell-list"><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>White cheese</li><li>Omelette</li><li>Yellow cheese</li></ul></td><td><ul class="menu-cell-list"><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>Cottage cheese</li><li>Tuna / sardines</li><li>Olives</li></ul></td><td><ul class="menu-cell-list"><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>White cheese</li><li>Hard-boiled egg</li><li>Yellow cheese</li></ul></td><td><ul class="menu-cell-list"><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>Cottage cheese</li><li>Tuna / sardines</li><li>Olives</li></ul></td><td><ul class="menu-cell-list"><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>White cheese</li><li>Omelette</li></ul></td></tr><tr><th scope="row" class="menu-meal-col">Lunch</th><td><ul class="menu-cell-list"><li>Chicken patties</li><li>Rice</li><li>Lentils in sauce</li></ul></td><td><ul class="menu-cell-list"><li>Beef bolognese</li><li>Pasta</li><li>Carrots in sauce</li></ul></td><td><ul class="menu-cell-list"><li>Chicken (quarters)</li><li>Couscous</li><li>Soup</li><li>Vegetables</li></ul></td><td><ul class="menu-cell-list"><li>Turkey patties</li><li>Israeli couscous (ptitim)</li><li>Green beans</li></ul></td><td><ul class="menu-cell-list"><li>Oven-baked chicken schnitzel</li><li>Rice</li><li>Green peas</li></ul></td></tr><tr><th scope="row" class="menu-meal-col">Afternoon Snack</th><td><ul class="menu-cell-list"><li>Sandwich</li><li>Fresh fruit</li></ul></td><td><ul class="menu-cell-list"><li>Sandwich</li><li>Fresh fruit</li></ul></td><td><ul class="menu-cell-list"><li>Sandwich</li><li>Fresh fruit</li></ul></td><td><ul class="menu-cell-list"><li>Sandwich</li><li>Fresh fruit</li></ul></td><td><ul class="menu-cell-list"><li>Sandwich</li><li>Fresh fruit</li></ul></td></tr></tbody></table>
         </div>
 
-        <div class="menu-mobile"><div class="menu-day-tabs" role="tablist"><button type="button" class="menu-day-tab active" role="tab" aria-selected="true" data-day-index="0">Sun</button><button type="button" class="menu-day-tab" role="tab" aria-selected="false" data-day-index="1">Mon</button><button type="button" class="menu-day-tab" role="tab" aria-selected="false" data-day-index="2">Tue</button><button type="button" class="menu-day-tab" role="tab" aria-selected="false" data-day-index="3">Wed</button><button type="button" class="menu-day-tab" role="tab" aria-selected="false" data-day-index="4">Thu</button></div><div class="menu-day-panel" role="tabpanel" data-day-panel="0"><h3 class="menu-mobile-day-title">Sunday</h3><div class="menu-mobile-meal"><h4>Breakfast</h4><ul><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>White cheese</li><li>Omelette</li><li>Yellow cheese</li></ul></div><div class="menu-mobile-meal"><h4>Lunch</h4><ul><li>Chicken patties</li><li>Rice</li><li>Lentils in sauce</li></ul></div><div class="menu-mobile-meal"><h4>Afternoon Snack</h4><ul><li>Sandwich</li><li>Fresh fruit</li></ul></div></div><div class="menu-day-panel" role="tabpanel" data-day-panel="1" hidden><h3 class="menu-mobile-day-title">Monday</h3><div class="menu-mobile-meal"><h4>Breakfast</h4><ul><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>Cottage cheese</li><li>Tuna / sardines</li><li>Olives</li></ul></div><div class="menu-mobile-meal"><h4>Lunch</h4><ul><li>Beef bolognese</li><li>Pasta</li><li>Carrots in sauce</li></ul></div><div class="menu-mobile-meal"><h4>Afternoon Snack</h4><ul><li>Sandwich</li><li>Fresh fruit</li></ul></div></div><div class="menu-day-panel" role="tabpanel" data-day-panel="2" hidden><h3 class="menu-mobile-day-title">Tuesday</h3><div class="menu-mobile-meal"><h4>Breakfast</h4><ul><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>White cheese</li><li>Hard-boiled egg</li><li>Yellow cheese</li></ul></div><div class="menu-mobile-meal"><h4>Lunch</h4><ul><li>Chicken (quarters)</li><li>Couscous</li><li>Soup</li><li>Vegetables</li></ul></div><div class="menu-mobile-meal"><h4>Afternoon Snack</h4><ul><li>Sandwich</li><li>Fresh fruit</li></ul></div></div><div class="menu-day-panel" role="tabpanel" data-day-panel="3" hidden><h3 class="menu-mobile-day-title">Wednesday</h3><div class="menu-mobile-meal"><h4>Breakfast</h4><ul><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>Cottage cheese</li><li>Tuna / sardines</li><li>Olives</li></ul></div><div class="menu-mobile-meal"><h4>Lunch</h4><ul><li>Turkey patties</li><li>Israeli couscous (ptitim)</li><li>Green beans</li></ul></div><div class="menu-mobile-meal"><h4>Afternoon Snack</h4><ul><li>Sandwich</li><li>Fresh fruit</li></ul></div></div><div class="menu-day-panel" role="tabpanel" data-day-panel="4" hidden><h3 class="menu-mobile-day-title">Thursday</h3><div class="menu-mobile-meal"><h4>Breakfast</h4><ul><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>White cheese</li><li>Omelette</li></ul></div><div class="menu-mobile-meal"><h4>Lunch</h4><ul><li>Oven-baked chicken schnitzel</li><li>Rice</li><li>Green peas</li></ul></div><div class="menu-mobile-meal"><h4>Afternoon Snack</h4><ul><li>Sandwich</li><li>Fresh fruit</li></ul></div></div></div>
+        <div class="menu-mobile"><div class="menu-day-tabs" role="tablist" aria-label="Little Stars Weekly Meal Menu"><button type="button" class="menu-day-tab active" role="tab" id="menu-tab-0" aria-controls="menu-panel-0" aria-label="Sunday" aria-selected="true" tabindex="0" data-day-index="0">Sun</button><button type="button" class="menu-day-tab" role="tab" id="menu-tab-1" aria-controls="menu-panel-1" aria-label="Monday" aria-selected="false" tabindex="-1" data-day-index="1">Mon</button><button type="button" class="menu-day-tab" role="tab" id="menu-tab-2" aria-controls="menu-panel-2" aria-label="Tuesday" aria-selected="false" tabindex="-1" data-day-index="2">Tue</button><button type="button" class="menu-day-tab" role="tab" id="menu-tab-3" aria-controls="menu-panel-3" aria-label="Wednesday" aria-selected="false" tabindex="-1" data-day-index="3">Wed</button><button type="button" class="menu-day-tab" role="tab" id="menu-tab-4" aria-controls="menu-panel-4" aria-label="Thursday" aria-selected="false" tabindex="-1" data-day-index="4">Thu</button></div><div class="menu-day-panel" role="tabpanel" id="menu-panel-0" aria-labelledby="menu-tab-0" data-day-panel="0"><h3 class="menu-mobile-day-title">Sunday</h3><div class="menu-mobile-meal"><h4>Breakfast</h4><ul><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>White cheese</li><li>Omelette</li><li>Yellow cheese</li></ul></div><div class="menu-mobile-meal"><h4>Lunch</h4><ul><li>Chicken patties</li><li>Rice</li><li>Lentils in sauce</li></ul></div><div class="menu-mobile-meal"><h4>Afternoon Snack</h4><ul><li>Sandwich</li><li>Fresh fruit</li></ul></div></div><div class="menu-day-panel" role="tabpanel" id="menu-panel-1" aria-labelledby="menu-tab-1" data-day-panel="1" hidden><h3 class="menu-mobile-day-title">Monday</h3><div class="menu-mobile-meal"><h4>Breakfast</h4><ul><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>Cottage cheese</li><li>Tuna / sardines</li><li>Olives</li></ul></div><div class="menu-mobile-meal"><h4>Lunch</h4><ul><li>Beef bolognese</li><li>Pasta</li><li>Carrots in sauce</li></ul></div><div class="menu-mobile-meal"><h4>Afternoon Snack</h4><ul><li>Sandwich</li><li>Fresh fruit</li></ul></div></div><div class="menu-day-panel" role="tabpanel" id="menu-panel-2" aria-labelledby="menu-tab-2" data-day-panel="2" hidden><h3 class="menu-mobile-day-title">Tuesday</h3><div class="menu-mobile-meal"><h4>Breakfast</h4><ul><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>White cheese</li><li>Hard-boiled egg</li><li>Yellow cheese</li></ul></div><div class="menu-mobile-meal"><h4>Lunch</h4><ul><li>Chicken (quarters)</li><li>Couscous</li><li>Soup</li><li>Vegetables</li></ul></div><div class="menu-mobile-meal"><h4>Afternoon Snack</h4><ul><li>Sandwich</li><li>Fresh fruit</li></ul></div></div><div class="menu-day-panel" role="tabpanel" id="menu-panel-3" aria-labelledby="menu-tab-3" data-day-panel="3" hidden><h3 class="menu-mobile-day-title">Wednesday</h3><div class="menu-mobile-meal"><h4>Breakfast</h4><ul><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>Cottage cheese</li><li>Tuna / sardines</li><li>Olives</li></ul></div><div class="menu-mobile-meal"><h4>Lunch</h4><ul><li>Turkey patties</li><li>Israeli couscous (ptitim)</li><li>Green beans</li></ul></div><div class="menu-mobile-meal"><h4>Afternoon Snack</h4><ul><li>Sandwich</li><li>Fresh fruit</li></ul></div></div><div class="menu-day-panel" role="tabpanel" id="menu-panel-4" aria-labelledby="menu-tab-4" data-day-panel="4" hidden><h3 class="menu-mobile-day-title">Thursday</h3><div class="menu-mobile-meal"><h4>Breakfast</h4><ul><li>Cut vegetables or salad</li><li>Bread</li><li>Tahini</li><li>White cheese</li><li>Omelette</li></ul></div><div class="menu-mobile-meal"><h4>Lunch</h4><ul><li>Oven-baked chicken schnitzel</li><li>Rice</li><li>Green peas</li></ul></div><div class="menu-mobile-meal"><h4>Afternoon Snack</h4><ul><li>Sandwich</li><li>Fresh fruit</li></ul></div></div></div>
       </div>
     </section>
 
@@ -494,10 +500,10 @@
       <div class="container">
         <div class="section-header">
           <span class="section-kicker">Holiday Calendar</span>
-          <h2>Holiday Calendar 2026-2027</h2>
+          <h2 id="holidays-title">Holiday Calendar 2026-2027</h2>
           <p class="section-lead">Days when the kindergarten is closed or open shorter hours.</p>
         </div>
-        <div class="holidays-wrap">
+        <div class="holidays-wrap" role="region" aria-labelledby="holidays-title" tabindex="0">
           <table class="menu-table holidays-table">
             <thead>
               <tr><th scope="col">Holiday</th><th scope="col">Days</th><th scope="col">Dates</th></tr>
@@ -589,10 +595,10 @@
 
         <div class="map-frame">
           <iframe
-            title="Little Stars Kindergarten - Google Maps"
+            title="Google Maps: kindergarten location"
             src="https://www.google.com/maps?q=%D7%A9%D7%9C%D7%9E%D7%94+%D7%94%D7%9E%D7%9C%D7%9A+25%2C+%D7%A7%D7%A8%D7%99%D7%AA+%D7%92%D7%AA&amp;z=16&amp;output=embed"
             loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
+            referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen>
           </iframe>
         </div>
@@ -612,15 +618,15 @@
           </div>
         </div>
         <div class="lang-switcher footer-langs">
-          <a href="../" class="lang-pill" data-lang="he" title="עברית">עב</a>
-          <a href="../en/" class="lang-pill active" data-lang="en" title="English" aria-current="page">EN</a>
-          <a href="../ru/" class="lang-pill" data-lang="ru" title="Русский">RU</a>
+          <a href="../" class="lang-pill" data-lang="he" lang="he" hreflang="he" title="עברית">עב</a>
+          <a href="../en/" class="lang-pill active" data-lang="en" lang="en" hreflang="en" title="English" aria-current="page">EN</a>
+          <a href="../ru/" class="lang-pill" data-lang="ru" lang="ru" hreflang="ru" title="Русский">RU</a>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span class="copyright">© 2026 Little Stars Kindergarten. All rights reserved.</span>
-        <nav class="footer-legal-links" aria-label="Legal">
+        <nav class="footer-legal-links" aria-label="Legal information">
           <a href="privacy/">Privacy Policy</a>
           <span class="footer-sep" aria-hidden="true">·</span>
           <a href="terms/">Terms of Use</a>
@@ -663,8 +669,8 @@
   </div>
 
   <!-- Lightbox Modal for Gallery -->
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo preview">
-    <button class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged view">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
     <figure class="lightbox-figure">
       <img id="lightbox-img" src="" alt="" />
       <figcaption id="lightbox-caption"></figcaption>
@@ -672,6 +678,7 @@
   </div>
 
   <script type="application/json" id="reg-data">{"openDate": "2027-01-01", "badge": {"before": "2027-2028 School Year Registration Opens January 1", "tomorrow": "2027-2028 School Year Registration Opens Tomorrow!", "days": {"other": "2027-2028 School Year Registration Opens in {n} Days"}, "open": "2027-2028 School Year Registration Is Open!"}, "pill": {"before": "2027-2028 School Year | Opens Jan 1", "tomorrow": "2027-2028 School Year | Opens Tomorrow!", "days": {"other": "2027-2028 School Year | Opens in {n} Days"}, "open": "2027-2028 Registration Is Open!"}}</script>
+  <script type="application/json" id="ui-strings">{"close": "Close", "lightboxLabel": "Enlarged view", "openLarger": "View larger", "errorRequired": "Please fill in this field.", "errorConsent": "Please tick the consent box to send your details.", "errorPhone": "Please enter a valid phone number (9 to 15 digits).", "holidayPast": "(past)", "holidayNext": "(next)"}</script>
   <script src="../main.js" defer></script>
 </body>
 </html>

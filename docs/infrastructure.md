@@ -54,6 +54,7 @@ For building and editing the site itself, see the [README](../README.md).
 | Build | App → Settings → Components | Build strategy HTML, no build command, output dir **`dist`** (see [Deploying](#deploying)) |
 | Custom domains | App → Networking → Domains | `gankohavim.com` (PRIMARY, Active), `www.gankohavim.com` (Active), management: **"We manage your domain"** |
 | Redirect rule | App → Networking → HTTP redirect rules | `www.gankohavim.com` `/` → `gankohavim.com`, **301** |
+| Error page | App → Settings → Components → `gankohavim` → **Custom Pages** | **Error document: `404.html`** (the localized page `build.py` writes to `dist/404.html`; without it visitors get App Platform's generic English 404) |
 | Edge caching | App → Networking → Advanced | ON (cannot be disabled for static sites) |
 | Email obfuscation | App → Networking → Advanced | ON |
 | Static ingress IPs | App → Overview → Networking | `162.159.140.98`, `172.66.0.96` |
@@ -130,6 +131,14 @@ There is no manual deploy step.
 > `dist/` is generated locally with `python3 build.py` and committed, so App Platform needs no build
 > command. If the output directory is left on *Auto*, App Platform serves the repo root instead, where
 > `index.html` is only the old "coming soon" page.
+>
+> The build also writes `dist/404.html`. App Platform only serves it if **Custom Pages → Error
+> document** is set to `404.html` (see [What's configured](#whats-configured)).
+>
+> App Platform can't add HTTP security headers to a static site, so `build.py` puts a
+> Content-Security-Policy and a Referrer-Policy into each page as `<meta>` tags. The CSP allows only the
+> site itself, Google Fonts, the Google Maps iframe and Google Apps Script (`script.google.com`,
+> `script.googleusercontent.com`) for the form. The build stops if `FORM_ENDPOINT` points anywhere else.
 
 ---
 
@@ -209,7 +218,7 @@ DigitalOcean's GitHub app is installed on the `GanKohavimKtanim` org with access
 | Push didn't update the site | DigitalOcean → App → **Activity** — check the build log |
 | "No components detected" / old page shown | The component's output directory must be `dist`, and `dist/index.html` must be committed (run `python3 build.py`) |
 | Site works on phone but not on your computer | Local DNS cache. macOS: `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` · Firefox: `about:networking#dns` → Clear DNS Cache |
-| Certificate error | Make sure no **CAA** record was added in DNS (it would block App Platform's certificate renewal) |
+| Certificate error | If the zone has any **CAA** record, it must also authorize the CAs App Platform uses (`letsencrypt.org` and `pki.goog`). A CAA record that leaves them out blocks certificate issuance and renewal. With no CAA record at all, any CA may issue. |
 | Domain expired | Spaceship → Domain Manager → check auto-renew & payment card |
 
 Check DNS from a terminal:

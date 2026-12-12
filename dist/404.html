@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <!-- CSP: build.py fills in the policy plus sha256 hashes of the inline script and style blocks -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SZj4xwCzL1v867ZgCnDyWKJ2kmETQ+5N6+6ERmuD/i8='; style-src 'self' https://fonts.googleapis.com 'sha256-sfdlWmpP+pqLO4kc6nEdAsbIvO+fztC+hMEP/4dbIek='; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script>
+    /* Apply the saved or system theme before first paint (no light flash in dark mode). */
+    (function () {
+      try {
+        var t = localStorage.getItem("kg_theme");
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הדף לא נמצא | גן כוכבים קטנים</title>
+  <meta name="robots" content="noindex" />
+  <!-- Served for any missing path, so every URL here is root-absolute. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&family=Varela+Round&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="/images/logo.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    :root {
+      --primary: #F6B49B;
+      --primary-dark: #E8957A;
+      --primary-text: #A94C36;
+      --primary-text-hover: #8F3F2C;
+      --ink: #2E4560;
+      --honey: #F4C553;
+      --sage: #8CCBB0;
+      --cream: #FFF8F2;
+      --sky: #EAF7F1;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="גן כוכבים קטנים">
+        <img src="/images/logo.png" alt="גן כוכבים קטנים" class="brand-logo" width="44" height="44" />
+        <span class="brand-name">גן כוכבים קטנים</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" class="legal-main">
+    <div class="container legal-container">
+      <div class="legal-body">
+        <section class="not-found-block" lang="he" dir="rtl"><h1>הדף לא נמצא</h1><p>הדף שחיפשתם לא קיים או שהועבר למקום אחר.</p><p><a href="/" hreflang="he">לדף הבית בעברית</a></p></section>
+        <section class="not-found-block" lang="en" dir="ltr"><h2>Page not found</h2><p>The page you are looking for doesn&#x27;t exist or has moved.</p><p><a href="/en/" hreflang="en">Go to the English home page</a></p></section>
+        <section class="not-found-block" lang="ru" dir="ltr"><h2>Страница не найдена</h2><p>Такой страницы нет, или она переехала по другому адресу.</p><p><a href="/ru/" hreflang="ru">На главную страницу на русском</a></p></section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

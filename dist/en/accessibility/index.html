@@ -2,6 +2,9 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
+  <!-- CSP: build.py fills in the policy plus sha256 hashes of the inline script and style blocks -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SZj4xwCzL1v867ZgCnDyWKJ2kmETQ+5N6+6ERmuD/i8='; style-src 'self' https://fonts.googleapis.com 'sha256-sfdlWmpP+pqLO4kc6nEdAsbIvO+fztC+hMEP/4dbIek='; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>
     /* Apply the saved or system theme before first paint (no light flash in dark mode). */
     (function () {
@@ -14,7 +17,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Accessibility Statement | Little Stars Kindergarten</title>
-  <meta name="description" content="Accessibility statement for Little Stars Kindergarten website in accordance with Israeli Standard IS 5568." />
+  <meta name="description" content="Accessibility statement for the Little Stars Kindergarten website: adjustments made, known limitations and how to contact us." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://gankohavim.com/en/accessibility/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,15 +27,15 @@
   <link rel="stylesheet" href="../../styles.css" />
   <style>
     :root {
-      --primary: #E2785E;
-      --primary-dark: #C96147;
-      --primary-text: #B3513A;
-      --primary-text-hover: #9A4532;
-      --ink: #1B3B59;
+      --primary: #F6B49B;
+      --primary-dark: #E8957A;
+      --primary-text: #A94C36;
+      --primary-text-hover: #8F3F2C;
+      --ink: #2E4560;
       --honey: #F4C553;
-      --sage: #7BA87E;
-      --cream: #FAF8F0;
-      --sky: #EAF4FA;
+      --sage: #8CCBB0;
+      --cream: #FFF8F2;
+      --sky: #EAF7F1;
     }
   </style>
 </head>
@@ -63,14 +66,19 @@
       <div class="legal-body">
         <h2>Our Commitment to Accessibility</h2>
         <p>Little Stars Kindergarten is committed to providing an equal, respectful, and accessible experience for all parents and visitors, including people with disabilities.</p>
-        <p>This website has been designed and adapted in accordance with Israeli Standard IS 5568 for Web Content Accessibility (Level AA, aligned with WCAG 2.0/2.1).</p>
-        <h2>Accessibility Features Implemented</h2>
-        <ul><li>Full keyboard-only navigation (Tab, Shift+Tab, Enter, Esc) and a Skip to Main Content link.</li><li>Clear semantic heading hierarchy and ARIA labels for screen readers.</li><li>Built-in Accessibility Menu offering text resizing, high contrast, grayscale, link underlining, and a readable standard font.</li><li>Alternative text (Alt) descriptions for images and responsive mobile-friendly design.</li><li>Clear color contrast and properly labeled accessible forms.</li></ul>
+        <p>This website aims to meet Israeli Standard IS 5568 for web content accessibility at level AA, which is based on WCAG 2.0. We keep checking and improving the site.</p>
+        <h2>Accessibility Adjustments Made</h2>
+        <ul><li>A Skip to Main Content link and keyboard navigation (Tab, Shift+Tab, Enter, Space, Esc), with a clear focus indicator.</li><li>A semantic heading structure, a declared page language (Hebrew, English or Russian) and labels on controls, for easier use with screen readers.</li><li>A built-in Accessibility Menu: larger and smaller text, high contrast, grayscale, link highlighting and a readable font.</li><li>A dark display mode, and a layout that adapts to phones, tablets and computers.</li><li>Alternative text (Alt) for images and illustrations that carry content. Decorative icons are hidden from screen readers.</li><li>The main text colors were checked for contrast against their backgrounds, and every form field has a visible label.</li></ul>
+        <h2>Known Limitations</h2>
+        <p>Some parts of the site are not yet fully accessible, or are outside our control:</p>
+        <ul><li>The embedded map is an external Google Maps service, and its accessibility depends on Google. The full address is shown as text next to the map, with a link to open it in Google Maps.</li><li>The WhatsApp buttons open WhatsApp, an external service whose accessibility we don&#x27;t control. You can always reach us by phone as well.</li><li>The gallery images are illustrations, not photos taken at the kindergarten.</li></ul>
+        <h2>Accessibility Review</h2>
+        <p>The site was last reviewed on 12.12.2026, with a manual keyboard navigation check and a color contrast check.</p>
         <h2>Physical Accessibility</h2>
-        <p>The kindergarten is located at 25 Shlomo HaMelech St, Kiryat Gat. If you require any physical assistance or special arrangements when visiting, please call us in advance and we will gladly help.</p>
+        <p>The kindergarten is located at 25 Shlomo HaMelech St, Kiryat Gat. For details on physical accessibility at the kindergarten, or if you need any adjustment or help when visiting, please contact us in advance by phone or WhatsApp and we will gladly help.</p>
         <h2>Accessibility Contact</h2>
-        <p>Despite our efforts to keep every page accessible, some areas may still need improvement. If you encounter any accessibility barrier on the website or at the kindergarten, please reach out and we will address it promptly:</p>
-        <ul><li>Accessibility Coordinator: Little Stars Kindergarten Management</li><li>Phone &amp; WhatsApp: 050-791-9763</li><li>Address: 25 Shlomo HaMelech St, Kiryat Gat</li></ul>
+        <p>Despite our efforts, some parts of the site may still need improvement. If you encounter any accessibility barrier on the website or at the kindergarten, please reach out and we will address it promptly:</p>
+        <ul><li>Accessibility inquiries: Little Stars Kindergarten Management</li><li>Phone: 050-791-9763</li><li>WhatsApp (text messages welcome): 050-791-9763</li><li>Address: 25 Shlomo HaMelech St, Kiryat Gat</li></ul>
       </div>
     </div>
   </main>
@@ -88,7 +96,7 @@
       </div>
       <div class="footer-bottom">
         <span class="copyright">© 2026 Little Stars Kindergarten. All rights reserved.</span>
-        <nav class="footer-legal-links" aria-label="Legal">
+        <nav class="footer-legal-links" aria-label="Legal information">
           <a href="../privacy/">Privacy Policy</a>
           <span class="footer-sep" aria-hidden="true">·</span>
           <a href="../terms/">Terms of Use</a>

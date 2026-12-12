@@ -12,7 +12,9 @@ Outputs a portable static website into ./dist/
 
 from __future__ import annotations
 
+import base64
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -35,7 +37,8 @@ ABOUT_ICON_FILES = {
     "globe": "images/icons/rainbow.webp",
     "music": "images/icons/music.webp",
     "balloons": "images/icons/balloons.webp",
-    "ministry": "images/icons/ministry.svg",
+    # A neutral book icon: the old seal-like ministry icon (removed) looked like an official emblem.
+    "ministry": "images/icons/book.webp",
     "camera": "images/icons/camera.svg",
 }
 
@@ -45,6 +48,28 @@ ABOUT_ICON_FILES = {
 # scripts/google-apps-script.gs.
 START_DATE_CODES = ["now", "sep2027", "flexible"]
 CONTACT_PREF_CODES = ["whatsapp", "phone"]
+
+# Hosts the lead form may POST to. connect-src in the CSP allows exactly these,
+# and the build refuses any other FORM_ENDPOINT.
+FORM_ENDPOINT_PREFIX = "https://script.google.com/"
+
+# Content-Security-Policy (sent as a <meta>, App Platform can't add headers).
+# Inline <script>/<style> blocks are allowed by sha256 hashes computed at build
+# time (see csp_for), so editing the theme script or brand colors needs no
+# manual hash update. JSON <script type="application/json"/"application/ld+json">
+# blocks are not executed and need nothing. wa.me links are navigations.
+CSP_BASE = {
+    "default-src": ["'self'"],
+    "script-src": ["'self'"],
+    "style-src": ["'self'", "https://fonts.googleapis.com"],
+    "font-src": ["https://fonts.gstatic.com"],
+    "img-src": ["'self'"],
+    "frame-src": ["https://www.google.com", "https://maps.google.com"],
+    "connect-src": ["'self'", "https://script.google.com", "https://script.googleusercontent.com"],
+    "object-src": ["'none'"],
+    "base-uri": ["'self'"],
+    "form-action": ["'self'"],
+}
 
 SCHEDULE_ICON_FILES = [
     "images/icons/house.webp",
@@ -75,6 +100,48 @@ def relative_lang_href(current_lang: str, target_lang: str, default_lang: str) -
     if current_lang == default_lang:
         return "./" if target_lang == default_lang else f"./{target_lang}/"
     return "../" if target_lang == default_lang else f"../{target_lang}/"
+
+
+def _sha256_source(text: str) -> str:
+    digest = hashlib.sha256(text.encode("utf-8")).digest()
+    return "'sha256-" + base64.b64encode(digest).decode("ascii") + "'"
+
+
+def csp_for(page_html: str) -> str:
+    """CSP for a rendered page: CSP_BASE plus hashes of its inline <script>/<style> blocks.
+
+    Only bare `<script>` tags are executable inline scripts here. Any other
+    <script> must have a src or be a JSON data block, otherwise the build stops
+    (it would be blocked by the CSP in the browser).
+    """
+    page_html = re.sub(r"<!--.*?-->", "", page_html, flags=re.S)  # comments may mention <script>
+    for tag in re.findall(r"<script\b[^>]*>", page_html):
+        if tag == "<script>" or " src=" in tag or 'type="application/json"' in tag or 'type="application/ld+json"' in tag:
+            continue
+        raise SystemExit(f"CSP: unsupported inline <script> tag {tag!r}; use a bare <script> or a src")
+    if re.search(r"\son[a-z]+\s*=", page_html) or re.search(r'\sstyle\s*=\s*"', page_html):
+        raise SystemExit("CSP: inline event handlers or style attributes are blocked; use main.js / styles.css")
+    policy = {k: list(v) for k, v in CSP_BASE.items()}
+    policy["script-src"] += [_sha256_source(b) for b in re.findall(r"<script>(.*?)</script>", page_html, re.S)]
+    policy["style-src"] += [_sha256_source(b) for b in re.findall(r"<style>(.*?)</style>", page_html, re.S)]
+    return "; ".join(f"{k} {' '.join(dict.fromkeys(v))}" for k, v in policy.items())
+
+
+def apply_csp(page_html: str) -> str:
+    if page_html.count("{{csp}}") != 1:
+        raise SystemExit("template must contain exactly one {{csp}} placeholder")
+    # Double-quoted attribute: only & < > need escaping, so the policy stays readable.
+    return page_html.replace("{{csp}}", html.escape(csp_for(page_html), quote=False))
+
+
+def prune_empty(value):
+    """Drop empty strings, lists and dicts (recursively) so JSON-LD has no blank fields."""
+    if isinstance(value, dict):
+        pruned = {k: prune_empty(v) for k, v in value.items()}
+        return {k: v for k, v in pruned.items() if v not in ("", [], {}, None)}
+    if isinstance(value, list):
+        return [v for v in (prune_empty(x) for x in value) if v not in ("", [], {}, None)]
+    return value
 
 
 def build_json_ld(site: dict, t: dict, canonical_url: str, site_url: str) -> str:
@@ -118,7 +185,9 @@ def build_json_ld(site: dict, t: dict, canonical_url: str, site_url: str) -> str
         "availableLanguage": ["Hebrew", "English", "Russian"],
         "sameAs": same_as,
     }
-    return json.dumps(data, ensure_ascii=False, indent=2)
+    # Empty fields (e.g. no email yet) are left out rather than published blank.
+    # "</" is escaped so a value can never close the <script> block.
+    return json.dumps(prune_empty(data), ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
 def icon_path(name: str) -> str:
@@ -219,7 +288,7 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         short_label = esc(all_langs[code]["shortLabel"])
         full_label = esc(all_langs[code]["label"])
         switcher_parts.append(
-            f'<a href="{href}" class="lang-pill{active_cls}" data-lang="{code}" title="{full_label}"{aria_cur}>{short_label}</a>'
+            f'<a href="{href}" class="lang-pill{active_cls}" data-lang="{code}" lang="{code}" hreflang="{code}" title="{full_label}"{aria_cur}>{short_label}</a>'
         )
     lang_switcher_html = "\n          ".join(switcher_parts)
 
@@ -299,7 +368,8 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
 
     menu_tabs_html = "".join(
         f'<button type="button" class="menu-day-tab{" active" if i == 0 else ""}" '
-        f'role="tab" aria-selected="{"true" if i == 0 else "false"}" data-day-index="{i}">'
+        f'role="tab" id="menu-tab-{i}" aria-controls="menu-panel-{i}" aria-label="{esc(d["name"])}" '
+        f'aria-selected="{"true" if i == 0 else "false"}" tabindex="{"0" if i == 0 else "-1"}" data-day-index="{i}">'
         f'{esc(d["short"])}</button>'
         for i, d in enumerate(menu_days)
     )
@@ -311,7 +381,8 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         l_items = "".join(f"<li>{esc(x)}</li>" for x in d.get("lunch", []))
         s_items = "".join(f"<li>{esc(x)}</li>" for x in d.get("snack", []))
         menu_panels_html.append(
-            f'<div class="menu-day-panel" role="tabpanel" data-day-panel="{i}"{hidden_attr}>'
+            f'<div class="menu-day-panel" role="tabpanel" id="menu-panel-{i}" aria-labelledby="menu-tab-{i}" '
+            f'data-day-panel="{i}"{hidden_attr}>'
             f'<h3 class="menu-mobile-day-title">{esc(d["name"])}</h3>'
             f'<div class="menu-mobile-meal"><h4>{esc(meals_meta.get("breakfast", ""))}</h4><ul>{b_items}</ul></div>'
             f'<div class="menu-mobile-meal"><h4>{esc(meals_meta.get("lunch", ""))}</h4><ul>{l_items}</ul></div>'
@@ -320,16 +391,21 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         )
     menu_mobile_html = (
         f'<div class="menu-mobile">'
-        f'<div class="menu-day-tabs" role="tablist">{menu_tabs_html}</div>'
+        f'<div class="menu-day-tabs" role="tablist" aria-label="{esc(menu.get("title", ""))}">{menu_tabs_html}</div>'
         f'{"".join(menu_panels_html)}'
         f"</div>"
     )
 
     # Gallery
+    # Each card is a real <button> (Enter/Space work natively) that opens the
+    # lightbox; its name is "<caption> – <view larger>" in the page language.
     captions = t["gallery"]["captions"]
+    open_larger = t["a11y"]["openLarger"]
     gallery_html = "\n          ".join(
-        f'<figure class="gallery-card" tabindex="0">'
-        f'<img src="{asset_prefix}{esc(photo["src"])}" alt="{esc(captions.get(photo["key"], brand_name))}" loading="lazy" width="600" height="450" />'
+        f'<figure class="gallery-card">'
+        f'<button type="button" class="gallery-open" aria-label="{esc(captions.get(photo["key"], brand_name))} – {esc(open_larger)}">'
+        f'<img src="{asset_prefix}{esc(photo["src"])}" alt="" loading="lazy" width="600" height="450" />'
+        f'</button>'
         f'<figcaption>{esc(captions.get(photo["key"], ""))}</figcaption>'
         f'</figure>'
         for photo in site["images"]["gallery"]
@@ -379,6 +455,21 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         ensure_ascii=False,
     ).replace("</", "<\\/")
 
+    # Localized strings for texts that main.js creates or changes at runtime.
+    ui_json = json.dumps(
+        {
+            "close": t["a11y"]["close"],
+            "lightboxLabel": t["a11y"]["lightboxLabel"],
+            "openLarger": t["a11y"]["openLarger"],
+            "errorRequired": t["form"]["errorRequired"],
+            "errorConsent": t["form"]["errorConsent"],
+            "errorPhone": t["form"]["errorPhone"],
+            "holidayPast": t["a11y"]["holidayPast"],
+            "holidayNext": t["a11y"]["holidayNext"],
+        },
+        ensure_ascii=False,
+    ).replace("</", "<\\/")
+
     replacements = {
         "{{lang}}": esc(lang),
         "{{dir}}": esc(t["dir"]),
@@ -416,6 +507,7 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{reg_badge}}": esc(reg["badge"][reg_state]),
         "{{reg_pill}}": esc(reg["pill"][reg_state]),
         "{{reg_json}}": reg_json,
+        "{{ui_json}}": ui_json,
         "{{hero_headline}}": esc(t["hero"]["headline"]),
         "{{hero_subheadline}}": esc(t["hero"]["subheadline"]),
         "{{hero_primary_cta}}": esc(t["hero"]["primaryCta"]),
@@ -489,7 +581,12 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{form_contact_pref_options}}": contact_pref_html,
         "{{form_notes}}": esc(t["form"]["notes"]),
         "{{form_notes_ph}}": esc(t["form"]["notesPlaceholder"]),
-        "{{form_privacy_note}}": esc(t["form"]["privacyNote"]),
+        # The note must describe what the active form mode really does with the details.
+        "{{form_privacy_note}}": esc(t["form"]["privacyNote"][form_mode]),
+        "{{form_notes_hint}}": esc(t["form"]["notesHint"]),
+        "{{form_required_note}}": esc(t["form"]["requiredNote"]),
+        # Sent with each Sheet lead so the consent can be tied to the policy text shown.
+        "{{policy_version}}": esc(t["legal"]["privacy"]["updated"]),
         "{{form_consent_html}}": t["form"].get("consentHtml", ""),
         "{{form_success_title}}": esc(t["form"]["successTitle"]),
         "{{form_success_message}}": esc(t["form"]["successMessage"]),
@@ -525,16 +622,35 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{legal_accessibility}}": esc(t["legal"]["accessibilityLabel"]),
         "{{legal_privacy}}": esc(t["legal"]["privacyLabel"]),
         "{{legal_terms}}": esc(t["legal"]["termsLabel"]),
+        **a11y_label_replacements(t),
     }
 
     output = apply_conditionals(template, {"reviews": bool(t["reviews"]["items"])})
     for key, value in replacements.items():
         output = output.replace(key, value)
+    return finish_page(output, lang)
 
-    leftover = sorted(set(re.findall(r"\{\{[^}]*\}\}", output)))
+
+def a11y_label_replacements(t: dict) -> dict[str, str]:
+    """aria-label / title texts shared by the templates, in the page language."""
+    a = t["a11y"]
+    return {
+        "{{a11y_language_switcher}}": esc(a["languageSwitcher"]),
+        "{{a11y_main_nav}}": esc(a["mainNav"]),
+        "{{a11y_legal_nav}}": esc(a["legalNav"]),
+        "{{a11y_menu_toggle}}": esc(a["menuToggle"]),
+        "{{a11y_close}}": esc(a["close"]),
+        "{{a11y_lightbox_label}}": esc(a["lightboxLabel"]),
+        "{{a11y_map_title}}": esc(a["mapTitle"]),
+    }
+
+
+def finish_page(output: str, label: str) -> str:
+    """Insert the CSP, then fail on any placeholder left unreplaced."""
+    leftover = sorted(set(re.findall(r"\{\{[^}]*\}\}", output)) - {"{{csp}}"})
     if leftover:
-        raise SystemExit(f"[{lang}] unreplaced placeholders in template: {', '.join(leftover)}")
-    return output
+        raise SystemExit(f"[{label}] unreplaced placeholders in template: {', '.join(leftover)}")
+    return apply_csp(output)
 
 
 def apply_conditionals(template: str, flags: dict[str, bool]) -> str:
@@ -594,7 +710,8 @@ def render_legal_page(legal_template: str, site: dict, t: dict, page_key: str, s
         "{{color_bg_soft}}": esc(brand["bgSoft"]),
         "{{back_to_home}}": esc(t["legal"]["backToHome"]),
         "{{last_updated_label}}": esc(t["legal"]["lastUpdated"]),
-        "{{today_date}}": datetime.date.today().strftime("%d.%m.%Y"),
+        # A fixed per-document date from content, changed only when the text changes.
+        "{{updated_date}}": datetime.date.fromisoformat(page["updated"]).strftime("%d.%m.%Y"),
         "{{page_body_html}}": "\n        ".join(body_parts),
         "{{footer_tagline}}": esc(t["footer"]["tagline"]),
         "{{footer_rights}}": esc(t["footer"]["rights"]),
@@ -613,12 +730,57 @@ def render_legal_page(legal_template: str, site: dict, t: dict, page_key: str, s
         "{{legal_accessibility}}": esc(t["legal"]["accessibilityLabel"]),
         "{{legal_privacy}}": esc(t["legal"]["privacyLabel"]),
         "{{legal_terms}}": esc(t["legal"]["termsLabel"]),
+        **a11y_label_replacements(t),
     }
 
     out = legal_template
     for k, v in replacements.items():
         out = out.replace(k, v)
-    return out
+    return finish_page(out, f"{lang}/{page_key}")
+
+
+def render_404(template: str, site: dict, all_langs: dict[str, dict], site_url: str) -> str:
+    """dist/404.html: served by App Platform for any missing path, so all links are root-absolute.
+
+    Hebrew first (the page's language), then English and Russian, each marked with its own lang/dir.
+    """
+    default_lang = site.get("defaultLang", "he")
+    t = all_langs[default_lang]
+    brand = site["brand"]
+    blocks = []
+    for idx, code in enumerate([default_lang] + [c for c in LANGUAGES if c != default_lang]):
+        lt = all_langs[code]
+        nf = lt["notFound"]
+        heading = "h1" if idx == 0 else "h2"
+        blocks.append(
+            f'<section class="not-found-block" lang="{code}" dir="{esc(lt["dir"])}">'
+            f'<{heading}>{esc(nf["title"])}</{heading}>'
+            f'<p>{esc(nf["text"])}</p>'
+            f'<p><a href="{route_path(code, default_lang)}" hreflang="{code}">{esc(nf["home"])}</a></p>'
+            f'</section>'
+        )
+    replacements = {
+        "{{lang}}": esc(default_lang),
+        "{{dir}}": esc(t["dir"]),
+        "{{page_title}}": esc(t["notFound"]["title"]),
+        "{{brand_name}}": esc(site["names"].get(default_lang, site["names"]["he"])),
+        "{{brand_short}}": esc(site["shortNames"][default_lang]),
+        "{{logo_src}}": esc(site["images"]["logo"]),
+        "{{color_primary}}": esc(brand["primaryColor"]),
+        "{{color_primary_dark}}": esc(brand["primaryDark"]),
+        "{{color_primary_text}}": esc(brand["primaryText"]),
+        "{{color_primary_text_hover}}": esc(brand["primaryTextHover"]),
+        "{{color_secondary}}": esc(brand["secondaryColor"]),
+        "{{color_accent}}": esc(brand["accentColor"]),
+        "{{color_sage}}": esc(brand["sageColor"]),
+        "{{color_bg_warm}}": esc(brand["bgWarm"]),
+        "{{color_bg_soft}}": esc(brand["bgSoft"]),
+        "{{not_found_blocks_html}}": "\n        ".join(blocks),
+    }
+    out = template
+    for k, v in replacements.items():
+        out = out.replace(k, v)
+    return finish_page(out, "404")
 
 
 def build_sitemap(site_url: str, default_lang: str) -> str:
@@ -652,13 +814,21 @@ def build_robots(site_url: str) -> str:
 
 
 def main() -> None:
+    site_for_check = load_json(CONTENT_DIR / "site.json")
+    lic = site_for_check.get("license", {})
+    if lic.get("validTo") and datetime.date.today() > datetime.date.fromisoformat(lic["validTo"]):
+        print(f"WARNING: the daycare licence ({lic.get('institutionCode')}) expired on {lic['validTo']}. "
+              "Update content/site.json -> license and the licence wording on the site.")
     site = load_json(CONTENT_DIR / "site.json")
     all_langs = {lang: load_json(CONTENT_DIR / f"{lang}.json") for lang in LANGUAGES}
     template = (SRC_DIR / "template.html").read_text(encoding="utf-8")
     legal_template = (SRC_DIR / "legal-template.html").read_text(encoding="utf-8")
+    not_found_template = (SRC_DIR / "404-template.html").read_text(encoding="utf-8")
 
     site_url = os.environ.get("SITE_URL", site["siteUrl"]).rstrip("/")
     form_endpoint = os.environ.get("FORM_ENDPOINT", site["form"].get("appsScriptUrl", "")).strip()
+    if form_endpoint and not form_endpoint.startswith(FORM_ENDPOINT_PREFIX):
+        raise SystemExit(f"FORM_ENDPOINT must start with {FORM_ENDPOINT_PREFIX} (the CSP allows only Google Apps Script)")
     default_lang = site.get("defaultLang", "he")
 
     # Clean and recreate dist/
@@ -684,6 +854,9 @@ def main() -> None:
             legal_dir.mkdir(parents=True, exist_ok=True)
             (legal_dir / "index.html").write_text(legal_html, encoding="utf-8")
 
+    # Localized 404 page (App Platform: Settings -> Custom Pages -> Error document = 404.html)
+    (DIST_DIR / "404.html").write_text(render_404(not_found_template, site, all_langs, site_url), encoding="utf-8")
+
     # Write SEO files
     (DIST_DIR / "sitemap.xml").write_text(build_sitemap(site_url, default_lang), encoding="utf-8")
     (DIST_DIR / "robots.txt").write_text(build_robots(site_url), encoding="utf-8")
@@ -692,6 +865,7 @@ def main() -> None:
     print(f"  - {DIST_DIR / 'index.html'} (he - default)")
     print(f"  - {DIST_DIR / 'en' / 'index.html'} (en)")
     print(f"  - {DIST_DIR / 'ru' / 'index.html'} (ru)")
+    print(f"  - {DIST_DIR / '404.html'} (error page)")
     print(f"  - {DIST_DIR / 'sitemap.xml'} & robots.txt (SITE_URL={site_url})")
 
 

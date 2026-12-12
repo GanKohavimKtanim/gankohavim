@@ -2,6 +2,9 @@
 <html lang="ru" dir="ltr">
 <head>
   <meta charset="UTF-8" />
+  <!-- CSP: build.py fills in the policy plus sha256 hashes of the inline script and style blocks -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SZj4xwCzL1v867ZgCnDyWKJ2kmETQ+5N6+6ERmuD/i8='; style-src 'self' https://fonts.googleapis.com 'sha256-sfdlWmpP+pqLO4kc6nEdAsbIvO+fztC+hMEP/4dbIek='; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>
     /* Apply the saved or system theme before first paint (no light flash in dark mode). */
     (function () {
@@ -24,15 +27,15 @@
   <link rel="stylesheet" href="../../styles.css" />
   <style>
     :root {
-      --primary: #E2785E;
-      --primary-dark: #C96147;
-      --primary-text: #B3513A;
-      --primary-text-hover: #9A4532;
-      --ink: #1B3B59;
+      --primary: #F6B49B;
+      --primary-dark: #E8957A;
+      --primary-text: #A94C36;
+      --primary-text-hover: #8F3F2C;
+      --ink: #2E4560;
       --honey: #F4C553;
-      --sage: #7BA87E;
-      --cream: #FAF8F0;
-      --sky: #EAF4FA;
+      --sage: #8CCBB0;
+      --cream: #FFF8F2;
+      --sky: #EAF7F1;
     }
   </style>
 </head>
@@ -64,12 +67,12 @@
         <h2>Общие положения</h2>
         <p>Использование сайта детского сада «Маленькие звёздочки» регулируется настоящими Условиями использования. Пользуясь сайтом или отправляя форму заявки, вы соглашаетесь с этими условиями.</p>
         <h2>Информационный характер сайта и запись</h2>
-        <p>Сайт предназначен для ознакомления с садиком, его занятиями, меню, распорядком дня и контактами. Отправка формы на сайте является только запросом на визит или уточнение наличия мест и не является обязывающим договором о зачислении. Официальная запись оформляется лично с подписанием договора.</p>
+        <p>Сайт предназначен для ознакомления с садиком, его занятиями, меню, распорядком дня и контактами. Отправка формы на сайте является только запросом на визит или уточнение наличия мест и не является обязывающим договором о зачислении или гарантией места в садике. Официальная запись оформляется лично с подписанием договора.</p>
         <p>Часы работы, меню, кружки и распорядок дня могут обновляться в соответствии с календарём и потребностями садика.</p>
         <h2>Интеллектуальная собственность</h2>
         <p>Все материалы сайта, включая логотип, иллюстрации, фотографии, дизайн и тексты, принадлежат детскому саду «Маленькие звёздочки» и не могут использоваться в коммерческих целях без письменного согласия.</p>
         <h2>Внешние ссылки и ответственность</h2>
-        <p>Сайт содержит ссылки на внешние сервисы (WhatsApp, Google Maps). Детский сад не несёт ответственности за работу или политику сторонних сервисов.</p>
+        <p>Сайт содержит ссылки на внешние сервисы, такие как WhatsApp и Google Maps. Детский сад «Маленькие звёздочки» не несёт ответственности за работу или политику сторонних сервисов. Мы стараемся поддерживать информацию точной и актуальной, но возможны опечатки или временные изменения.</p>
         <h2>Применимое право</h2>
         <p>Настоящие Условия регулируются исключительно законодательством Государства Израиль, а споры подлежат рассмотрению в компетентных судах Израиля.</p>
       </div>
@@ -89,7 +92,7 @@
       </div>
       <div class="footer-bottom">
         <span class="copyright">© 2026 Детский сад «Маленькие звёздочки». Все права защищены.</span>
-        <nav class="footer-legal-links" aria-label="Legal">
+        <nav class="footer-legal-links" aria-label="Правовая информация">
           <a href="../privacy/">Политика конфиденциальности</a>
           <span class="footer-sep" aria-hidden="true">·</span>
           <a href="../terms/">Условия использования</a>
@@ -109,7 +112,7 @@
     <div class="a11y-panel" id="a11y-panel" hidden role="dialog" aria-label="Меню доступности">
       <div class="a11y-panel-head">
         <strong>Меню доступности</strong>
-        <button type="button" class="a11y-close" id="a11y-close" aria-label="Close">×</button>
+        <button type="button" class="a11y-close" id="a11y-close" aria-label="Закрыть">×</button>
       </div>
       <div class="a11y-controls">
         <button type="button" data-a11y="font-inc">Увеличить шрифт (+)</button>

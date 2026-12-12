@@ -2,6 +2,9 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
+  <!-- CSP: build.py fills in the policy plus sha256 hashes of the inline script and style blocks -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SZj4xwCzL1v867ZgCnDyWKJ2kmETQ+5N6+6ERmuD/i8='; style-src 'self' https://fonts.googleapis.com 'sha256-sfdlWmpP+pqLO4kc6nEdAsbIvO+fztC+hMEP/4dbIek='; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>
     /* Apply the saved or system theme before first paint (no light flash in dark mode). */
     (function () {
@@ -14,7 +17,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>הצהרת נגישות | גן כוכבים קטנים</title>
-  <meta name="description" content="הצהרת הנגישות של אתר גן כוכבים קטנים בקרית גת בהתאם לתקן הישראלי ת&quot;י 5568." />
+  <meta name="description" content="הצהרת הנגישות של אתר גן כוכבים קטנים בקרית גת: ההתאמות שבוצעו, מגבלות ידועות ודרכי פנייה." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://gankohavim.com/accessibility/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,15 +27,15 @@
   <link rel="stylesheet" href="../styles.css" />
   <style>
     :root {
-      --primary: #E2785E;
-      --primary-dark: #C96147;
-      --primary-text: #B3513A;
-      --primary-text-hover: #9A4532;
-      --ink: #1B3B59;
+      --primary: #F6B49B;
+      --primary-dark: #E8957A;
+      --primary-text: #A94C36;
+      --primary-text-hover: #8F3F2C;
+      --ink: #2E4560;
       --honey: #F4C553;
-      --sage: #7BA87E;
-      --cream: #FAF8F0;
-      --sky: #EAF4FA;
+      --sage: #8CCBB0;
+      --cream: #FFF8F2;
+      --sky: #EAF7F1;
     }
   </style>
 </head>
@@ -63,14 +66,19 @@
       <div class="legal-body">
         <h2>מחויבות לנגישות</h2>
         <p>גן כוכבים קטנים רואה חשיבות רבה במתן שירות שוויוני, מכבד ונגיש לכלל ההורים והמבקרים, כולל אנשים עם מוגבלות.</p>
-        <p>האתר נבנה והותאם בהתאם להנחיות התקן הישראלי ת&quot;י 5568 לנגישות תכנים באינטרנט (ברמת AA, לפי תקן WCAG 2.0/2.1).</p>
+        <p>האתר שואף לעמוד בדרישות התקן הישראלי ת&quot;י 5568 לנגישות תכנים באינטרנט ברמת AA, המבוסס על הנחיות WCAG 2.0. אנחנו ממשיכים לבדוק ולשפר את האתר.</p>
         <h2>התאמות הנגישות שבוצעו באתר</h2>
-        <ul><li>תמיכה מלאה בניווט באמצעות מקלדת בלבד (Tab, Shift+Tab, Enter, Esc) וקישור &quot;דלג לתוכן הראשי&quot;.</li><li>מבנה כותרות תקין וסמנטי לשימוש נוח עם קוראי מסך.</li><li>תפריט נגישות מובנה באתר המאפשר הגדלת והקטנת טקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים ומעבר לגופן קריא.</li><li>תיאורי טקסט חלופי (Alt) לתמונות והתאמה מלאה למסכי טלפון נייד ומחשב.</li><li>שמירה על ניגודיות צבעים ברורה וטפסים נגישים עם תוויות ברורות.</li></ul>
+        <ul><li>קישור &quot;דלג לתוכן הראשי&quot; וניווט באתר באמצעות המקלדת (Tab, Shift+Tab, Enter, רווח, Esc), עם סימון ברור של הרכיב שבפוקוס.</li><li>מבנה כותרות סמנטי, שפת עמוד מוגדרת (עברית, אנגלית או רוסית) ותוויות לרכיבים, לשימוש נוח עם קוראי מסך.</li><li>תפריט נגישות מובנה: הגדלה והקטנה של טקסט, ניגודיות גבוהה, גווני אפור, הדגשת קישורים וגופן קריא.</li><li>מצב תצוגה כהה, ותצוגה מותאמת לטלפון נייד, לטאבלט ולמחשב.</li><li>טקסט חלופי (Alt) לתמונות ולאיורים שיש בהם תוכן. אייקונים לקישוט מוסתרים מקוראי מסך.</li><li>צבעי הטקסט העיקריים נבדקו לניגודיות מול הרקע, ולכל שדות הטופס יש תוויות כתובות.</li></ul>
+        <h2>מגבלות ידועות</h2>
+        <p>חלקים מסוימים באתר עדיין אינם נגישים במלואם, או שאינם בשליטתנו:</p>
+        <ul><li>המפה המוטמעת היא שירות חיצוני של Google Maps, ונגישותה תלויה ב-Google. הכתובת המלאה מופיעה בטקסט ליד המפה, יחד עם קישור לפתיחת המפה ב-Google Maps.</li><li>כפתורי הוואטסאפ פותחים את WhatsApp, שירות חיצוני שנגישותו אינה בשליטתנו. אפשר תמיד לפנות אלינו גם בטלפון.</li><li>התמונות בגלריה הן איורים להמחשה ולא צילומים מהגן.</li></ul>
+        <h2>בדיקת הנגישות</h2>
+        <p>הבדיקה האחרונה של האתר נערכה ב-12.12.2026, בבדיקה ידנית של ניווט באמצעות המקלדת ובבדיקת ניגודיות הצבעים.</p>
         <h2>נגישות פיזית בגן</h2>
-        <p>הגן ממוקם ברחוב שלמה המלך 25, קרית גת. אם נדרשת התאמה או עזרה מיוחדת בהגעה לביקור בגן, נשמח שתיצרו איתנו קשר מראש בטלפון ונעשה כל שביכולתנו לסייע.</p>
+        <p>הגן נמצא ברחוב שלמה המלך 25, קרית גת. לפרטים על הנגישות הפיזית בגן, או אם נדרשת התאמה או עזרה בהגעה לביקור, צרו איתנו קשר מראש בטלפון או בוואטסאפ ונשמח לעזור.</p>
         <h2>פנייה בנושאי נגישות</h2>
-        <p>למרות מאמצינו להנגיש את כל דפי האתר, ייתכן שיתגלו חלקים שעדיין דורשים שיפור. אם נתקלתם בקושי או בבעיית נגישות באתר או בגן, אנא פנו אלינו ונטפל בכך בהקדם:</p>
-        <ul><li>אחראית פניות נגישות: הנהלת גן כוכבים קטנים</li><li>טלפון ווואטסאפ: 050-791-9763</li><li>כתובת: שלמה המלך 25, קרית גת</li></ul>
+        <p>למרות מאמצינו, ייתכן שיתגלו באתר חלקים שעדיין דורשים שיפור. אם נתקלתם בקושי או בבעיית נגישות באתר או בגן, נשמח שתפנו אלינו ונטפל בכך בהקדם:</p>
+        <ul><li>פניות בנושאי נגישות: הנהלת גן כוכבים קטנים</li><li>טלפון: 050-791-9763</li><li>וואטסאפ (אפשר לפנות בהודעת טקסט): 050-791-9763</li><li>כתובת: שלמה המלך 25, קרית גת</li></ul>
       </div>
     </div>
   </main>
@@ -88,7 +96,7 @@
       </div>
       <div class="footer-bottom">
         <span class="copyright">© 2026 גן כוכבים קטנים. כל הזכויות שמורות.</span>
-        <nav class="footer-legal-links" aria-label="Legal">
+        <nav class="footer-legal-links" aria-label="מידע משפטי">
           <a href="../privacy/">מדיניות פרטיות</a>
           <span class="footer-sep" aria-hidden="true">·</span>
           <a href="../terms/">תנאי שימוש</a>
@@ -108,7 +116,7 @@
     <div class="a11y-panel" id="a11y-panel" hidden role="dialog" aria-label="תפריט נגישות">
       <div class="a11y-panel-head">
         <strong>תפריט נגישות</strong>
-        <button type="button" class="a11y-close" id="a11y-close" aria-label="Close">×</button>
+        <button type="button" class="a11y-close" id="a11y-close" aria-label="סגירה">×</button>
       </div>
       <div class="a11y-controls">
         <button type="button" data-a11y="font-inc">הגדלת טקסט (+)</button>

@@ -2,18 +2,89 @@
   // 1. Mobile navigation toggle
   const menuToggle = document.getElementById("menu-toggle");
   const mainNav = document.getElementById("main-nav");
+  //    The nav comes before the toggle in the DOM, so opening the menu moves focus
+  //    to the first link, Tab from the last link returns to the toggle, Escape
+  //    closes it (focus back on the toggle) and it closes when focus leaves both.
   if (menuToggle && mainNav) {
+    const navLinks = () => Array.from(mainNav.querySelectorAll("a"));
+    function closeNav(returnFocus) {
+      if (!mainNav.classList.contains("open")) return;
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      if (returnFocus) menuToggle.focus();
+    }
     menuToggle.addEventListener("click", () => {
       const isOpen = mainNav.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) {
+        const first = navLinks()[0];
+        if (first) first.focus();
+      }
     });
-    mainNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
+    navLinks().forEach((link) => {
+      link.addEventListener("click", () => closeNav(false));
+    });
+    mainNav.addEventListener("keydown", (e) => {
+      if (!mainNav.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeNav(true);
+      } else if (e.key === "Tab" && !e.shiftKey) {
+        const links = navLinks();
+        if (document.activeElement === links[links.length - 1]) {
+          e.preventDefault();
+          menuToggle.focus();
+        }
+      }
+    });
+    menuToggle.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeNav(false);
+    });
+    [mainNav, menuToggle].forEach((el) =>
+      el.addEventListener("focusout", (e) => {
+        const to = e.relatedTarget;
+        if (to && (mainNav.contains(to) || to === menuToggle)) return;
+        // relatedTarget is null for clicks on non-focusable page areas; leave the menu as is then.
+        if (to) closeNav(false);
+      })
+    );
+  }
+
+  // 1b. Header fit. The desktop/hamburger switch is a px media query, so with the
+  //     accessibility toolbar's larger text the desktop header row can overflow and
+  //     the language pills / theme toggle get clipped off-screen. If the row doesn't
+  //     fit, html.nav-collapsed applies the hamburger layout at any width. Also keeps
+  //     --header-h (used by scroll-padding-top) equal to the real sticky header height.
+  function fitHeader() {
+    const root = document.documentElement;
+    const header = document.querySelector(".site-header");
+    const inner = header && header.querySelector(".header-inner");
+    if (!inner) return;
+    if (menuToggle && mainNav) {
+      const wasCollapsed = root.classList.contains("nav-collapsed");
+      root.classList.remove("nav-collapsed");
+      // Only collapse when a header control would actually leave the viewport
+      // (html/body clip horizontal overflow), so the normal desktop look is unchanged.
+      const vw = root.clientWidth;
+      const overflow = Array.from(inner.querySelectorAll("a, button")).some((el) => {
+        const r = el.getBoundingClientRect();
+        if (!r.width) return false;
+        return r.left < -1 || r.right > vw + 1;
+      });
+      root.classList.toggle("nav-collapsed", overflow);
+      if (wasCollapsed && !overflow && mainNav.classList.contains("open")) {
         mainNav.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
+      }
+    }
+    if (header.offsetHeight) root.style.setProperty("--header-h", header.offsetHeight + "px");
   }
+  let fitTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitHeader, 100);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeader);
 
   // 2. Remember chosen language when clicking language switcher
   document.querySelectorAll(".lang-pill").forEach((pill) => {
@@ -27,29 +98,60 @@
     });
   });
 
-  // 3. Gallery Lightbox
+  // Localized strings for texts main.js creates at runtime (filled in by build.py).
+  let UI = {};
+  try {
+    const uiEl = document.getElementById("ui-strings");
+    if (uiEl) UI = JSON.parse(uiEl.textContent) || {};
+  } catch (_) {}
+
+  // Focusable elements inside a container (for focus traps and moving focus in).
+  function focusablesIn(container) {
+    return Array.from(
+      container.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => !el.hidden && el.getClientRects().length > 0);
+  }
+
+  // 3. Gallery Lightbox: an accessible modal. Opening moves focus to the close
+  //    button, Tab stays inside, Escape or the backdrop closes it, and focus goes
+  //    back to the card that opened it.
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
   const lightboxClose = document.getElementById("lightbox-close");
+  let lightboxOpener = null;
 
   function closeLightbox() {
-    if (!lightbox) return;
+    if (!lightbox || lightbox.hidden) return;
     lightbox.hidden = true;
     document.body.style.overflow = "";
+    if (lightboxOpener && document.contains(lightboxOpener)) lightboxOpener.focus();
+    lightboxOpener = null;
+  }
+
+  function openLightbox(card, opener) {
+    const img = card.querySelector("img");
+    const cap = card.querySelector("figcaption");
+    if (!img || !lightbox || !lightboxImg || !lightboxCaption) return;
+    lightboxOpener = opener || null;
+    lightboxImg.src = img.src;
+    // The caption below the image already describes it; don't read it twice.
+    lightboxImg.alt = "";
+    lightboxCaption.textContent = cap ? cap.textContent : "";
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (lightboxClose) lightboxClose.focus();
   }
 
   document.querySelectorAll(".gallery-card").forEach((card) => {
-    card.addEventListener("click", () => {
-      const img = card.querySelector("img");
-      const cap = card.querySelector("figcaption");
-      if (!img || !lightbox || !lightboxImg || !lightboxCaption) return;
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-      lightboxCaption.textContent = cap ? cap.textContent : "";
-      lightbox.hidden = false;
-      document.body.style.overflow = "hidden";
-    });
+    const opener = card.querySelector(".gallery-open");
+    if (opener) {
+      opener.addEventListener("click", () => openLightbox(card, opener));
+    } else {
+      card.addEventListener("click", () => openLightbox(card, null));
+    }
   });
 
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
@@ -57,26 +159,67 @@
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) closeLightbox();
     });
+    lightbox.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeLightbox();
+      } else if (e.key === "Tab") {
+        const items = focusablesIn(lightbox);
+        if (!items.length) {
+          e.preventDefault();
+          return;
+        }
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        } else if (!lightbox.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+    // If focus somehow leaves the open dialog (e.g. a click on the page behind), pull it back.
+    document.addEventListener("focusin", (e) => {
+      if (!lightbox.hidden && !lightbox.contains(e.target) && lightboxClose) lightboxClose.focus();
+    });
   }
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLightbox();
-  });
 
-  // 3b. Custom Cute Select Dropdowns (enhances every <select> on the page)
+  // 3b. Custom Cute Select Dropdowns (enhances every <select> on the page).
+  //     A "select-only combobox" (WAI-ARIA APG): one tab stop, named by the visible
+  //     <label>, focus stays on the combobox and aria-activedescendant points at the
+  //     highlighted option. The hidden native <select> stays the source of truth
+  //     (it is what the form reads and submits).
   const allCustomSelects = [];
+  let selectCounter = 0;
   document.querySelectorAll("select").forEach((nativeSelect) => {
+    selectCounter += 1;
+    const baseId = nativeSelect.id || "custom-select-" + selectCounter;
     const wrapper = document.createElement("div");
     wrapper.className = "custom-select";
     nativeSelect.parentNode.insertBefore(wrapper, nativeSelect);
     wrapper.appendChild(nativeSelect);
     nativeSelect.classList.add("native-select-hidden");
     nativeSelect.tabIndex = -1;
+    // Screen readers use the combobox below; hide the duplicate native control.
+    nativeSelect.setAttribute("aria-hidden", "true");
 
-    const trigger = document.createElement("button");
-    trigger.type = "button";
+    const label = nativeSelect.id ? document.querySelector('label[for="' + nativeSelect.id + '"]') : null;
+    if (label && !label.id) label.id = baseId + "-label";
+
+    const trigger = document.createElement("div");
     trigger.className = "custom-select-trigger";
+    trigger.id = baseId + "-combobox";
+    trigger.tabIndex = 0;
+    trigger.setAttribute("role", "combobox");
     trigger.setAttribute("aria-haspopup", "listbox");
     trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-controls", baseId + "-listbox");
+    if (label) trigger.setAttribute("aria-labelledby", label.id);
 
     const labelSpan = document.createElement("span");
     labelSpan.className = "custom-select-value";
@@ -92,7 +235,9 @@
     chevron.setAttribute("stroke-linecap", "round");
     chevron.setAttribute("stroke-linejoin", "round");
     chevron.setAttribute("aria-hidden", "true");
-    chevron.innerHTML = '<polyline points="6 9 12 15 18 9"/>';
+    const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    polyline.setAttribute("points", "6 9 12 15 18 9");
+    chevron.appendChild(polyline);
 
     trigger.appendChild(labelSpan);
     trigger.appendChild(chevron);
@@ -100,16 +245,46 @@
 
     const menu = document.createElement("ul");
     menu.className = "custom-select-menu";
+    menu.id = baseId + "-listbox";
     menu.setAttribute("role", "listbox");
+    menu.tabIndex = -1;
+    if (label) menu.setAttribute("aria-labelledby", label.id);
     menu.hidden = true;
 
     const optionItems = [];
+    let activeIdx = Math.max(0, nativeSelect.selectedIndex);
+
+    function setActive(idx) {
+      activeIdx = idx;
+      optionItems.forEach((item, i) => item.classList.toggle("active", i === idx));
+      const item = optionItems[idx];
+      if (item) {
+        trigger.setAttribute("aria-activedescendant", item.id);
+        if (item.scrollIntoView) item.scrollIntoView({ block: "nearest" });
+      }
+    }
+
+    function choose(idx) {
+      const changed = nativeSelect.selectedIndex !== idx;
+      nativeSelect.selectedIndex = idx;
+      if (changed) nativeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      syncFromNative();
+    }
+
+    function syncFromNative() {
+      const idx = nativeSelect.selectedIndex;
+      labelSpan.textContent = (nativeSelect.options[idx] || {}).textContent || "";
+      optionItems.forEach((item, i) => {
+        item.classList.toggle("selected", i === idx);
+        item.setAttribute("aria-selected", i === idx ? "true" : "false");
+      });
+    }
+
     Array.from(nativeSelect.options).forEach((opt, idx) => {
       const li = document.createElement("li");
-      li.className = "custom-select-option" + (idx === nativeSelect.selectedIndex ? " selected" : "");
+      li.className = "custom-select-option";
+      li.id = baseId + "-opt-" + idx;
       li.setAttribute("role", "option");
-      li.setAttribute("aria-selected", idx === nativeSelect.selectedIndex ? "true" : "false");
-      li.tabIndex = 0;
 
       const textSpan = document.createElement("span");
       textSpan.textContent = opt.textContent;
@@ -121,66 +296,131 @@
       li.appendChild(textSpan);
       li.appendChild(checkSpan);
 
-      function choose() {
-        nativeSelect.selectedIndex = idx;
-        nativeSelect.dispatchEvent(new Event("change", { bubbles: true }));
-        labelSpan.textContent = opt.textContent;
-        optionItems.forEach((item, i) => {
-          item.classList.toggle("selected", i === idx);
-          item.setAttribute("aria-selected", i === idx ? "true" : "false");
-        });
+      // Keep focus on the combobox while clicking an option.
+      li.addEventListener("mousedown", (e) => e.preventDefault());
+      li.addEventListener("click", () => {
+        choose(idx);
         closeMenu();
         trigger.focus();
-      }
-
-      li.addEventListener("click", choose);
-      li.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          choose();
-        } else if (e.key === "ArrowDown") {
-          e.preventDefault();
-          (optionItems[idx + 1] || optionItems[0]).focus();
-        } else if (e.key === "ArrowUp") {
-          e.preventDefault();
-          (optionItems[idx - 1] || optionItems[optionItems.length - 1]).focus();
-        } else if (e.key === "Escape") {
-          closeMenu();
-          trigger.focus();
-        }
+      });
+      li.addEventListener("mousemove", () => {
+        if (activeIdx !== idx) setActive(idx);
       });
 
       optionItems.push(li);
       menu.appendChild(li);
     });
+    syncFromNative();
 
     wrapper.appendChild(menu);
+
+    function isOpen() {
+      return !menu.hidden;
+    }
 
     function closeMenu() {
       wrapper.classList.remove("open");
       menu.hidden = true;
       trigger.setAttribute("aria-expanded", "false");
+      trigger.removeAttribute("aria-activedescendant");
     }
 
-    function openMenu() {
-      allCustomSelects.forEach((s) => s.close());
+    function openMenu(idx) {
+      allCustomSelects.forEach((s) => {
+        if (s.wrapper !== wrapper) s.close();
+      });
       wrapper.classList.add("open");
       menu.hidden = false;
       trigger.setAttribute("aria-expanded", "true");
+      setActive(typeof idx === "number" ? idx : Math.max(0, nativeSelect.selectedIndex));
+    }
+
+    // Type-ahead: jump to the next option starting with the typed letters.
+    let typed = "";
+    let typedTimer = null;
+    function typeAhead(ch) {
+      typed += ch.toLowerCase();
+      clearTimeout(typedTimer);
+      typedTimer = setTimeout(() => (typed = ""), 600);
+      const n = optionItems.length;
+      const start = typed.length === 1 ? activeIdx + 1 : activeIdx;
+      for (let k = 0; k < n; k++) {
+        const i = (start + k) % n;
+        if (optionItems[i].textContent.trim().toLowerCase().startsWith(typed)) return i;
+      }
+      return -1;
     }
 
     trigger.addEventListener("click", () => {
-      if (menu.hidden) openMenu();
-      else closeMenu();
+      if (isOpen()) closeMenu();
+      else openMenu();
     });
 
     trigger.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+      const last = optionItems.length - 1;
+      if (!isOpen()) {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openMenu();
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          openMenu(0);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          openMenu(last);
+        } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const i = typeAhead(e.key);
+          if (i >= 0) choose(i);
+        }
+        return;
+      }
+      if (e.key === "ArrowDown") {
         e.preventDefault();
-        openMenu();
-        (optionItems[nativeSelect.selectedIndex] || optionItems[0]).focus();
+        setActive(Math.min(last, activeIdx + 1));
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (e.altKey) {
+          choose(activeIdx);
+          closeMenu();
+        } else setActive(Math.max(0, activeIdx - 1));
+      } else if (e.key === "Home" || e.key === "PageUp") {
+        e.preventDefault();
+        setActive(0);
+      } else if (e.key === "End" || e.key === "PageDown") {
+        e.preventDefault();
+        setActive(last);
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        choose(activeIdx);
+        closeMenu();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        closeMenu();
+      } else if (e.key === "Tab") {
+        // Standard select behaviour: Tab keeps the highlighted option and moves on.
+        choose(activeIdx);
+        closeMenu();
+      } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const i = typeAhead(e.key);
+        if (i >= 0) setActive(i);
       }
     });
+
+    trigger.addEventListener("blur", () => {
+      if (isOpen()) closeMenu();
+    });
+
+    // Clicking the visible label focuses the combobox (not the hidden native select).
+    if (label) {
+      label.addEventListener("click", (e) => {
+        e.preventDefault();
+        trigger.focus();
+      });
+    }
+
+    // Keep the combobox in sync if the native select changes (e.g. form reset).
+    nativeSelect.addEventListener("change", syncFromNative);
 
     allCustomSelects.push({ wrapper, close: closeMenu });
   });
@@ -194,18 +434,36 @@
   // 3c. Mobile Weekly Menu Day Tabs
   const menuTabs = document.querySelectorAll(".menu-day-tab");
   const menuPanels = document.querySelectorAll(".menu-day-panel");
+  //     WAI-ARIA tabs: one Tab stop (roving tabindex), arrow keys move between days
+  //     (mirrored in RTL), Home/End jump to the first/last day.
   if (menuTabs.length && menuPanels.length) {
-    menuTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const target = tab.getAttribute("data-day-index");
-        menuTabs.forEach((t) => {
-          const isActive = t.getAttribute("data-day-index") === target;
-          t.classList.toggle("active", isActive);
-          t.setAttribute("aria-selected", String(isActive));
-        });
-        menuPanels.forEach((p) => {
-          p.hidden = p.getAttribute("data-day-panel") !== target;
-        });
+    const tabList = Array.from(menuTabs);
+    function selectMenuTab(tab, moveFocus) {
+      const target = tab.getAttribute("data-day-index");
+      tabList.forEach((t) => {
+        const isActive = t === tab;
+        t.classList.toggle("active", isActive);
+        t.setAttribute("aria-selected", String(isActive));
+        t.tabIndex = isActive ? 0 : -1;
+      });
+      menuPanels.forEach((p) => {
+        p.hidden = p.getAttribute("data-day-panel") !== target;
+      });
+      if (moveFocus) tab.focus();
+    }
+    tabList.forEach((tab, idx) => {
+      tab.addEventListener("click", () => selectMenuTab(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        const rtl = getComputedStyle(tab).direction === "rtl";
+        let next = null;
+        if (e.key === "ArrowRight") next = rtl ? idx - 1 : idx + 1;
+        else if (e.key === "ArrowLeft") next = rtl ? idx + 1 : idx - 1;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabList.length - 1;
+        if (next === null) return;
+        e.preventDefault();
+        next = (next + tabList.length) % tabList.length;
+        selectMenuTab(tabList[next], true);
       });
     });
   }
@@ -237,13 +495,20 @@
     rootEl.classList.toggle("a11y-grayscale", !!a11yState.grayscale);
     rootEl.classList.toggle("a11y-links", !!a11yState.links);
     rootEl.classList.toggle("a11y-readable", !!a11yState.readable);
+    fitHeader();
     if (a11yPanel) {
+      const pressed = {
+        contrast: !!a11yState.contrast,
+        grayscale: !!a11yState.grayscale,
+        links: !!a11yState.links,
+        "readable-font": !!a11yState.readable,
+      };
       a11yPanel.querySelectorAll("[data-a11y]").forEach((btn) => {
         const key = btn.getAttribute("data-a11y");
-        if (key === "contrast") btn.classList.toggle("active", !!a11yState.contrast);
-        if (key === "grayscale") btn.classList.toggle("active", !!a11yState.grayscale);
-        if (key === "links") btn.classList.toggle("active", !!a11yState.links);
-        if (key === "readable-font") btn.classList.toggle("active", !!a11yState.readable);
+        if (key in pressed) {
+          btn.classList.toggle("active", pressed[key]);
+          btn.setAttribute("aria-pressed", String(pressed[key]));
+        }
       });
     }
     try {
@@ -254,19 +519,33 @@
   applyA11y();
 
   if (a11yToggle && a11yPanel) {
+    function openA11yPanel() {
+      a11yPanel.hidden = false;
+      a11yToggle.setAttribute("aria-expanded", "true");
+      const first = a11yPanel.querySelector(".a11y-controls button") || a11yClose;
+      if (first) first.focus();
+    }
+
+    function closeA11yPanel(returnFocus) {
+      if (a11yPanel.hidden) return;
+      a11yPanel.hidden = true;
+      a11yToggle.setAttribute("aria-expanded", "false");
+      if (returnFocus) a11yToggle.focus();
+    }
+
     a11yToggle.addEventListener("click", () => {
-      const opening = a11yPanel.hidden;
-      a11yPanel.hidden = !opening;
-      a11yToggle.setAttribute("aria-expanded", String(opening));
+      if (a11yPanel.hidden) openA11yPanel();
+      else closeA11yPanel(false);
     });
 
-    if (a11yClose) {
-      a11yClose.addEventListener("click", () => {
-        a11yPanel.hidden = true;
-        a11yToggle.setAttribute("aria-expanded", "false");
-        a11yToggle.focus();
-      });
-    }
+    if (a11yClose) a11yClose.addEventListener("click", () => closeA11yPanel(true));
+
+    // Non-modal panel: close it once keyboard focus moves out of it (and off its toggle),
+    // so it never stays open over the content the user has tabbed into.
+    a11yPanel.addEventListener("focusout", (e) => {
+      const to = e.relatedTarget;
+      if (to && !a11yPanel.contains(to) && to !== a11yToggle) closeA11yPanel(false);
+    });
 
     a11yPanel.querySelectorAll("[data-a11y]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -285,10 +564,9 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !a11yPanel.hidden) {
-        a11yPanel.hidden = true;
-        a11yToggle.setAttribute("aria-expanded", "false");
-      }
+      if (e.key !== "Escape" || a11yPanel.hidden) return;
+      if (lightbox && !lightbox.hidden) return;
+      closeA11yPanel(a11yPanel.contains(document.activeElement));
     });
   }
 
@@ -306,7 +584,8 @@
 
   function fieldLabel(el) {
     const label =
-      form.querySelector('label[for="' + el.id + '"]') ||
+      (el.id && form.querySelector('label[for="' + el.id + '"]')) ||
+      (el.closest("fieldset") || {}).querySelector?.("legend") ||
       (el.closest(".field") || {}).querySelector?.("label");
     if (!label) return el.name;
     // "Notes (optional)" -> "Notes", "How should we contact you?" -> "How should we contact you"
@@ -351,6 +630,79 @@
       if (waLink) waLink.href = waUrl;
     }
     formSuccess.hidden = false;
+    // Move focus to the confirmation so keyboard and screen-reader users hear it.
+    const title = document.getElementById("form-success-title");
+    if (title) title.focus();
+  }
+
+  // Inline, localized validation (replaces the browser's own bubbles, which
+  // appear in the browser's language and vanish). Each invalid field gets
+  // aria-invalid and an error message linked with aria-describedby.
+  function errorElFor(el) {
+    const id = el.id + "-error";
+    let msg = document.getElementById(id);
+    if (!msg) {
+      msg = document.createElement("p");
+      msg.id = id;
+      msg.className = "field-error";
+      msg.hidden = true;
+      const field = el.closest(".field") || el.parentElement;
+      field.appendChild(msg);
+    }
+    return msg;
+  }
+
+  function setFieldError(el, text) {
+    const msg = errorElFor(el);
+    const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+    const has = ids.indexOf(msg.id) !== -1;
+    if (text) {
+      msg.textContent = text;
+      msg.hidden = false;
+      el.setAttribute("aria-invalid", "true");
+      if (!has) ids.unshift(msg.id);
+    } else {
+      msg.textContent = "";
+      msg.hidden = true;
+      el.removeAttribute("aria-invalid");
+      if (has) ids.splice(ids.indexOf(msg.id), 1);
+    }
+    if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+    else el.removeAttribute("aria-describedby");
+    const field = el.closest(".field");
+    if (field) field.classList.toggle("has-error", !!text);
+  }
+
+  // The consent checkbox uses aria-required (not native `required`) so it isn't
+  // announced as invalid before the user has done anything.
+  function isRequired(el) {
+    return el.required || el.getAttribute("aria-required") === "true";
+  }
+
+  function errorFor(el) {
+    if (el.type === "checkbox") return isRequired(el) && !el.checked ? UI.errorConsent || "" : "";
+    const value = el.value.trim();
+    if (el.required && !value) return UI.errorRequired || "";
+    if (el.type === "tel" && value) {
+      const digits = value.replace(/\D/g, "").length;
+      if (digits < 9 || digits > 15) return UI.errorPhone || "";
+    }
+    return "";
+  }
+
+  function validatedFields() {
+    return Array.from(form.querySelectorAll('input[required], input[aria-required="true"], textarea[required], input[type=tel]'));
+  }
+
+  // Returns the first invalid field (or null) and shows/clears every message.
+  function validateForm() {
+    let firstInvalid = null;
+    validatedFields().forEach((el) => {
+      const text = errorFor(el);
+      setFieldError(el, text);
+      if (text && !firstInvalid) firstInvalid = el;
+    });
+    return firstInvalid;
   }
 
   function showError(waUrl) {
@@ -361,17 +713,27 @@
     }
     submitBtn.disabled = false;
     submitBtn.textContent = form.dataset.submitLabel || submitBtn.textContent;
+    (errorWaBtn && !errorWaBtn.hidden ? errorWaBtn : submitBtn).focus();
   }
 
   if (form && submitBtn) {
+    // Once a field has shown an error, re-check it as the parent types/ticks.
+    validatedFields().forEach((el) => {
+      const recheck = () => {
+        if (el.getAttribute("aria-invalid") === "true") setFieldError(el, errorFor(el));
+      };
+      el.addEventListener("input", recheck);
+      el.addEventListener("change", recheck);
+    });
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (statusEl) statusEl.textContent = "";
       if (errorWaBtn) errorWaBtn.hidden = true;
 
-      // Basic native validation
-      if (!form.checkValidity()) {
-        form.reportValidity();
+      const firstInvalid = validateForm();
+      if (firstInvalid) {
+        firstInvalid.focus();
         return;
       }
 
@@ -402,6 +764,9 @@
         contactPref:
           (form.querySelector('input[name="contactPref"]:checked') || {}).value || "",
         notes: form.notes.value.trim(),
+        // The submit only gets here with the consent box ticked (see validateForm).
+        consent: form.legalConsent ? form.legalConsent.checked === true : false,
+        policyVersion: form.dataset.policyVersion || "",
         language: form.dataset.lang || "he",
         pageUrl: window.location.href,
       };
@@ -470,9 +835,17 @@
       const [y, m, d] = row.dataset.to.split("-").map(Number);
       const past = new Date(y, m - 1, d) < today;
       row.classList.toggle("is-past", past);
+      const label = past ? UI.holidayPast : !nextMarked ? UI.holidayNext : "";
       if (!past && !nextMarked) {
         row.classList.add("is-next");
         nextMarked = true;
+      }
+      const th = row.querySelector("th");
+      if (th && label) {
+        const tag = document.createElement("span");
+        tag.className = "visually-hidden";
+        tag.textContent = " " + label;
+        th.appendChild(tag);
       }
     });
   })();

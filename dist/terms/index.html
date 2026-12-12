@@ -2,6 +2,9 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
+  <!-- CSP: build.py fills in the policy plus sha256 hashes of the inline script and style blocks -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SZj4xwCzL1v867ZgCnDyWKJ2kmETQ+5N6+6ERmuD/i8='; style-src 'self' https://fonts.googleapis.com 'sha256-sfdlWmpP+pqLO4kc6nEdAsbIvO+fztC+hMEP/4dbIek='; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>
     /* Apply the saved or system theme before first paint (no light flash in dark mode). */
     (function () {
@@ -24,15 +27,15 @@
   <link rel="stylesheet" href="../styles.css" />
   <style>
     :root {
-      --primary: #E2785E;
-      --primary-dark: #C96147;
-      --primary-text: #B3513A;
-      --primary-text-hover: #9A4532;
-      --ink: #1B3B59;
+      --primary: #F6B49B;
+      --primary-dark: #E8957A;
+      --primary-text: #A94C36;
+      --primary-text-hover: #8F3F2C;
+      --ink: #2E4560;
       --honey: #F4C553;
-      --sage: #7BA87E;
-      --cream: #FAF8F0;
-      --sky: #EAF4FA;
+      --sage: #8CCBB0;
+      --cream: #FFF8F2;
+      --sky: #EAF7F1;
     }
   </style>
 </head>
@@ -89,7 +92,7 @@
       </div>
       <div class="footer-bottom">
         <span class="copyright">© 2026 גן כוכבים קטנים. כל הזכויות שמורות.</span>
-        <nav class="footer-legal-links" aria-label="Legal">
+        <nav class="footer-legal-links" aria-label="מידע משפטי">
           <a href="../privacy/">מדיניות פרטיות</a>
           <span class="footer-sep" aria-hidden="true">·</span>
           <a href="../terms/">תנאי שימוש</a>
@@ -109,7 +112,7 @@
     <div class="a11y-panel" id="a11y-panel" hidden role="dialog" aria-label="תפריט נגישות">
       <div class="a11y-panel-head">
         <strong>תפריט נגישות</strong>
-        <button type="button" class="a11y-close" id="a11y-close" aria-label="Close">×</button>
+        <button type="button" class="a11y-close" id="a11y-close" aria-label="סגירה">×</button>
       </div>
       <div class="a11y-controls">
         <button type="button" data-a11y="font-inc">הגדלת טקסט (+)</button>
