@@ -2,9 +2,19 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    /* Apply the saved or system theme before first paint (no light flash in dark mode). */
+    (function () {
+      try {
+        var t = localStorage.getItem("kg_theme");
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>גן כוכבים קטנים | גן ילדים חם ואוהב בקרית גת</title>
-  <meta name="description" content="גן כוכבים קטנים בקרית גת (שלמה המלך 25). גן פרטי בפיקוח משרד החינוך עם מצלמות כחוק, 12 שנות פעילות, 4 קבוצות גיל (חצי שנה עד 3), 2 חצרות נפרדות לפי גיל, אוכל כשר שטבחית פרטית מבשלת טרי כל יום, חוג מוזיקה ותנועה וחוג חיות. יש מקומות פנויים גם במהלך השנה!" />
+  <title>גן כוכבים קטנים | פעוטון וגן ילדים פרטי בקרית גת</title>
+  <meta name="description" content="פעוטון וגן פרטי בקרית גת לגילאי חצי שנה עד 3, בפיקוח משרד החינוך. אוכל כשר טרי מטבחית פרטית, 2 חצרות, חוג מוזיקה וחוג חיות. יש מקומות פנויים!" />
   <meta name="keywords" content="גן כוכבים קטנים, גן ילדים קרית גת, גן פרטי קרית גת, גן בפיקוח משרד החינוך קרית גת, פעוטון קרית גת, מעון קרית גת, גן כשר קרית גת" />
   <meta name="robots" content="index, follow" />
 
@@ -19,8 +29,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="he_IL" />
   <meta property="og:site_name" content="גן כוכבים קטנים" />
-  <meta property="og:title" content="גן כוכבים קטנים | גן ילדים חם ואוהב בקרית גת" />
-  <meta property="og:description" content="גן כוכבים קטנים בקרית גת (שלמה המלך 25). גן פרטי בפיקוח משרד החינוך עם מצלמות כחוק, 12 שנות פעילות, 4 קבוצות גיל (חצי שנה עד 3), 2 חצרות נפרדות לפי גיל, אוכל כשר שטבחית פרטית מבשלת טרי כל יום, חוג מוזיקה ותנועה וחוג חיות. יש מקומות פנויים גם במהלך השנה!" />
+  <meta property="og:title" content="גן כוכבים קטנים | פעוטון וגן ילדים פרטי בקרית גת" />
+  <meta property="og:description" content="פעוטון וגן פרטי בקרית גת לגילאי חצי שנה עד 3, בפיקוח משרד החינוך. אוכל כשר טרי מטבחית פרטית, 2 חצרות, חוג מוזיקה וחוג חיות. יש מקומות פנויים!" />
   <meta property="og:url" content="https://gankohavim.com/" />
   <meta property="og:image" content="https://gankohavim.com/images/og-banner.jpg" />
   <meta property="og:image:secure_url" content="https://gankohavim.com/images/og-banner.jpg" />
@@ -42,6 +52,8 @@
     :root {
       --primary: #E2785E;
       --primary-dark: #C96147;
+      --primary-text: #B3513A;
+      --primary-text-hover: #9A4532;
       --ink: #1B3B59;
       --honey: #F4C553;
       --sage: #7BA87E;
@@ -64,7 +76,7 @@
     "Little Stars Kindergarten",
     "Детский сад «Маленькие звёздочки»"
   ],
-  "description": "גן כוכבים קטנים בקרית גת (שלמה המלך 25). גן פרטי בפיקוח משרד החינוך עם מצלמות כחוק, 12 שנות פעילות, 4 קבוצות גיל (חצי שנה עד 3), 2 חצרות נפרדות לפי גיל, אוכל כשר שטבחית פרטית מבשלת טרי כל יום, חוג מוזיקה ותנועה וחוג חיות. יש מקומות פנויים גם במהלך השנה!",
+  "description": "פעוטון וגן פרטי בקרית גת לגילאי חצי שנה עד 3, בפיקוח משרד החינוך. אוכל כשר טרי מטבחית פרטית, 2 חצרות, חוג מוזיקה וחוג חיות. יש מקומות פנויים!",
   "url": "https://gankohavim.com/",
   "image": "https://gankohavim.com/images/og-banner.jpg",
   "telephone": "+972507919763",
@@ -91,6 +103,71 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "he",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "מה צריך להביא לגן?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "בכל יום ראשון: מצעים נקיים ושתי חבילות מגבונים. בנוסף: טיטולים, כמה סטים של בגדי החלפה (קצר וארוך, לפי העונה), מוצץ אם צריך, בקבוק מים שקוף ובקבוק חלב לפי הצורך."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "מה קורה כשהילד חולה?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ילדים עם חום, שלשול או תסמיני מחלה נשארים בבית עד להחלמה מלאה. ילד שנשלח הביתה עם חום חוזר לגן עם אישור רפואי. כך אנחנו שומרים על הבריאות של כל הילדים והצוות."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "איפה משאירים את העגלה?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "העגלות נשארות בחוץ ואין מקום מקורה, לכן בחורף כדאי להביא כיסוי גשם לעגלה."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "מה שעות הפעילות ומתי הגן סגור?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ראשון עד חמישי, 07:30-16:30. בחגים הגן סגור או פועל בשעות מקוצרות, לפי לוח החופשות שבעמוד הזה."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "איך יודעים מה עשו היום בגן?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "בקבוצת הוואטסאפ של ההורים: תמונות וסרטונים מהיום בגן, תזכורות, וסיכום שבועי מהצוות של כל קבוצה."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "יש מקום גם באמצע השנה?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "כן, יש מקומות פנויים גם במהלך השנה. השאירו פרטים בטופס או כתבו לנו בוואטסאפ ונתאם ביקור."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "באילו שפות מדברים בגן?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "הצוות מדבר עברית, אנגלית ורוסית, כך שקל לתקשר גם עם הילדים וגם עם ההורים."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a href="#top" class="skip-link">דלג לתוכן הראשי</a>
@@ -98,7 +175,7 @@
   <!-- Warm Enrollment Ribbon -->
   <div class="enrollment-ribbon">
     <div class="container ribbon-inner">
-      <img class="ribbon-star" src="./images/icons/star.png" alt="" width="24" height="24" />
+      <img class="ribbon-star" src="./images/icons/star.webp" alt="" width="24" height="24" />
       <span data-reg="badge">ההרשמה לשנת הלימודים 2027-2028 נפתחת ב-1.1</span>
       <span class="ribbon-dot" aria-hidden="true">•</span>
       <a href="tel:+972507919763" dir="ltr">050-791-9763</a>
@@ -118,7 +195,9 @@
         <a href="#gallery">גלריה</a>
         <a href="#schedule">סדר יום</a>
         <a href="#menu">תפריט</a>
+        <a href="#holidays">חופשות</a>
         
+        <a href="#faq">שאלות נפוצות</a>
         <a href="#location">מיקום ושעות</a>
       </nav>
 
@@ -128,6 +207,10 @@
           <a href="./en/" class="lang-pill" data-lang="en" title="English">EN</a>
           <a href="./ru/" class="lang-pill" data-lang="ru" title="Русский">RU</a>
         </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="מצב כהה" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
         <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -231,19 +314,19 @@
         <!-- Joyful Banner + Warm Kindergarten Intro -->
         <div class="hero-info-col">
           <div class="hero-banner-frame">
-            <img src="./images/banner.jpg" alt="גן כוכבים קטנים" width="800" height="450" />
+            <img src="./images/banner.webp" alt="גן כוכבים קטנים" width="800" height="450" />
           </div>
 
           <h1 class="hero-title">
-            <img src="./images/icons/star.png" alt="" class="hero-title-icon" width="38" height="38" />
+            <img src="./images/icons/star.webp" alt="" class="hero-title-icon" width="38" height="38" />
             <span>גן כוכבים קטנים בקרית גת</span>
           </h1>
-          <p class="hero-sub">גן פרטי חם ובטוח בקרית גת, בפיקוח משרד החינוך ועם מצלמות כחוק. 4 קבוצות גיל, 2 חצרות נפרדות, אוכל כשר טרי שמכינה טבחית פרטית כל יום, וצוות דובר עברית, אנגלית ורוסית.</p>
+          <p class="hero-sub">פעוטון וגן פרטי חם ובטוח בקרית גת, בפיקוח משרד החינוך ועם מצלמות כחוק. 4 קבוצות גיל, 2 חצרות נפרדות, אוכל כשר טרי שמכינה טבחית פרטית כל יום, וצוות דובר עברית, אנגלית ורוסית.</p>
 
           <div class="hero-tags">
-            <span class="hero-tag"><img src="./images/icons/blocks.png" alt="" width="28" height="28" /><span>גילאי חצי שנה עד 3</span></span>
-            <span class="hero-tag"><img src="./images/icons/sun.png" alt="" width="28" height="28" /><span>א&#x27;-ה&#x27; 07:30-16:30</span></span>
-            <span class="hero-tag"><img src="./images/icons/rainbow.png" alt="" width="28" height="28" /><span>עברית, אנגלית ורוסית</span></span>
+            <span class="hero-tag"><img src="./images/icons/blocks.webp" alt="" width="28" height="28" /><span>גילאי חצי שנה עד 3</span></span>
+            <span class="hero-tag"><img src="./images/icons/sun.webp" alt="" width="28" height="28" /><span>א&#x27;-ה&#x27; 07:30-16:30</span></span>
+            <span class="hero-tag"><img src="./images/icons/rainbow.webp" alt="" width="28" height="28" /><span>עברית, אנגלית ורוסית</span></span>
           </div>
 
           <div class="hero-direct-links">
@@ -259,7 +342,7 @@
 
     <!-- Illustrated Section Splitter: Cream -> Cream -->
     <div class="section-splitter split-cream" aria-hidden="true">
-      <img src="./images/splitter.png" alt="" loading="lazy" />
+      <img src="./images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
     </div>
 
     <!-- About & Philosophy -->
@@ -272,9 +355,9 @@
         </div>
 
         <div class="milestones-strip">
-          <div class="milestone-item"><img src="./images/icons/heart.png" alt="" width="48" height="48" loading="lazy" /><strong class="milestone-num">4</strong><span class="milestone-label">נשות צוות קבועות מיום פתיחת הגן</span></div>
-          <div class="milestone-item"><img src="./images/icons/star.png" alt="" width="48" height="48" loading="lazy" /><strong class="milestone-num">12</strong><span class="milestone-label">שנות פעילות ואהבה</span></div>
-          <div class="milestone-item"><img src="./images/icons/blocks.png" alt="" width="48" height="48" loading="lazy" /><strong class="milestone-num">4</strong><span class="milestone-label">קבוצות גיל מותאמות</span></div>
+          <div class="milestone-item"><img src="./images/icons/heart.webp" alt="" width="48" height="48" loading="lazy" /><strong class="milestone-num">4</strong><span class="milestone-label">נשות צוות קבועות מיום פתיחת הגן</span></div>
+          <div class="milestone-item"><img src="./images/icons/star.webp" alt="" width="48" height="48" loading="lazy" /><strong class="milestone-num">12</strong><span class="milestone-label">שנות פעילות ואהבה</span></div>
+          <div class="milestone-item"><img src="./images/icons/blocks.webp" alt="" width="48" height="48" loading="lazy" /><strong class="milestone-num">4</strong><span class="milestone-label">קבוצות גיל מותאמות</span></div>
         </div>
 
         <div class="age-groups-block">
@@ -283,29 +366,53 @@
             <p>הילדים מחולקים לפי גיל כדי שכל אחד יהיה עם בני גילו ויקבל יחס שמתאים בדיוק לשלב שלו:</p>
           </div>
           <div class="age-groups-row">
-            <div class="age-group-step"><img src="./images/icons/cloud.png" alt="" width="54" height="54" loading="lazy" /><h3>תינוקיה</h3><p>התחלה רכה, שקטה ומחבקת לקטנטנים מגיל חצי שנה.</p></div>
-          <div class="age-group-step"><img src="./images/icons/blocks.png" alt="" width="54" height="54" loading="lazy" /><h3>פעוטות קטנים</h3><p>צעדים ראשונים, מילים ראשונות והרבה משחק וחיבוקים.</p></div>
-          <div class="age-group-step"><img src="./images/icons/art.png" alt="" width="54" height="54" loading="lazy" /><h3>פעוטות גדולים</h3><p>יצירה, סיפורים, משחק עם חברים ועצמאות ראשונה.</p></div>
-          <div class="age-group-step"><img src="./images/icons/star.png" alt="" width="54" height="54" loading="lazy" /><h3>בוגרים</h3><p>שפה, חברים, ביטחון עצמי והכנה נעימה לשלב הבא.</p></div>
+            <div class="age-group-step"><img src="./images/icons/cloud.webp" alt="" width="54" height="54" loading="lazy" /><h3>תינוקיה</h3><p>התחלה רכה, שקטה ומחבקת לקטנטנים מגיל חצי שנה.</p></div>
+          <div class="age-group-step"><img src="./images/icons/blocks.webp" alt="" width="54" height="54" loading="lazy" /><h3>פעוטות קטנים</h3><p>צעדים ראשונים, מילים ראשונות והרבה משחק וחיבוקים.</p></div>
+          <div class="age-group-step"><img src="./images/icons/art.webp" alt="" width="54" height="54" loading="lazy" /><h3>פעוטות גדולים</h3><p>יצירה, סיפורים, משחק עם חברים ועצמאות ראשונה.</p></div>
+          <div class="age-group-step"><img src="./images/icons/star.webp" alt="" width="54" height="54" loading="lazy" /><h3>בוגרים</h3><p>שפה, חברים, ביטחון עצמי והכנה נעימה לשלב הבא.</p></div>
           </div>
         </div>
 
         <div class="about-grid">
           <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/ministry.svg" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>גן פרטי בפיקוח משרד החינוך</h3><p>גן פרטי ומשפחתי הפועל תחת פיקוח מלא של משרד החינוך, עם הקפדה על סטנדרטים גבוהים.</p></div></article>
           <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/camera.svg" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>מצלמות אבטחה כחוק</h3><p>הגן מצויד במצלמות אבטחה כחוק, לשקט נפשי מלא של ההורים ובטיחות הילדים.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/heart.png" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>צוות ותיק ומסור</h3><p>4 נשות צוות מלוות את הגן כבר 12 שנה מיום פתיחתו, יחד עם צוות אוהב שמכיר כל ילד.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/apple.png" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>אוכל כשר טרי מטבחית פרטית</h3><p>אוכל כשר, מזין וטעים שטבחית פרטית מבשלת טרי במטבח הגן בכל יום מחדש.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/slide.png" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>2 חצרות משחק נפרדות לפי גיל</h3><p>שתי חצרות נפרדות ומוצלות: חצר אחת מותאמת במיוחד לתינוקות וחצר שנייה לבוגרים.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/music.png" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>שני חוגים בשבוע: מוזיקה ותנועה וחוג חיות</h3><p>כל שבוע הילדים נהנים מחוג מוזיקה ותנועה ומחוג חיות שהם מחכים לו בהתרגשות.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/balloons.png" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>חוגגים כל חג וכל יום הולדת</h3><p>אנחנו חוגגים יחד את כל החגים ואת יום ההולדת של כל ילד וילדה בגן.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/rainbow.png" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>עברית, אנגלית ורוסית</h3><p>צוות דובר עברית, אנגלית ורוסית לתקשורת קלה וחמה עם הילדים ועם ההורים.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/heart.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>צוות ותיק ומסור</h3><p>4 נשות צוות מלוות את הגן כבר 12 שנה מיום פתיחתו, יחד עם צוות אוהב שמכיר כל ילד.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/apple.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>אוכל כשר טרי מטבחית פרטית</h3><p>אוכל כשר, מזין וטעים שטבחית פרטית מבשלת טרי במטבח הגן בכל יום מחדש.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/slide.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>2 חצרות משחק נפרדות לפי גיל</h3><p>שתי חצרות נפרדות ומוצלות: חצר אחת מותאמת במיוחד לתינוקות וחצר שנייה לבוגרים.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/music.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>שני חוגים בשבוע: מוזיקה ותנועה וחוג חיות</h3><p>כל שבוע הילדים נהנים מחוג מוזיקה ותנועה ומחוג חיות שהם מחכים לו בהתרגשות.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/balloons.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>חוגגים כל חג וכל יום הולדת</h3><p>אנחנו חוגגים יחד את כל החגים ואת יום ההולדת של כל ילד וילדה בגן.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/rainbow.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>עברית, אנגלית ורוסית</h3><p>צוות דובר עברית, אנגלית ורוסית לתקשורת קלה וחמה עם הילדים ועם ההורים.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Illustrated Section Splitter: Cream -> Cream -->
+    <div class="section-splitter split-cream" aria-hidden="true">
+      <img src="./images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
+    </div>
+
+    <!-- What We Do: themes, senses, care routine, parent updates -->
+    <section id="learning" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">מה עושים אצלנו</span>
+          <h2>לומדים, משחקים וגדלים</h2>
+          <p class="section-lead">בכל תקופה נושא חדש לפי עונות השנה והחגים, דרך משחק, שירים וכל החושים.</p>
+        </div>
+        <div class="about-grid">
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/sun.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>נושא חדש לפי העונה והחג</h3><p>סתיו, חורף, חנוכה, פסח ועוד: מכירים את סמלי העונה והחג דרך שירים, סיפורים ויצירה.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/art.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>למידה בכל החושים</h3><p>טועמים, מריחים, נוגעים ומגלים: לביבות בחנוכה, עלי שלכת בחצר וחיות אמיתיות בחוג החיות.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/heart.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>בטיחות כחלק מהמשחק</h3><p>בכל נושא לומדים גם כללי זהירות, בשפה שמתאימה לקטנטנים.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/cloud.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>שגרה רגועה לתינוקות</h3><p>שתי מנוחות ביום, בקבוק לפי הצורך, והחלפת חיתולים קבועה שלוש פעמים ביום ובכל פעם שצריך.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/slide.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>חצרות מוצלות</h3><p>סככות צל חדשות וגדולות בחצרות, כדי שגם בימים החמים נשחק בחוץ בבטחה.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="./images/icons/camera.svg" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>עדכונים להורים כל שבוע</h3><p>תמונות וסרטונים מהיום בגן, וסיכום שבועי מהצוות של כל קבוצה על מה שעשינו ולמדנו.</p></div></article>
         </div>
       </div>
     </section>
 
     <!-- Illustrated Section Splitter: Cream -> Sky -->
     <div class="section-splitter split-cream-to-sky" aria-hidden="true">
-      <img src="./images/splitter.png" alt="" loading="lazy" />
+      <img src="./images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
     </div>
 
     <!-- Photo Gallery -->
@@ -330,7 +437,7 @@
 
     <!-- Illustrated Section Splitter: Sky -> Meadow -->
     <div class="section-splitter split-sky-to-sage" aria-hidden="true">
-      <img src="./images/splitter.png" alt="" loading="lazy" />
+      <img src="./images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
     </div>
 
     <!-- Daily Routine -->
@@ -343,27 +450,27 @@
         </div>
 
         <ol class="rhythm-list">
-          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/house.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">07:30 - 08:30</span><div class="rhythm-body"><h3>קבלת פנים ומשחק חופשי</h3><p>בוקר רגוע עם חיבוק ומשחק בפינות הגן.</p></div></li>
-          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/apple.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">08:30 - 09:15</span><div class="rhythm-body"><h3>ארוחת בוקר</h3><p>ארוחת בוקר טרייה ומשותפת סביב השולחן.</p></div></li>
-          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/art.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">09:15 - 10:30</span><div class="rhythm-body"><h3>מפגש בוקר, יצירה וחוגים</h3><p>שירים, סיפורים, עבודות יד, חוג מוזיקה ותנועה וחוג חיות.</p></div></li>
-          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/slide.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">10:30 - 11:45</span><div class="rhythm-body"><h3>משחק בחצר ופרי</h3><p>זמן חצר, מתקנים, ארגז חול ופירות טריים.</p></div></li>
-          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/apple.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">12:00 - 13:00</span><div class="rhythm-body"><h3>ארוחת צהריים חמה</h3><p>אוכל ביתי חם שמתבשל אצלנו במקום.</p></div></li>
-          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/cloud.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">13:00 - 15:00</span><div class="rhythm-body"><h3>שנת צהריים</h3><p>מנוחה שקטה ונעימה לכל קבוצה.</p></div></li>
-          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/blocks.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">15:00 - 16:30</span><div class="rhythm-body"><h3>ארוחת ארבע ומשחק עד האיסוף</h3><p>כריך או פרי, סיפור ומשחק עד שההורים מגיעים.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/house.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">07:30 - 08:30</span><div class="rhythm-body"><h3>קבלת פנים ומשחק חופשי</h3><p>בוקר רגוע עם חיבוק ומשחק בפינות הגן.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/apple.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">08:30 - 09:15</span><div class="rhythm-body"><h3>ארוחת בוקר</h3><p>ארוחת בוקר טרייה ומשותפת סביב השולחן.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/art.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">09:15 - 10:30</span><div class="rhythm-body"><h3>מפגש בוקר, יצירה וחוגים</h3><p>שירים, סיפורים, עבודות יד, חוג מוזיקה ותנועה וחוג חיות.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/slide.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">10:30 - 11:45</span><div class="rhythm-body"><h3>משחק בחצר ופרי</h3><p>זמן חצר, מתקנים, ארגז חול ופירות טריים.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/apple.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">12:00 - 13:00</span><div class="rhythm-body"><h3>ארוחת צהריים חמה</h3><p>אוכל ביתי חם שמתבשל אצלנו במקום.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/cloud.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">13:00 - 15:00</span><div class="rhythm-body"><h3>שנת צהריים</h3><p>מנוחה שקטה ונעימה לכל קבוצה.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="./images/icons/blocks.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">15:00 - 16:30</span><div class="rhythm-body"><h3>ארוחת ארבע ומשחק עד האיסוף</h3><p>כריך או פרי, סיפור ומשחק עד שההורים מגיעים.</p></div></li>
         </ol>
       </div>
     </section>
 
     <!-- Illustrated Section Splitter: Meadow -> Cream -->
     <div class="section-splitter split-sage-to-cream" aria-hidden="true">
-      <img src="./images/splitter.png" alt="" loading="lazy" />
+      <img src="./images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
     </div>
 
     <!-- Weekly Kosher Meal Menu -->
     <section id="menu" class="section">
       <div class="container">
         <div class="section-header">
-          <img class="menu-header-icon" src="./images/icons/apple.png" alt="" width="44" height="44" loading="lazy" />
+          <img class="menu-header-icon" src="./images/icons/apple.webp" alt="" width="44" height="44" loading="lazy" />
           <span class="section-kicker">תפריט הגן</span>
           <h2>תפריט גן כוכבים קטנים</h2>
           <p class="section-lead">אוכל כשר, חם וטרי שטבחית פרטית מבשלת במטבח הגן כל יום מחדש.</p>
@@ -377,11 +484,74 @@
       </div>
     </section>
 
+    <!-- Illustrated Section Splitter: Cream -> Cream -->
+    <div class="section-splitter split-cream" aria-hidden="true">
+      <img src="./images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
+    </div>
+
+    <!-- Holiday Calendar -->
+    <section id="holidays" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">לוח חופשות</span>
+          <h2>לוח חופשות 2026-2027</h2>
+          <p class="section-lead">הימים שבהם הגן סגור או פועל בשעות מקוצרות.</p>
+        </div>
+        <div class="holidays-wrap">
+          <table class="menu-table holidays-table">
+            <thead>
+              <tr><th scope="col">המועד</th><th scope="col">ימים</th><th scope="col">תאריכים</th></tr>
+            </thead>
+            <tbody>
+              <tr data-to="2026-09-13"><th scope="row">ראש השנה <span class="holiday-tag">סגור</span></th><td>שישי–ראשון</td><td dir="ltr">11/9/26–13/9/26</td></tr>
+              <tr data-to="2026-09-21"><th scope="row">יום כיפור <span class="holiday-tag">סגור</span></th><td>ראשון–שני</td><td dir="ltr">20/9/26–21/9/26</td></tr>
+              <tr data-to="2026-09-26"><th scope="row">ערב סוכות וסוכות <span class="holiday-tag">סגור</span></th><td>חמישי–שבת</td><td dir="ltr">24/9/26–26/9/26</td></tr>
+              <tr data-to="2026-10-01"><th scope="row">חול המועד סוכות <span class="holiday-tag holiday-tag-short">פתוח עד 12:00</span></th><td>ראשון–חמישי</td><td dir="ltr">27/9/26–1/10/26</td></tr>
+              <tr data-to="2026-10-03"><th scope="row">הושענא רבה ושמחת תורה <span class="holiday-tag">סגור</span></th><td>שישי–שבת</td><td dir="ltr">2/10/26–3/10/26</td></tr>
+              <tr data-to="2026-12-10"><th scope="row">חנוכה <span class="holiday-tag">סגור</span></th><td>חמישי</td><td dir="ltr">10/12/26</td></tr>
+              <tr data-to="2027-03-22"><th scope="row">תענית אסתר <span class="holiday-tag holiday-tag-short">פתוח עד 12:00</span></th><td>שני</td><td dir="ltr">22/3/27</td></tr>
+              <tr data-to="2027-03-24"><th scope="row">פורים <span class="holiday-tag">סגור</span></th><td>שלישי–רביעי</td><td dir="ltr">23/3/27–24/3/27</td></tr>
+              <tr data-to="2027-04-28"><th scope="row">פסח <span class="holiday-tag">סגור</span></th><td>שני–רביעי</td><td dir="ltr">19/4/27–28/4/27</td></tr>
+              <tr data-to="2027-05-11"><th scope="row">יום הזיכרון <span class="holiday-tag holiday-tag-short">פתוח עד 12:00</span></th><td>שלישי</td><td dir="ltr">11/5/27</td></tr>
+              <tr data-to="2027-05-12"><th scope="row">יום העצמאות <span class="holiday-tag">סגור</span></th><td>רביעי</td><td dir="ltr">12/5/27</td></tr>
+              <tr data-to="2027-06-11"><th scope="row">שבועות <span class="holiday-tag">סגור</span></th><td>חמישי–שישי</td><td dir="ltr">10/6/27–11/6/27</td></tr>
+              <tr data-to="2027-08-08"><th scope="row">סוף שנת הלימודים <span class="holiday-tag">סגור</span></th><td>ראשון</td><td dir="ltr">8/8/27</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="holidays-note">אם יהיה שינוי בימי החופשה, נעדכן את ההורים מבעוד מועד.</p>
+      </div>
+    </section>
+
     
+
+    <!-- Illustrated Section Splitter: Cream -> Cream -->
+    <div class="section-splitter split-cream" aria-hidden="true">
+      <img src="./images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
+    </div>
+
+    <!-- Parents' FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">שאלות נפוצות</span>
+          <h2>שאלות של הורים</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>מה צריך להביא לגן?</summary><div class="faq-answer"><p>בכל יום ראשון: מצעים נקיים ושתי חבילות מגבונים. בנוסף: טיטולים, כמה סטים של בגדי החלפה (קצר וארוך, לפי העונה), מוצץ אם צריך, בקבוק מים שקוף ובקבוק חלב לפי הצורך.</p></div></details>
+          <details class="faq-item"><summary>מה קורה כשהילד חולה?</summary><div class="faq-answer"><p>ילדים עם חום, שלשול או תסמיני מחלה נשארים בבית עד להחלמה מלאה. ילד שנשלח הביתה עם חום חוזר לגן עם אישור רפואי. כך אנחנו שומרים על הבריאות של כל הילדים והצוות.</p></div></details>
+          <details class="faq-item"><summary>איפה משאירים את העגלה?</summary><div class="faq-answer"><p>העגלות נשארות בחוץ ואין מקום מקורה, לכן בחורף כדאי להביא כיסוי גשם לעגלה.</p></div></details>
+          <details class="faq-item"><summary>מה שעות הפעילות ומתי הגן סגור?</summary><div class="faq-answer"><p>ראשון עד חמישי, 07:30-16:30. בחגים הגן סגור או פועל בשעות מקוצרות, לפי לוח החופשות שבעמוד הזה.</p></div></details>
+          <details class="faq-item"><summary>איך יודעים מה עשו היום בגן?</summary><div class="faq-answer"><p>בקבוצת הוואטסאפ של ההורים: תמונות וסרטונים מהיום בגן, תזכורות, וסיכום שבועי מהצוות של כל קבוצה.</p></div></details>
+          <details class="faq-item"><summary>יש מקום גם באמצע השנה?</summary><div class="faq-answer"><p>כן, יש מקומות פנויים גם במהלך השנה. השאירו פרטים בטופס או כתבו לנו בוואטסאפ ונתאם ביקור.</p></div></details>
+          <details class="faq-item"><summary>באילו שפות מדברים בגן?</summary><div class="faq-answer"><p>הצוות מדבר עברית, אנגלית ורוסית, כך שקל לתקשר גם עם הילדים וגם עם ההורים.</p></div></details>
+        </div>
+      </div>
+    </section>
 
     <!-- Illustrated Section Splitter: Cream -> Sky -->
     <div class="section-splitter split-cream-to-sky" aria-hidden="true">
-      <img src="./images/splitter.png" alt="" loading="lazy" />
+      <img src="./images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
     </div>
 
     <!-- Location, Hours & Map -->

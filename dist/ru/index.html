@@ -2,9 +2,19 @@
 <html lang="ru" dir="ltr">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    /* Apply the saved or system theme before first paint (no light flash in dark mode). */
+    (function () {
+      try {
+        var t = localStorage.getItem("kg_theme");
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Детский сад «Маленькие звёздочки» | Тёплый семейный садик в Кирьят-Гате</title>
-  <meta name="description" content="Детский сад «Маленькие звёздочки» в Кирьят-Гате (ул. Шломо ха-Мелех 25). Частный садик под надзором Министерства образования с камерами по закону, 12 лет работы, 4 возрастные группы (от полугода до 3 лет), 2 отдельные площадки по возрасту, свежая кошерная еда от частного повара каждый день, кружки музыки и животных. Есть свободные места и в течение года!" />
+  <title>Детский сад «Маленькие звёздочки» | Ясли-сад в Кирьят-Гате</title>
+  <meta name="description" content="Частный ясли-сад в Кирьят-Гате для детей от 6 месяцев до 3 лет под надзором Министерства образования. Свежая кошерная еда, 2 двора, музыка и животные. Есть места!" />
   <meta name="keywords" content="Маленькие звёздочки, частный детский сад Кирьят-Гат, ясли Кирьят-Гат, детский сад под надзором Министерства образования, кошерный детский сад, русский детский сад, Little Stars" />
   <meta name="robots" content="index, follow" />
 
@@ -19,8 +29,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="Детский сад «Маленькие звёздочки»" />
-  <meta property="og:title" content="Детский сад «Маленькие звёздочки» | Тёплый семейный садик в Кирьят-Гате" />
-  <meta property="og:description" content="Детский сад «Маленькие звёздочки» в Кирьят-Гате (ул. Шломо ха-Мелех 25). Частный садик под надзором Министерства образования с камерами по закону, 12 лет работы, 4 возрастные группы (от полугода до 3 лет), 2 отдельные площадки по возрасту, свежая кошерная еда от частного повара каждый день, кружки музыки и животных. Есть свободные места и в течение года!" />
+  <meta property="og:title" content="Детский сад «Маленькие звёздочки» | Ясли-сад в Кирьят-Гате" />
+  <meta property="og:description" content="Частный ясли-сад в Кирьят-Гате для детей от 6 месяцев до 3 лет под надзором Министерства образования. Свежая кошерная еда, 2 двора, музыка и животные. Есть места!" />
   <meta property="og:url" content="https://gankohavim.com/ru/" />
   <meta property="og:image" content="https://gankohavim.com/images/og-banner.jpg" />
   <meta property="og:image:secure_url" content="https://gankohavim.com/images/og-banner.jpg" />
@@ -42,6 +52,8 @@
     :root {
       --primary: #E2785E;
       --primary-dark: #C96147;
+      --primary-text: #B3513A;
+      --primary-text-hover: #9A4532;
       --ink: #1B3B59;
       --honey: #F4C553;
       --sage: #7BA87E;
@@ -64,7 +76,7 @@
     "גן כוכבים קטנים",
     "Little Stars Kindergarten"
   ],
-  "description": "Детский сад «Маленькие звёздочки» в Кирьят-Гате (ул. Шломо ха-Мелех 25). Частный садик под надзором Министерства образования с камерами по закону, 12 лет работы, 4 возрастные группы (от полугода до 3 лет), 2 отдельные площадки по возрасту, свежая кошерная еда от частного повара каждый день, кружки музыки и животных. Есть свободные места и в течение года!",
+  "description": "Частный ясли-сад в Кирьят-Гате для детей от 6 месяцев до 3 лет под надзором Министерства образования. Свежая кошерная еда, 2 двора, музыка и животные. Есть места!",
   "url": "https://gankohavim.com/ru/",
   "image": "https://gankohavim.com/images/og-banner.jpg",
   "telephone": "+972507919763",
@@ -91,6 +103,71 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ru",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Что нужно приносить в садик?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Каждое воскресенье: чистое постельное бельё и две пачки влажных салфеток. Также: подгузники, несколько комплектов сменной одежды (с коротким и длинным рукавом, по сезону), соска при необходимости, прозрачная бутылка для воды и бутылочка для молока при необходимости."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что делать, если ребёнок заболел?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Дети с температурой, расстройством желудка или признаками болезни остаются дома до полного выздоровления. Ребёнок, которого отправили домой с температурой, возвращается со справкой от врача. Так мы бережём здоровье всех детей и воспитателей."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Где оставить коляску?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Коляски остаются на улице, крытого места нет, поэтому зимой лучше принести дождевик для коляски."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие часы работы и когда садик закрыт?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "С воскресенья по четверг, 07:30-16:30. В праздники садик закрыт или работает по сокращённому графику, согласно календарю каникул на этой странице."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как узнать, что ребёнок делал сегодня в садике?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "В родительской группе WhatsApp: фото и видео из садика, напоминания и еженедельный рассказ от воспитателей каждой группы."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Есть ли места в середине года?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, свободные места есть и в течение года. Оставьте контакты в форме или напишите нам в WhatsApp, и мы договоримся о визите."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "На каких языках говорят воспитатели?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "На иврите, английском и русском, поэтому легко общаться и с детьми, и с родителями."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a href="#top" class="skip-link">Перейти к основному содержанию</a>
@@ -98,7 +175,7 @@
   <!-- Warm Enrollment Ribbon -->
   <div class="enrollment-ribbon">
     <div class="container ribbon-inner">
-      <img class="ribbon-star" src="../images/icons/star.png" alt="" width="24" height="24" />
+      <img class="ribbon-star" src="../images/icons/star.webp" alt="" width="24" height="24" />
       <span data-reg="badge">Запись на 2027-2028 учебный год открывается 1 января</span>
       <span class="ribbon-dot" aria-hidden="true">•</span>
       <a href="tel:+972507919763" dir="ltr">050-791-9763</a>
@@ -118,7 +195,9 @@
         <a href="#gallery">Галерея</a>
         <a href="#schedule">Распорядок дня</a>
         <a href="#menu">Меню</a>
+        <a href="#holidays">Каникулы</a>
         
+        <a href="#faq">Вопросы</a>
         <a href="#location">Адрес и часы</a>
       </nav>
 
@@ -128,6 +207,10 @@
           <a href="../en/" class="lang-pill" data-lang="en" title="English">EN</a>
           <a href="../ru/" class="lang-pill active" data-lang="ru" title="Русский" aria-current="page">RU</a>
         </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Тёмная тема" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
         <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -231,19 +314,19 @@
         <!-- Joyful Banner + Warm Kindergarten Intro -->
         <div class="hero-info-col">
           <div class="hero-banner-frame">
-            <img src="../images/banner.jpg" alt="Детский сад «Маленькие звёздочки»" width="800" height="450" />
+            <img src="../images/banner.webp" alt="Детский сад «Маленькие звёздочки»" width="800" height="450" />
           </div>
 
           <h1 class="hero-title">
-            <img src="../images/icons/star.png" alt="" class="hero-title-icon" width="38" height="38" />
-            <span>Детский сад «Маленькие звёздочки»</span>
+            <img src="../images/icons/star.webp" alt="" class="hero-title-icon" width="38" height="38" />
+            <span>Детский сад «Маленькие звёздочки» в Кирьят-Гате</span>
           </h1>
           <p class="hero-sub">Тёплый частный садик в Кирьят-Гате под надзором Министерства образования и с камерами по закону. 4 возрастные группы, 2 отдельные площадки, свежая кошерная еда от частного повара каждый день, и команда на иврите, английском и русском.</p>
 
           <div class="hero-tags">
-            <span class="hero-tag"><img src="../images/icons/blocks.png" alt="" width="28" height="28" /><span>От полугода до 3 лет</span></span>
-            <span class="hero-tag"><img src="../images/icons/sun.png" alt="" width="28" height="28" /><span>Вс-Чт 07:30-16:30</span></span>
-            <span class="hero-tag"><img src="../images/icons/rainbow.png" alt="" width="28" height="28" /><span>Иврит, английский и русский</span></span>
+            <span class="hero-tag"><img src="../images/icons/blocks.webp" alt="" width="28" height="28" /><span>От полугода до 3 лет</span></span>
+            <span class="hero-tag"><img src="../images/icons/sun.webp" alt="" width="28" height="28" /><span>Вс-Чт 07:30-16:30</span></span>
+            <span class="hero-tag"><img src="../images/icons/rainbow.webp" alt="" width="28" height="28" /><span>Иврит, английский и русский</span></span>
           </div>
 
           <div class="hero-direct-links">
@@ -259,7 +342,7 @@
 
     <!-- Illustrated Section Splitter: Cream -> Cream -->
     <div class="section-splitter split-cream" aria-hidden="true">
-      <img src="../images/splitter.png" alt="" loading="lazy" />
+      <img src="../images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
     </div>
 
     <!-- About & Philosophy -->
@@ -272,9 +355,9 @@
         </div>
 
         <div class="milestones-strip">
-          <div class="milestone-item"><img src="../images/icons/heart.png" alt="" width="48" height="48" loading="lazy" /><strong class="milestone-num">4</strong><span class="milestone-label">Воспитателя с нами со дня открытия</span></div>
-          <div class="milestone-item"><img src="../images/icons/star.png" alt="" width="48" height="48" loading="lazy" /><strong class="milestone-num">12</strong><span class="milestone-label">Лет работы в Кирьят-Гате</span></div>
-          <div class="milestone-item"><img src="../images/icons/blocks.png" alt="" width="48" height="48" loading="lazy" /><strong class="milestone-num">4</strong><span class="milestone-label">Возрастные группы</span></div>
+          <div class="milestone-item"><img src="../images/icons/heart.webp" alt="" width="48" height="48" loading="lazy" /><strong class="milestone-num">4</strong><span class="milestone-label">Воспитателя с нами со дня открытия</span></div>
+          <div class="milestone-item"><img src="../images/icons/star.webp" alt="" width="48" height="48" loading="lazy" /><strong class="milestone-num">12</strong><span class="milestone-label">Лет работы в Кирьят-Гате</span></div>
+          <div class="milestone-item"><img src="../images/icons/blocks.webp" alt="" width="48" height="48" loading="lazy" /><strong class="milestone-num">4</strong><span class="milestone-label">Возрастные группы</span></div>
         </div>
 
         <div class="age-groups-block">
@@ -283,29 +366,53 @@
             <p>Дети разделены по возрасту, чтобы каждому было комфортно играть и расти среди сверстников:</p>
           </div>
           <div class="age-groups-row">
-            <div class="age-group-step"><img src="../images/icons/cloud.png" alt="" width="54" height="54" loading="lazy" /><h3>Ясли (Тинокия)</h3><p>Мягкий, спокойный и нежный старт для малышей от полугода.</p></div>
-          <div class="age-group-step"><img src="../images/icons/blocks.png" alt="" width="54" height="54" loading="lazy" /><h3>Младшие малыши</h3><p>Первые шаги, первые слова, игры и много объятий.</p></div>
-          <div class="age-group-step"><img src="../images/icons/art.png" alt="" width="54" height="54" loading="lazy" /><h3>Средняя группа</h3><p>Поделки, сказки, первые друзья и самостоятельность.</p></div>
-          <div class="age-group-step"><img src="../images/icons/star.png" alt="" width="54" height="54" loading="lazy" /><h3>Старшая группа</h3><p>Речь, общение, уверенность и мягкая подготовка к следующему этапу.</p></div>
+            <div class="age-group-step"><img src="../images/icons/cloud.webp" alt="" width="54" height="54" loading="lazy" /><h3>Ясли (Тинокия)</h3><p>Мягкий, спокойный и нежный старт для малышей от полугода.</p></div>
+          <div class="age-group-step"><img src="../images/icons/blocks.webp" alt="" width="54" height="54" loading="lazy" /><h3>Младшие малыши</h3><p>Первые шаги, первые слова, игры и много объятий.</p></div>
+          <div class="age-group-step"><img src="../images/icons/art.webp" alt="" width="54" height="54" loading="lazy" /><h3>Средняя группа</h3><p>Поделки, сказки, первые друзья и самостоятельность.</p></div>
+          <div class="age-group-step"><img src="../images/icons/star.webp" alt="" width="54" height="54" loading="lazy" /><h3>Старшая группа</h3><p>Речь, общение, уверенность и мягкая подготовка к следующему этапу.</p></div>
           </div>
         </div>
 
         <div class="about-grid">
           <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/ministry.svg" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Частный садик под надзором Министерства образования</h3><p>Частный семейный детский сад, работающий под полным контролем Министерства образования.</p></div></article>
           <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/camera.svg" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Камеры видеонаблюдения по закону</h3><p>В садике установлены камеры в соответствии с законом для безопасности детей и спокойствия родителей.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/heart.png" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Опытная и постоянная команда</h3><p>4 воспитателя работают с нами все 12 лет со дня открытия садика, вместе с заботливой командой, знающей каждого ребёнка.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/apple.png" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Свежая кошерная еда от частного повара</h3><p>Вкусную кошерную еду наш частный повар готовит свежей на кухне садика каждый день.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/slide.png" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>2 отдельные площадки по возрасту</h3><p>Две отдельные тенистые площадки: одна специально для малышей, а вторая для старших деток.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/music.png" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>2 кружка каждую неделю: музыка и животные</h3><p>Каждую неделю проходят занятия музыкой и движением и добрый кружок знакомства с животными.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/balloons.png" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Празднуем все праздники и дни рождения</h3><p>Мы душевно отмечаем каждый праздник в году и день рождения каждого малыша в садике.</p></div></article>
-          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/rainbow.png" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Иврит, английский и русский</h3><p>Персонал говорит на иврите, английском и русском, чтобы всем детям и родителям было легко и тепло.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/heart.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Опытная и постоянная команда</h3><p>4 воспитателя работают с нами все 12 лет со дня открытия садика, вместе с заботливой командой, знающей каждого ребёнка.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/apple.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Свежая кошерная еда от частного повара</h3><p>Вкусную кошерную еду наш частный повар готовит свежей на кухне садика каждый день.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/slide.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>2 отдельные площадки по возрасту</h3><p>Две отдельные тенистые площадки: одна специально для малышей, а вторая для старших деток.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/music.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>2 кружка каждую неделю: музыка и животные</h3><p>Каждую неделю проходят занятия музыкой и движением и добрый кружок знакомства с животными.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/balloons.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Празднуем все праздники и дни рождения</h3><p>Мы душевно отмечаем каждый праздник в году и день рождения каждого малыша в садике.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/rainbow.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Иврит, английский и русский</h3><p>Персонал говорит на иврите, английском и русском, чтобы всем детям и родителям было легко и тепло.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Illustrated Section Splitter: Cream -> Cream -->
+    <div class="section-splitter split-cream" aria-hidden="true">
+      <img src="../images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
+    </div>
+
+    <!-- What We Do: themes, senses, care routine, parent updates -->
+    <section id="learning" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Чем мы занимаемся</span>
+          <h2>Учимся, играем и растём</h2>
+          <p class="section-lead">Каждые несколько недель новая тема по временам года и праздникам: через игру, песни и все органы чувств.</p>
+        </div>
+        <div class="about-grid">
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/sun.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Темы по сезонам и праздникам</h3><p>Осень, зима, Ханука, Песах и другие: дети знакомятся с символами сезона и праздника через песни, сказки и творчество.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/art.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Познание всеми чувствами</h3><p>Пробуем, нюхаем, трогаем и исследуем: латкес на Хануку, осенние листья во дворе и настоящие животные на кружке.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/heart.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Безопасность в игре</h3><p>В каждой теме мы учим простые правила безопасности понятными малышам словами.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/cloud.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Спокойный режим для малышей</h3><p>Два дневных сна, бутылочка по необходимости и смена подгузников три раза в день и всякий раз, когда нужно.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/slide.webp" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Двор в тени</h3><p>Новые большие навесы над дворами, чтобы даже в жаркие дни дети безопасно играли на улице.</p></div></article>
+          <article class="about-card"><div class="about-icon" aria-hidden="true"><img src="../images/icons/camera.svg" alt="" width="68" height="68" loading="lazy" /></div><div class="about-card-body"><h3>Еженедельные новости для родителей</h3><p>Фото и видео из садика и еженедельный рассказ от воспитателей каждой группы о том, что мы делали и узнали.</p></div></article>
         </div>
       </div>
     </section>
 
     <!-- Illustrated Section Splitter: Cream -> Sky -->
     <div class="section-splitter split-cream-to-sky" aria-hidden="true">
-      <img src="../images/splitter.png" alt="" loading="lazy" />
+      <img src="../images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
     </div>
 
     <!-- Photo Gallery -->
@@ -330,7 +437,7 @@
 
     <!-- Illustrated Section Splitter: Sky -> Meadow -->
     <div class="section-splitter split-sky-to-sage" aria-hidden="true">
-      <img src="../images/splitter.png" alt="" loading="lazy" />
+      <img src="../images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
     </div>
 
     <!-- Daily Routine -->
@@ -343,27 +450,27 @@
         </div>
 
         <ol class="rhythm-list">
-          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/house.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">07:30 - 08:30</span><div class="rhythm-body"><h3>Встреча детей и свободная игра</h3><p>Спокойное утро, объятия и игры в группах.</p></div></li>
-          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/apple.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">08:30 - 09:15</span><div class="rhythm-body"><h3>Завтрак</h3><p>Свежий завтрак вместе за общим столом.</p></div></li>
-          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/art.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">09:15 - 10:30</span><div class="rhythm-body"><h3>Утренний круг, поделки и кружки</h3><p>Песенки, сказки, творчество, музыка и занятия с животными.</p></div></li>
-          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/slide.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">10:30 - 11:45</span><div class="rhythm-body"><h3>Прогулка во дворе и фрукты</h3><p>Игры во дворе, песочница, горки и свежие фрукты.</p></div></li>
-          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/apple.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">12:00 - 13:00</span><div class="rhythm-body"><h3>Тёплый домашний обед</h3><p>Свежеприготовленный горячий обед.</p></div></li>
-          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/cloud.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">13:00 - 15:00</span><div class="rhythm-body"><h3>Тихий час</h3><p>Спокойный дневной сон для каждой группы.</p></div></li>
-          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/blocks.png" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">15:00 - 16:30</span><div class="rhythm-body"><h3>Полдник и игры до прихода родителей</h3><p>Перекус, чтение книжек и спокойные игры.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/house.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">07:30 - 08:30</span><div class="rhythm-body"><h3>Встреча детей и свободная игра</h3><p>Спокойное утро, объятия и игры в группах.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/apple.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">08:30 - 09:15</span><div class="rhythm-body"><h3>Завтрак</h3><p>Свежий завтрак вместе за общим столом.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/art.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">09:15 - 10:30</span><div class="rhythm-body"><h3>Утренний круг, поделки и кружки</h3><p>Песенки, сказки, творчество, музыка и занятия с животными.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/slide.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">10:30 - 11:45</span><div class="rhythm-body"><h3>Прогулка во дворе и фрукты</h3><p>Игры во дворе, песочница, горки и свежие фрукты.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/apple.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">12:00 - 13:00</span><div class="rhythm-body"><h3>Тёплый домашний обед</h3><p>Свежеприготовленный горячий обед.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/cloud.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">13:00 - 15:00</span><div class="rhythm-body"><h3>Тихий час</h3><p>Спокойный дневной сон для каждой группы.</p></div></li>
+          <li class="rhythm-item"><img class="rhythm-icon" src="../images/icons/blocks.webp" alt="" width="48" height="48" loading="lazy" /><span class="rhythm-time" dir="ltr">15:00 - 16:30</span><div class="rhythm-body"><h3>Полдник и игры до прихода родителей</h3><p>Перекус, чтение книжек и спокойные игры.</p></div></li>
         </ol>
       </div>
     </section>
 
     <!-- Illustrated Section Splitter: Meadow -> Cream -->
     <div class="section-splitter split-sage-to-cream" aria-hidden="true">
-      <img src="../images/splitter.png" alt="" loading="lazy" />
+      <img src="../images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
     </div>
 
     <!-- Weekly Kosher Meal Menu -->
     <section id="menu" class="section">
       <div class="container">
         <div class="section-header">
-          <img class="menu-header-icon" src="../images/icons/apple.png" alt="" width="44" height="44" loading="lazy" />
+          <img class="menu-header-icon" src="../images/icons/apple.webp" alt="" width="44" height="44" loading="lazy" />
           <span class="section-kicker">Меню на неделю</span>
           <h2>Меню детского сада «Маленькие звёздочки»</h2>
           <p class="section-lead">Свежая кошерная еда, которую наш частный повар готовит каждый день на кухне садика.</p>
@@ -377,11 +484,74 @@
       </div>
     </section>
 
+    <!-- Illustrated Section Splitter: Cream -> Cream -->
+    <div class="section-splitter split-cream" aria-hidden="true">
+      <img src="../images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
+    </div>
+
+    <!-- Holiday Calendar -->
+    <section id="holidays" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Календарь каникул</span>
+          <h2>Календарь каникул 2026-2027</h2>
+          <p class="section-lead">Дни, когда садик закрыт или работает по сокращённому графику.</p>
+        </div>
+        <div class="holidays-wrap">
+          <table class="menu-table holidays-table">
+            <thead>
+              <tr><th scope="col">Праздник</th><th scope="col">Дни</th><th scope="col">Даты</th></tr>
+            </thead>
+            <tbody>
+              <tr data-to="2026-09-13"><th scope="row">Рош ха-Шана <span class="holiday-tag">Закрыто</span></th><td>Пт–Вс</td><td dir="ltr">11/9/26–13/9/26</td></tr>
+              <tr data-to="2026-09-21"><th scope="row">Йом Кипур <span class="holiday-tag">Закрыто</span></th><td>Вс–Пн</td><td dir="ltr">20/9/26–21/9/26</td></tr>
+              <tr data-to="2026-09-26"><th scope="row">Канун Суккота и Суккот <span class="holiday-tag">Закрыто</span></th><td>Чт–Сб</td><td dir="ltr">24/9/26–26/9/26</td></tr>
+              <tr data-to="2026-10-01"><th scope="row">Холь ха-Моэд Суккот <span class="holiday-tag holiday-tag-short">Открыто до 12:00</span></th><td>Вс–Чт</td><td dir="ltr">27/9/26–1/10/26</td></tr>
+              <tr data-to="2026-10-03"><th scope="row">Ошана Раба и Симхат Тора <span class="holiday-tag">Закрыто</span></th><td>Пт–Сб</td><td dir="ltr">2/10/26–3/10/26</td></tr>
+              <tr data-to="2026-12-10"><th scope="row">Ханука <span class="holiday-tag">Закрыто</span></th><td>Чт</td><td dir="ltr">10/12/26</td></tr>
+              <tr data-to="2027-03-22"><th scope="row">Пост Эстер <span class="holiday-tag holiday-tag-short">Открыто до 12:00</span></th><td>Пн</td><td dir="ltr">22/3/27</td></tr>
+              <tr data-to="2027-03-24"><th scope="row">Пурим <span class="holiday-tag">Закрыто</span></th><td>Вт–Ср</td><td dir="ltr">23/3/27–24/3/27</td></tr>
+              <tr data-to="2027-04-28"><th scope="row">Песах <span class="holiday-tag">Закрыто</span></th><td>Пн–Ср</td><td dir="ltr">19/4/27–28/4/27</td></tr>
+              <tr data-to="2027-05-11"><th scope="row">День памяти <span class="holiday-tag holiday-tag-short">Открыто до 12:00</span></th><td>Вт</td><td dir="ltr">11/5/27</td></tr>
+              <tr data-to="2027-05-12"><th scope="row">День независимости <span class="holiday-tag">Закрыто</span></th><td>Ср</td><td dir="ltr">12/5/27</td></tr>
+              <tr data-to="2027-06-11"><th scope="row">Шавуот <span class="holiday-tag">Закрыто</span></th><td>Чт–Пт</td><td dir="ltr">10/6/27–11/6/27</td></tr>
+              <tr data-to="2027-08-08"><th scope="row">Конец учебного года <span class="holiday-tag">Закрыто</span></th><td>Вс</td><td dir="ltr">8/8/27</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="holidays-note">Если даты каникул изменятся, мы заранее предупредим родителей.</p>
+      </div>
+    </section>
+
     
+
+    <!-- Illustrated Section Splitter: Cream -> Cream -->
+    <div class="section-splitter split-cream" aria-hidden="true">
+      <img src="../images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
+    </div>
+
+    <!-- Parents' FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Частые вопросы</span>
+          <h2>Вопросы родителей</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>Что нужно приносить в садик?</summary><div class="faq-answer"><p>Каждое воскресенье: чистое постельное бельё и две пачки влажных салфеток. Также: подгузники, несколько комплектов сменной одежды (с коротким и длинным рукавом, по сезону), соска при необходимости, прозрачная бутылка для воды и бутылочка для молока при необходимости.</p></div></details>
+          <details class="faq-item"><summary>Что делать, если ребёнок заболел?</summary><div class="faq-answer"><p>Дети с температурой, расстройством желудка или признаками болезни остаются дома до полного выздоровления. Ребёнок, которого отправили домой с температурой, возвращается со справкой от врача. Так мы бережём здоровье всех детей и воспитателей.</p></div></details>
+          <details class="faq-item"><summary>Где оставить коляску?</summary><div class="faq-answer"><p>Коляски остаются на улице, крытого места нет, поэтому зимой лучше принести дождевик для коляски.</p></div></details>
+          <details class="faq-item"><summary>Какие часы работы и когда садик закрыт?</summary><div class="faq-answer"><p>С воскресенья по четверг, 07:30-16:30. В праздники садик закрыт или работает по сокращённому графику, согласно календарю каникул на этой странице.</p></div></details>
+          <details class="faq-item"><summary>Как узнать, что ребёнок делал сегодня в садике?</summary><div class="faq-answer"><p>В родительской группе WhatsApp: фото и видео из садика, напоминания и еженедельный рассказ от воспитателей каждой группы.</p></div></details>
+          <details class="faq-item"><summary>Есть ли места в середине года?</summary><div class="faq-answer"><p>Да, свободные места есть и в течение года. Оставьте контакты в форме или напишите нам в WhatsApp, и мы договоримся о визите.</p></div></details>
+          <details class="faq-item"><summary>На каких языках говорят воспитатели?</summary><div class="faq-answer"><p>На иврите, английском и русском, поэтому легко общаться и с детьми, и с родителями.</p></div></details>
+        </div>
+      </div>
+    </section>
 
     <!-- Illustrated Section Splitter: Cream -> Sky -->
     <div class="section-splitter split-cream-to-sky" aria-hidden="true">
-      <img src="../images/splitter.png" alt="" loading="lazy" />
+      <img src="../images/splitter.webp" alt="" width="1717" height="125" loading="lazy" />
     </div>
 
     <!-- Location, Hours & Map -->

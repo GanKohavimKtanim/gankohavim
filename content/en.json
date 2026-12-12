@@ -5,21 +5,23 @@
   "label": "English",
   "shortLabel": "EN",
   "seo": {
-    "title": "Little Stars Kindergarten | Warm Trilingual Preschool in Kiryat Gat",
-    "description": "Little Stars Kindergarten in Kiryat Gat (25 Shlomo HaMelech St). Private kindergarten under Ministry of Education supervision with security cameras by law, 12 years open, 4 age groups (half a year to 3), 2 separate age-based playgrounds, fresh kosher food cooked daily by a private cook, plus Music & Movement and Animals classes. Places available mid-year too!",
+    "title": "Little Stars Kindergarten | Daycare in Kiryat Gat, Ages 0-3",
+    "description": "Private daycare in Kiryat Gat for ages 6 months to 3, supervised by the Ministry of Education. Fresh kosher meals, 2 yards, music & animal classes. Places available!",
     "keywords": "Little Stars, Little Stars Kindergarten, private kindergarten Kiryat Gat, Ministry of Education kindergarten Kiryat Gat, kosher kindergarten Kiryat Gat, daycare Kiryat Gat, גן כוכבים קטנים"
   },
   "nav": {
     "about": "About",
     "schedule": "Daily Routine",
     "menu": "Menu",
+    "faq": "FAQ",
+    "holidays": "Holidays",
     "gallery": "Gallery",
     "reviews": "Reviews",
     "location": "Location & Hours",
     "cta": "Book a Visit"
   },
   "hero": {
-    "headline": "Little Stars Kindergarten",
+    "headline": "Little Stars Kindergarten in Kiryat Gat",
     "subheadline": "A warm private kindergarten in Kiryat Gat under Ministry of Education supervision, with security cameras by law, 4 age groups, 2 separate playgrounds, fresh kosher food made daily by our private cook, and Hebrew, English & Russian speaking staff.",
     "primaryCta": "Register & Book a Visit",
     "secondaryCta": "Message on WhatsApp",
@@ -168,6 +170,80 @@
       }
     ]
   },
+  "learning": {
+    "eyebrow": "What We Do",
+    "title": "Learning, Playing & Growing",
+    "subtitle": "A new theme every few weeks, following the seasons and holidays, explored through play, songs and all the senses.",
+    "items": [
+      {
+        "icon": "sun",
+        "title": "Seasonal & holiday themes",
+        "text": "Autumn, winter, Hanukkah, Passover and more: children discover each season's and holiday's symbols through songs, stories and crafts."
+      },
+      {
+        "icon": "art",
+        "title": "Learning with all the senses",
+        "text": "Tasting, smelling, touching and exploring: latkes at Hanukkah, autumn leaves in the yard, and real animals in the animals class."
+      },
+      {
+        "icon": "heart",
+        "title": "Safety through play",
+        "text": "Every theme includes simple safety rules, explained in words little ones understand."
+      },
+      {
+        "icon": "cloud",
+        "title": "A calm routine for babies",
+        "text": "Two rest times a day, a bottle whenever needed, and diaper changes three times a day and anytime they're needed."
+      },
+      {
+        "icon": "slide",
+        "title": "Shaded yards",
+        "text": "New large shade canopies over the yards, so children can play outside safely even on hot days."
+      },
+      {
+        "icon": "camera",
+        "title": "Weekly updates for parents",
+        "text": "Photos and videos from the day, plus a weekly summary from each group's team about what we did and learned."
+      }
+    ]
+  },
+  "holidays": {
+    "eyebrow": "Holiday Calendar",
+    "title": "Holiday Calendar 2026-2027",
+    "subtitle": "Days when the kindergarten is closed or open shorter hours.",
+    "columns": [
+      "Holiday",
+      "Days",
+      "Dates"
+    ],
+    "shortDay": "Open until {time}",
+    "closed": "Closed",
+    "note": "If any holiday dates change, we'll let parents know well in advance.",
+    "weekdays": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "names": {
+      "roshHashana": "Rosh Hashanah",
+      "yomKippur": "Yom Kippur",
+      "sukkot": "Sukkot Eve & Sukkot",
+      "cholHamoed": "Chol HaMoed Sukkot",
+      "simchatTorah": "Hoshana Rabbah & Simchat Torah",
+      "hanukkah": "Hanukkah",
+      "fastOfEsther": "Fast of Esther",
+      "purim": "Purim",
+      "pesach": "Passover",
+      "memorialDay": "Memorial Day",
+      "independenceDay": "Independence Day",
+      "shavuot": "Shavuot",
+      "yearEnd": "End of school year"
+    }
+  },
   "gallery": {
     "eyebrow": "Photos",
     "title": "A Peek Inside Our Kindergarten",
@@ -221,6 +297,40 @@
     "waMessage": "Send us your details on WhatsApp and we'll get back to you soon.",
     "waButton": "Send on WhatsApp"
   },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions Parents Ask",
+    "items": [
+      {
+        "q": "What should we bring?",
+        "a": "Every Sunday: clean bedding and two packs of wipes. Also: diapers, a few sets of spare clothes (short and long sleeves, depending on the season), a pacifier if needed, a clear water bottle, and a milk bottle if needed."
+      },
+      {
+        "q": "What if my child is sick?",
+        "a": "Children with a fever, diarrhea or other signs of illness stay home until they've fully recovered. A child sent home with a fever comes back with a doctor's note. This keeps all the children and the staff healthy."
+      },
+      {
+        "q": "Where do we leave the stroller?",
+        "a": "Strollers stay outside and there's no covered spot, so in winter please bring a rain cover for the stroller."
+      },
+      {
+        "q": "What are the hours, and when are you closed?",
+        "a": "Sunday to Thursday, 07:30-16:30. On holidays we're closed or open shorter hours, as shown in the holiday calendar on this page."
+      },
+      {
+        "q": "How do we know what happened at the kindergarten today?",
+        "a": "In the parents' WhatsApp group: photos and videos from the day, reminders, and a weekly summary from each group's team."
+      },
+      {
+        "q": "Do you have places mid-year?",
+        "a": "Yes, places are available during the year too. Leave your details in the form or message us on WhatsApp to set up a visit."
+      },
+      {
+        "q": "Which languages does the staff speak?",
+        "a": "Hebrew, English and Russian, so it's easy to talk with both the children and the parents."
+      }
+    ]
+  },
   "location": {
     "eyebrow": "Find Us",
     "title": "Location, Hours & Contact",
@@ -248,7 +358,8 @@
     "grayscale": "Grayscale",
     "links": "Highlight Links",
     "readable": "Readable Font",
-    "reset": "Reset Settings"
+    "reset": "Reset Settings",
+    "darkMode": "Dark mode"
   },
   "legal": {
     "backToHome": "Back to Home",
@@ -322,9 +433,9 @@
         {
           "heading": "Third-Party Services & Cookies",
           "list": [
-            "Inquiry storage: Form submissions are stored securely using Google services (Google Sheets / Google Apps Script) strictly for managing kindergarten inquiries.",
+            "Inquiry storage: Form submissions are stored securely using Google services (Google Sheets / Google Apps Script) strictly for managing kindergarten inquiries. Whenever that service isn't available, submitting the form opens WhatsApp with the details you entered, and they reach us only if you send that WhatsApp message.",
             "Maps & fonts: The site embeds Google Maps for directions and loads fonts from Google Fonts.",
-            "Cookies & tracking: We do not run advertising pixels or third-party behavioral trackers. Local browser storage (localStorage) is used strictly to remember your chosen language and accessibility settings."
+            "Cookies & tracking: We do not run advertising pixels or third-party behavioral trackers. Local browser storage (localStorage) is used strictly to remember your chosen language, accessibility settings and light or dark display mode."
           ]
         },
         {

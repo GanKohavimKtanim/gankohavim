@@ -431,6 +431,52 @@
     });
   }
 
+  // 3e. Light / dark theme toggle. The inline <head> script sets the initial theme;
+  //     an explicit choice is saved, otherwise the system setting is followed live.
+  const themeToggle = document.getElementById("theme-toggle");
+  const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (themeToggle) themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+  }
+  setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      setTheme(next);
+      try {
+        localStorage.setItem("kg_theme", next);
+      } catch (_) {}
+    });
+  }
+  if (darkQuery && darkQuery.addEventListener) {
+    darkQuery.addEventListener("change", (e) => {
+      let saved = null;
+      try {
+        saved = localStorage.getItem("kg_theme");
+      } catch (_) {}
+      if (!saved) setTheme(e.matches ? "dark" : "light");
+    });
+  }
+
+  // 4b. Holiday calendar: grey out holidays that are over, highlight the next one.
+  (function markHolidays() {
+    const rows = document.querySelectorAll(".holidays-table tr[data-to]");
+    if (!rows.length) return;
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let nextMarked = false;
+    rows.forEach((row) => {
+      const [y, m, d] = row.dataset.to.split("-").map(Number);
+      const past = new Date(y, m - 1, d) < today;
+      row.classList.toggle("is-past", past);
+      if (!past && !nextMarked) {
+        row.classList.add("is-next");
+        nextMarked = true;
+      }
+    });
+  })();
+
   // 5. Registration countdown ("opens in N days" -> "open!"), recomputed in
   //    the browser because the static HTML only knows the build date.
   const regDataEl = document.getElementById("reg-data");

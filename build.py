@@ -29,12 +29,12 @@ DIST_DIR = ROOT / "dist"
 LANGUAGES = ["he", "en", "ru"]
 
 ABOUT_ICON_FILES = {
-    "heart": "images/icons/heart.png",
-    "utensils": "images/icons/apple.png",
-    "sun": "images/icons/slide.png",
-    "globe": "images/icons/rainbow.png",
-    "music": "images/icons/music.png",
-    "balloons": "images/icons/balloons.png",
+    "heart": "images/icons/heart.webp",
+    "utensils": "images/icons/apple.webp",
+    "sun": "images/icons/slide.webp",
+    "globe": "images/icons/rainbow.webp",
+    "music": "images/icons/music.webp",
+    "balloons": "images/icons/balloons.webp",
     "ministry": "images/icons/ministry.svg",
     "camera": "images/icons/camera.svg",
 }
@@ -47,13 +47,13 @@ START_DATE_CODES = ["now", "sep2027", "flexible"]
 CONTACT_PREF_CODES = ["whatsapp", "phone"]
 
 SCHEDULE_ICON_FILES = [
-    "images/icons/house.png",
-    "images/icons/apple.png",
-    "images/icons/art.png",
-    "images/icons/slide.png",
-    "images/icons/apple.png",
-    "images/icons/cloud.png",
-    "images/icons/blocks.png",
+    "images/icons/house.webp",
+    "images/icons/apple.webp",
+    "images/icons/art.webp",
+    "images/icons/slide.webp",
+    "images/icons/apple.webp",
+    "images/icons/cloud.webp",
+    "images/icons/blocks.webp",
 ]
 
 
@@ -121,6 +121,80 @@ def build_json_ld(site: dict, t: dict, canonical_url: str, site_url: str) -> str
     return json.dumps(data, ensure_ascii=False, indent=2)
 
 
+def icon_path(name: str) -> str:
+    """images/icons/<name>.webp, or .svg for the few vector icons."""
+    for ext in ("webp", "svg"):
+        rel = f"images/icons/{name}.{ext}"
+        if (SRC_DIR / rel).exists():
+            return rel
+    raise SystemExit(f"unknown icon: {name}")
+
+
+def render_learning(t: dict, asset_prefix: str) -> str:
+    return "\n          ".join(
+        f'<article class="about-card">'
+        f'<div class="about-icon" aria-hidden="true">'
+        f'<img src="{asset_prefix}{icon_path(item["icon"])}" alt="" width="68" height="68" loading="lazy" />'
+        f'</div>'
+        f'<div class="about-card-body"><h3>{esc(item["title"])}</h3><p>{esc(item["text"])}</p></div>'
+        f'</article>'
+        for item in t["learning"]["items"]
+    )
+
+
+def render_faq(t: dict) -> tuple[str, str]:
+    """FAQ accordion (native <details>) and its FAQPage JSON-LD, from one list."""
+    items = t["faq"]["items"]
+    html_out = "\n          ".join(
+        f'<details class="faq-item">'
+        f'<summary>{esc(item["q"])}</summary>'
+        f'<div class="faq-answer"><p>{esc(item["a"])}</p></div>'
+        f'</details>'
+        for item in items
+    )
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "inLanguage": t["lang"],
+        "mainEntity": [
+            {"@type": "Question", "name": item["q"], "acceptedAnswer": {"@type": "Answer", "text": item["a"]}}
+            for item in items
+        ],
+    }
+    return html_out, json.dumps(ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+
+def render_holidays(site: dict, t: dict) -> str:
+    """Holiday table rows. data-to lets main.js grey out past rows and mark the next one."""
+    h = t["holidays"]
+    weekdays = h["weekdays"]  # Sunday first
+
+    def wd(d: datetime.date) -> str:
+        return weekdays[(d.weekday() + 1) % 7]
+
+    def dmy(d: datetime.date) -> str:
+        return f"{d.day}/{d.month}/{d.year % 100:02d}"
+
+    rows = []
+    for item in site["holidays"]:
+        start = datetime.date.fromisoformat(item["from"])
+        end = datetime.date.fromisoformat(item["to"])
+        days = wd(start) if start == end else f"{wd(start)}–{wd(end)}"
+        dates = dmy(start) if start == end else f"{dmy(start)}–{dmy(end)}"
+        if item.get("openUntil"):
+            status = f'<span class="holiday-tag holiday-tag-short">{esc(h["shortDay"].replace("{time}", item["openUntil"]))}</span>'
+        else:
+            status = f'<span class="holiday-tag">{esc(h["closed"])}</span>'
+        rows.append(
+            f'<tr data-to="{item["to"]}">'
+            f'<th scope="row">{esc(h["names"][item["key"]])} {status}</th>'
+            f'<td>{esc(days)}</td>'
+            f'<td dir="ltr">{dates}</td>'
+            f'</tr>'
+        )
+    return "\n              ".join(rows)
+
+
 def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str, site_url: str, form_endpoint: str) -> str:
     t = all_langs[lang]
     default_lang = site.get("defaultLang", "he")
@@ -152,7 +226,7 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
     # Hero quick visual highlights (with watercolor icons, no boring text dump)
     facts_html = "\n            ".join(
         f'<span class="hero-tag">'
-        f'<img src="{asset_prefix}images/icons/{esc(f.get("icon", "star"))}.png" alt="" width="28" height="28" />'
+        f'<img src="{asset_prefix}images/icons/{esc(f.get("icon", "star"))}.webp" alt="" width="28" height="28" />'
         f'<span>{esc(f["value"])}</span>'
         f'</span>'
         for f in t["hero"]["facts"]
@@ -161,7 +235,7 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
     # About milestones (12 years, 4 core team, 3 languages)
     milestones_html = "\n          ".join(
         f'<div class="milestone-item">'
-        f'<img src="{asset_prefix}images/icons/{esc(m["icon"])}.png" alt="" width="48" height="48" loading="lazy" />'
+        f'<img src="{asset_prefix}images/icons/{esc(m["icon"])}.webp" alt="" width="48" height="48" loading="lazy" />'
         f'<strong class="milestone-num">{esc(m["number"])}</strong>'
         f'<span class="milestone-label">{esc(m["label"])}</span>'
         f'</div>'
@@ -171,7 +245,7 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
     # Age groups progression (4 groups split by age)
     groups_html = "\n          ".join(
         f'<div class="age-group-step">'
-        f'<img src="{asset_prefix}images/icons/{esc(g["icon"])}.png" alt="" width="54" height="54" loading="lazy" />'
+        f'<img src="{asset_prefix}images/icons/{esc(g["icon"])}.webp" alt="" width="54" height="54" loading="lazy" />'
         f'<h3>{esc(g["name"])}</h3>'
         f'<p>{esc(g["desc"])}</p>'
         f'</div>'
@@ -182,7 +256,7 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
     highlights_html = "\n          ".join(
         f'<article class="about-card">'
         f'<div class="about-icon" aria-hidden="true">'
-        f'<img src="{asset_prefix}{ABOUT_ICON_FILES.get(h.get("icon", ""), "images/icons/star.png")}" alt="" width="68" height="68" loading="lazy" />'
+        f'<img src="{asset_prefix}{ABOUT_ICON_FILES.get(h.get("icon", ""), "images/icons/star.webp")}" alt="" width="68" height="68" loading="lazy" />'
         f'</div>'
         f'<div class="about-card-body"><h3>{esc(h["title"])}</h3><p>{esc(h["text"])}</p></div>'
         f'</article>'
@@ -289,6 +363,7 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         f"<li>{esc(line)}</li>" for line in t["location"]["hoursLines"]
     )
 
+    faq_html, faq_json_ld = render_faq(t)
     brand = site["brand"]
     # "whatsapp": no Sheet connected yet, so the form hands the details to WhatsApp.
     # "sheet": POST to the Apps Script, falling back to WhatsApp on any failure.
@@ -322,6 +397,8 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{hero_image_src}}": esc(site["images"]["hero"]),
         "{{color_primary}}": esc(brand["primaryColor"]),
         "{{color_primary_dark}}": esc(brand["primaryDark"]),
+        "{{color_primary_text}}": esc(brand["primaryText"]),
+        "{{color_primary_text_hover}}": esc(brand["primaryTextHover"]),
         "{{color_secondary}}": esc(brand["secondaryColor"]),
         "{{color_accent}}": esc(brand["accentColor"]),
         "{{color_sage}}": esc(brand["sageColor"]),
@@ -362,6 +439,24 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{menu_subtitle}}": esc(menu.get("subtitle", "")),
         "{{menu_table_html}}": menu_table_html,
         "{{menu_mobile_html}}": menu_mobile_html,
+        "{{nav_faq}}": esc(t["nav"]["faq"]),
+        "{{nav_holidays}}": esc(t["nav"]["holidays"]),
+        "{{learning_eyebrow}}": esc(t["learning"]["eyebrow"]),
+        "{{learning_title}}": esc(t["learning"]["title"]),
+        "{{learning_subtitle}}": esc(t["learning"]["subtitle"]),
+        "{{learning_items_html}}": render_learning(t, asset_prefix),
+        "{{faq_eyebrow}}": esc(t["faq"]["eyebrow"]),
+        "{{faq_title}}": esc(t["faq"]["title"]),
+        "{{faq_items_html}}": faq_html,
+        "{{faq_json_ld}}": faq_json_ld,
+        "{{holidays_eyebrow}}": esc(t["holidays"]["eyebrow"]),
+        "{{holidays_title}}": esc(t["holidays"]["title"]),
+        "{{holidays_subtitle}}": esc(t["holidays"]["subtitle"]),
+        "{{holidays_note}}": esc(t["holidays"]["note"]),
+        "{{holidays_col_name}}": esc(t["holidays"]["columns"][0]),
+        "{{holidays_col_days}}": esc(t["holidays"]["columns"][1]),
+        "{{holidays_col_dates}}": esc(t["holidays"]["columns"][2]),
+        "{{holidays_rows_html}}": render_holidays(site, t),
         "{{gallery_eyebrow}}": esc(t["gallery"]["eyebrow"]),
         "{{gallery_title}}": esc(t["gallery"]["title"]),
         "{{gallery_subtitle}}": esc(t["gallery"]["subtitle"]),
@@ -418,6 +513,7 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{year}}": str(datetime.date.today().year),
         "{{skip_to_content}}": esc(t["a11y"]["skipToContent"]),
         "{{a11y_menu_label}}": esc(t["a11y"]["menuLabel"]),
+        "{{theme_toggle_label}}": esc(t["a11y"]["darkMode"]),
         "{{a11y_font_inc}}": esc(t["a11y"]["fontInc"]),
         "{{a11y_font_dec}}": esc(t["a11y"]["fontDec"]),
         "{{a11y_contrast}}": esc(t["a11y"]["contrast"]),
@@ -488,6 +584,8 @@ def render_legal_page(legal_template: str, site: dict, t: dict, page_key: str, s
         "{{logo_src}}": esc(site["images"]["logo"]),
         "{{color_primary}}": esc(brand["primaryColor"]),
         "{{color_primary_dark}}": esc(brand["primaryDark"]),
+        "{{color_primary_text}}": esc(brand["primaryText"]),
+        "{{color_primary_text_hover}}": esc(brand["primaryTextHover"]),
         "{{color_secondary}}": esc(brand["secondaryColor"]),
         "{{color_accent}}": esc(brand["accentColor"]),
         "{{color_sage}}": esc(brand["sageColor"]),
@@ -502,6 +600,7 @@ def render_legal_page(legal_template: str, site: dict, t: dict, page_key: str, s
         "{{year}}": str(datetime.date.today().year),
         "{{skip_to_content}}": esc(t["a11y"]["skipToContent"]),
         "{{a11y_menu_label}}": esc(t["a11y"]["menuLabel"]),
+        "{{theme_toggle_label}}": esc(t["a11y"]["darkMode"]),
         "{{a11y_font_inc}}": esc(t["a11y"]["fontInc"]),
         "{{a11y_font_dec}}": esc(t["a11y"]["fontDec"]),
         "{{a11y_contrast}}": esc(t["a11y"]["contrast"]),

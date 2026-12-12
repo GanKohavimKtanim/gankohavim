@@ -29,8 +29,10 @@ The build fails if any `{{placeholder}}` in the template is left unreplaced.
 2. **Text in each language:** edit [`content/he.json`](content/he.json), [`content/en.json`](content/en.json), and [`content/ru.json`](content/ru.json). All three must keep the same keys.
 3. **Logo & photos:** drop real images into `src/images/` (JPG/PNG/WebP) and update the filenames in `content/site.json` → `images`.
 4. **Weekly menu, legal pages & accessibility toolbar:** the menu is `menu` in each content file; the Accessibility, Privacy and Terms pages (`/accessibility/`, `/privacy/`, `/terms/` per language) are rendered from `src/legal-template.html` and the `legal` / `a11y` content keys.
-5. **Parent reviews:** add them to `reviews.items` in each language file. While the list is empty, the reviews section and its menu link are hidden automatically.
-6. Rebuild with `python3 build.py`.
+5. **"What we do", FAQ & holiday calendar:** `learning`, `faq` and `holidays` in each content file. Holiday dates live once in `site.json` → `holidays` (`openUntil` marks a short day); weekday names are computed from the dates, and past holidays are greyed out in the browser. The FAQ also generates FAQPage structured data.
+6. **Light / dark mode:** follows the visitor's system setting, with a toggle in the header (saved in `localStorage`). Dark colors are defined once in `src/styles.css` under `html[data-theme="dark"]`.
+7. **Parent reviews:** add them to `reviews.items` in each language file. While the list is empty, the reviews section and its menu link are hidden automatically.
+8. Rebuild with `python3 build.py`.
 
 ## Lead Form
 

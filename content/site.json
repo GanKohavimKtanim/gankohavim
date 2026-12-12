@@ -2,9 +2,26 @@
   "siteUrl": "https://gankohavim.com",
   "defaultLang": "he",
   "registrationOpenDate": "2027-01-01",
+  "holidays": [
+    { "key": "roshHashana", "from": "2026-09-11", "to": "2026-09-13" },
+    { "key": "yomKippur", "from": "2026-09-20", "to": "2026-09-21" },
+    { "key": "sukkot", "from": "2026-09-24", "to": "2026-09-26" },
+    { "key": "cholHamoed", "from": "2026-09-27", "to": "2026-10-01", "openUntil": "12:00" },
+    { "key": "simchatTorah", "from": "2026-10-02", "to": "2026-10-03" },
+    { "key": "hanukkah", "from": "2026-12-10", "to": "2026-12-10" },
+    { "key": "fastOfEsther", "from": "2027-03-22", "to": "2027-03-22", "openUntil": "12:00" },
+    { "key": "purim", "from": "2027-03-23", "to": "2027-03-24" },
+    { "key": "pesach", "from": "2027-04-19", "to": "2027-04-28" },
+    { "key": "memorialDay", "from": "2027-05-11", "to": "2027-05-11", "openUntil": "12:00" },
+    { "key": "independenceDay", "from": "2027-05-12", "to": "2027-05-12" },
+    { "key": "shavuot", "from": "2027-06-10", "to": "2027-06-11" },
+    { "key": "yearEnd", "from": "2027-08-08", "to": "2027-08-08" }
+  ],
   "brand": {
     "primaryColor": "#E2785E",
     "primaryDark": "#C96147",
+    "primaryText": "#B3513A",
+    "primaryTextHover": "#9A4532",
     "secondaryColor": "#1B3B59",
     "accentColor": "#F4C553",
     "sageColor": "#7BA87E",
@@ -47,7 +64,7 @@
   },
   "images": {
     "logo": "images/logo.png",
-    "hero": "images/banner.jpg",
+    "hero": "images/banner.webp",
     "ogImage": "images/og-banner.jpg",
     "gallery": [
       {
