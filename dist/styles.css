@@ -1234,15 +1234,26 @@ a {
 .site-footer {
   background: #1B3B59;
   color: #FAF8F0;
-  padding-block: 2.2rem;
+  padding-block: 2rem 1.5rem;
 }
 
-.footer-inner {
+.footer-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
+  padding-bottom: 1.35rem;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .footer-brand {
@@ -1394,20 +1405,25 @@ a {
 
 /* Footer Legal Links */
 .footer-legal-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   font-size: 0.88rem;
 }
 
 .footer-legal-links a {
-  color: #E2ECF5;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: #DCE7F2;
+  text-decoration: none;
 }
 
 .footer-legal-links a:hover {
   color: #FDF0C7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-sep {
+  color: rgba(255, 255, 255, 0.35);
 }
 
 /* Legal Pages Layout */
@@ -1463,37 +1479,42 @@ a {
   font-size: 0.9rem;
 }
 
-/* Built-in Accessibility Toolbar (IS 5568) */
+/* Built-in Accessibility Side Tab (IS 5568 — Wheelchair Icon Docked to Edge) */
 .a11y-widget {
   position: fixed;
-  inset-block-end: 20px;
-  inset-inline-start: 20px;
+  inset-block-end: 24px;
+  inset-inline-start: 0;
   z-index: 60;
 }
 
 .a11y-toggle {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-start-end-radius: 12px;
+  border-end-end-radius: 12px;
   border: 2px solid var(--white);
-  background: var(--ink);
+  border-inline-start: 0;
+  background: #1B5E9E;
   color: var(--white);
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(27, 59, 89, 0.28);
-  transition: transform 0.15s ease;
+  box-shadow: 0 4px 14px rgba(27, 59, 89, 0.25);
+  transition: width 0.15s ease, background 0.15s ease;
 }
 
 .a11y-toggle:hover {
-  transform: scale(1.06);
+  width: 52px;
+  background: #154B7F;
 }
 
 .a11y-panel {
   position: absolute;
-  inset-block-end: 60px;
-  inset-inline-start: 0;
-  width: min(280px, calc(100vw - 32px));
+  inset-block-end: 56px;
+  inset-inline-start: 12px;
+  width: min(270px, calc(100vw - 24px));
   background: var(--white);
   border: 2px solid var(--ink);
   border-radius: 18px;
