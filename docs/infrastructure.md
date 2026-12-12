@@ -1,6 +1,9 @@
 # Infrastructure: hosting, domain & DNS
 
-How **https://gankohavim.com** is hosted. For building and editing the site itself, see the [README](../README.md).
+How **https://gankohavim.com** is hosted and where everything is configured.
+For building and editing the site itself, see the [README](../README.md).
+
+> This repository is **public**. Never add emails, payment details, addresses, tokens or auth codes here.
 
 ---
 
@@ -37,6 +40,77 @@ How **https://gankohavim.com** is hosted. For building and editing the site itse
 
 ---
 
+## DigitalOcean
+
+**Console:** https://cloud.digitalocean.com
+**Team:** `gankohavim.com` · **Project:** `gankohavim`
+
+### What's configured
+
+| Resource | Where in the console | Setting |
+|---|---|---|
+| App | App Platform → `gankohavim` | Static Site, Starter plan ($0), region **Frankfurt (fra1)** |
+| App source | App → Settings → Components → `gankohavim` | GitHub `GanKohavimKtanim/gankohavim`, branch `main`, autodeploy **ON** |
+| Build | App → Settings → Components | Build strategy HTML, no build command, output dir **`dist`** (see [Deploying](#deploying)) |
+| Custom domains | App → Networking → Domains | `gankohavim.com` (PRIMARY, Active), `www.gankohavim.com` (Active), management: **"We manage your domain"** |
+| Redirect rule | App → Networking → HTTP redirect rules | `www.gankohavim.com` `/` → `gankohavim.com`, **301** |
+| Edge caching | App → Networking → Advanced | ON (cannot be disabled for static sites) |
+| Email obfuscation | App → Networking → Advanced | ON |
+| Static ingress IPs | App → Overview → Networking | `162.159.140.98`, `172.66.0.96` |
+| DNS zone | Networking → Domains → `gankohavim.com` | Records listed in [DNS records](#dns-records-digitalocean-zone-gankohavimcom) |
+| Spend alert | Billing → Spend alerts | "billing alert", budget **$5/month**, thresholds 50/75/100%, pause usage **OFF** |
+| GitHub integration | GitHub → Org settings → GitHub Apps → DigitalOcean | Installed on org `GanKohavimKtanim`, access to repo `gankohavim` only |
+
+### Common tasks
+
+| Task | Steps |
+|---|---|
+| See deploy status / build logs | App Platform → `gankohavim` → **Activity** → click the deployment |
+| Re-deploy manually | App → **Actions → Force rebuild and deploy** |
+| Add a DNS record (MX, TXT…) | Networking → Domains → `gankohavim.com` → **Create a record** |
+| Add another domain (e.g. `gankohavim.co.il`) | App → Networking → Domains → **Add domain** |
+| Invite a team member | Account → Settings → Team → **Invite members** |
+| Check charges | Billing → Overview |
+
+> ⚠️ Ignore the AI products in the sidebar (Managed Agents, Inference, Signals) — not used.
+> The $5 signup credit is for AI inference only; it does not apply to hosting.
+
+---
+
+## Spaceship
+
+**Console:** https://www.spaceship.com → Launchpad → **Domain Manager**
+
+### What's configured
+
+| Setting | Where | Value |
+|---|---|---|
+| Domain | Domain Manager → `gankohavim.com` | Registered Dec 12, 2026 |
+| Expiry / renewal | Domain Manager → Renewal | Renews **Dec 12, 2027**, auto-renew **ON**, ~$10.88/yr |
+| Nameservers | Domain Manager → **Nameservers & DNS** | Custom: `ns1.digitalocean.com`, `ns2.digitalocean.com`, `ns3.digitalocean.com` |
+| WHOIS privacy | Domain Manager → Privacy | ON (free) |
+| Transfer lock | Domain Manager → Transfer | ON (`clientTransferProhibited`) |
+| Connected products | Domain Manager → Connections | **0** — no Spacemail / Web Hosting / Alf / EasyWP trials |
+
+### Not used at Spaceship
+
+| Feature | Why |
+|---|---|
+| Advanced DNS / DNS Preset Manager | DNS lives at DigitalOcean — changes here have no effect |
+| URL redirect | Redirect is done in App Platform |
+| Email forwarding | Requires Spaceship DNS — set up email via DigitalOcean DNS instead |
+| Unbox trials (Spacemail, Web Hosting, Alf, EasyWP) | Not needed; would auto-charge after 30 days |
+
+### Common tasks
+
+| Task | Steps |
+|---|---|
+| Check renewal / payment card | Domain Manager → `gankohavim.com` → Renewal; Account → Billing |
+| Change nameservers | Domain Manager → `gankohavim.com` → Nameservers & DNS → Custom |
+| Transfer the domain out | Domain Manager → Transfer → unlock + get auth code |
+
+---
+
 ## Deploying
 
 There is no manual deploy step.
@@ -50,13 +124,12 @@ There is no manual deploy step.
 | Setting | Value |
 |---|---|
 | Build strategy | HTML (static files) |
-| Build command | _none_ (`dist/` is built locally with `python3 build.py` and committed) |
+| Build command | _none_ |
 | Output directory | **`dist`** |
 
-> ⚠️ The original "coming soon" page lived at the repo root, so the component was set to
-> *Output directory: Auto (repo root)*. This landing page builds into `dist/`. **Before the first deploy
-> of this codebase**, set App Platform → Settings → Components → Output directory to `dist`,
-> otherwise the site will fail with "No components detected" or serve the wrong files.
+> `dist/` is generated locally with `python3 build.py` and committed, so App Platform needs no build
+> command. If the output directory is left on *Auto*, App Platform serves the repo root instead, where
+> `index.html` is only the old "coming soon" page.
 
 ---
 
@@ -86,9 +159,9 @@ HTTP → HTTPS redirect is automatic.
 ⚠️ **Do not edit DNS in Spaceship** — Spaceship's DNS / URL redirect settings are not used.
 ⚠️ The A / AAAA / CNAME records are managed by App Platform — don't change them by hand.
 
-Lead-alert emails are sent by Google (from the Sheet owner's Gmail), so `v=spf1 -all` and
-`p=reject` on this domain don't affect them. Until mail is set up, don't publish an
-`@gankohavim.com` contact address on the site, since nothing can receive it.
+Lead-alert emails are sent by Google (from the Sheet owner's Gmail), so `v=spf1 -all` and `p=reject`
+don't affect them. Until mail is set up, don't publish an `@gankohavim.com` address on the site.
+App Platform's **email obfuscation** (on) rewrites addresses in the HTML, so test any `mailto:` link after adding one.
 
 ### Adding email later (Zoho / Google Workspace / Spacemail)
 1. Add the provider's **MX** records in DigitalOcean → Networking → Domains → `gankohavim.com`
@@ -110,9 +183,9 @@ Lead-alert emails are sent by Google (from the Sheet owner's Gmail), so `v=spf1 
 
 A DigitalOcean spend alert is configured at **$5/month** (50% / 75% / 100%), "pause usage" OFF.
 
-> A database is **not** part of this setup, and none is needed: the lead form posts to a free
-> Google Apps Script that writes to a Google Sheet in the kindergarten's Google account
-> ([setup guide](google-sheets-setup.md)). Without it, the form hands the details to WhatsApp.
+> A database is **not** part of this setup, and none is needed: the lead form posts to a free Google Apps
+> Script that writes to a Google Sheet in the kindergarten's Google account ([setup guide](google-sheets-setup.md)).
+> Until it's connected, the form hands the parent's details to WhatsApp instead.
 
 ---
 
@@ -134,7 +207,7 @@ DigitalOcean's GitHub app is installed on the `GanKohavimKtanim` org with access
 | Symptom | Fix |
 |---|---|
 | Push didn't update the site | DigitalOcean → App → **Activity** — check the build log |
-| "No components detected" | The component's output directory must contain `index.html`. For this codebase that's `dist` (see *Deploying*) |
+| "No components detected" / old page shown | The component's output directory must be `dist`, and `dist/index.html` must be committed (run `python3 build.py`) |
 | Site works on phone but not on your computer | Local DNS cache. macOS: `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` · Firefox: `about:networking#dns` → Clear DNS Cache |
 | Certificate error | Make sure no **CAA** record was added in DNS (it would block App Platform's certificate renewal) |
 | Domain expired | Spaceship → Domain Manager → check auto-renew & payment card |
