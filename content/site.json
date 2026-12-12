@@ -1,5 +1,5 @@
 {
-  "siteUrl": "https://gonkohavim.com",
+  "siteUrl": "https://gankohavim.com",
   "defaultLang": "he",
   "registrationOpenDate": "2027-01-01",
   "brand": {
@@ -34,7 +34,7 @@
   },
   "form": {
     "appsScriptUrl": "",
-    "demoMode": true
+    "whatsappOnly": false
   },
   "social": {
     "facebook": "",

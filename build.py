@@ -16,6 +16,7 @@ import datetime
 import html
 import json
 import os
+import re
 import shutil
 import urllib.parse
 from pathlib import Path
@@ -37,6 +38,13 @@ ABOUT_ICON_FILES = {
     "ministry": "images/icons/ministry.svg",
     "camera": "images/icons/camera.svg",
 }
+
+# Stable values posted by the lead form, index-aligned with
+# form.startDateOptions / form.contactPrefOptions in every content/<lang>.json.
+# Keep in sync with START_DATE_LABELS / CONTACT_PREF_LABELS in
+# scripts/google-apps-script.gs.
+START_DATE_CODES = ["now", "sep2027", "flexible"]
+CONTACT_PREF_CODES = ["whatsapp", "phone"]
 
 SCHEDULE_ICON_FILES = [
     "images/icons/house.png",
@@ -262,16 +270,18 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         for r in t["reviews"]["items"]
     )
 
-    # Form options
+    # Form options. Values are language-neutral codes (see START_DATE_CODES /
+    # CONTACT_PREF_CODES) so the leads Sheet stays in one language; the Apps
+    # Script maps them back to Hebrew labels.
     start_date_options_html = "\n                ".join(
-        f'<option value="{esc(opt)}">{esc(opt)}</option>'
-        for opt in t["form"]["startDateOptions"]
+        f'<option value="{code}">{esc(opt)}</option>'
+        for code, opt in zip(START_DATE_CODES, t["form"]["startDateOptions"], strict=True)
     )
     contact_pref_html = "\n                ".join(
         f'<label class="radio-pill">'
-        f'<input type="radio" name="contactPref" value="{esc(opt)}"{" checked" if idx == 0 else ""} />'
+        f'<input type="radio" name="contactPref" value="{code}"{" checked" if idx == 0 else ""} />'
         f'<span>{esc(opt)}</span></label>'
-        for idx, opt in enumerate(t["form"]["contactPrefOptions"])
+        for idx, (code, opt) in enumerate(zip(CONTACT_PREF_CODES, t["form"]["contactPrefOptions"], strict=True))
     )
 
     # Hours list
@@ -280,7 +290,19 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
     )
 
     brand = site["brand"]
-    demo_mode = "true" if (not form_endpoint or site["form"].get("demoMode", False)) else "false"
+    # "whatsapp": no Sheet connected yet, so the form hands the details to WhatsApp.
+    # "sheet": POST to the Apps Script, falling back to WhatsApp on any failure.
+    form_mode = "whatsapp" if (not form_endpoint or site["form"].get("whatsappOnly", False)) else "sheet"
+
+    # Registration countdown: static text for no-JS visitors (correct as of the
+    # build date); main.js recomputes it daily in the browser from reg_json.
+    reg = t["registration"]
+    open_date = datetime.date.fromisoformat(site["registrationOpenDate"])
+    reg_state = "open" if datetime.date.today() >= open_date else "before"
+    reg_json = json.dumps(
+        {"openDate": site["registrationOpenDate"], "badge": reg["badge"], "pill": reg["pill"]},
+        ensure_ascii=False,
+    ).replace("</", "<\\/")
 
     replacements = {
         "{{lang}}": esc(lang),
@@ -314,7 +336,9 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{nav_location}}": esc(t["nav"]["location"]),
         "{{nav_cta}}": esc(t["nav"]["cta"]),
         "{{lang_switcher_html}}": lang_switcher_html,
-        "{{hero_badge}}": esc(t["hero"]["badge"]),
+        "{{reg_badge}}": esc(reg["badge"][reg_state]),
+        "{{reg_pill}}": esc(reg["pill"][reg_state]),
+        "{{reg_json}}": reg_json,
         "{{hero_headline}}": esc(t["hero"]["headline"]),
         "{{hero_subheadline}}": esc(t["hero"]["subheadline"]),
         "{{hero_primary_cta}}": esc(t["hero"]["primaryCta"]),
@@ -344,17 +368,17 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{gallery_items_html}}": gallery_html,
         "{{reviews_eyebrow}}": esc(t["reviews"]["eyebrow"]),
         "{{reviews_title}}": esc(t["reviews"]["title"]),
-        "{{reviews_rating_label}}": esc(t["reviews"]["ratingLabel"]),
         "{{reviews_items_html}}": reviews_html,
         "{{reviews_google_cta}}": esc(t["reviews"]["googleCta"]),
         "{{reviews_leave_cta}}": esc(t["reviews"]["leaveReviewCta"]),
         "{{google_maps_profile_url}}": esc(site["contact"]["googleMapsProfileUrl"]),
         "{{google_review_url}}": esc(site["contact"]["googleReviewUrl"]),
-        "{{form_eyebrow}}": esc(t["form"]["eyebrow"]),
         "{{form_title}}": esc(t["form"]["title"]),
         "{{form_subtitle}}": esc(t["form"]["subtitle"]),
         "{{form_endpoint}}": esc(form_endpoint),
-        "{{form_demo_mode}}": demo_mode,
+        "{{form_mode}}": form_mode,
+        "{{whatsapp_number}}": esc(site["contact"]["whatsappNumber"]),
+        "{{whatsapp_prefill}}": esc(t.get("whatsappPrefill", "")),
         "{{form_submitting}}": esc(t["form"]["submitting"]),
         "{{form_submit}}": esc(t["form"]["submit"]),
         "{{form_error_message}}": esc(t["form"]["errorMessage"]),
@@ -374,7 +398,9 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{form_consent_html}}": t["form"].get("consentHtml", ""),
         "{{form_success_title}}": esc(t["form"]["successTitle"]),
         "{{form_success_message}}": esc(t["form"]["successMessage"]),
-        "{{form_demo_notice}}": esc(t["form"]["demoNotice"]),
+        "{{form_wa_title}}": esc(t["form"]["waTitle"]),
+        "{{form_wa_message}}": esc(t["form"]["waMessage"]),
+        "{{form_wa_button}}": esc(t["form"]["waButton"]),
         "{{location_eyebrow}}": esc(t["location"]["eyebrow"]),
         "{{location_title}}": esc(t["location"]["title"]),
         "{{location_address_label}}": esc(t["location"]["addressLabel"]),
@@ -404,9 +430,31 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{legal_terms}}": esc(t["legal"]["termsLabel"]),
     }
 
-    output = template
+    output = apply_conditionals(template, {"reviews": bool(t["reviews"]["items"])})
     for key, value in replacements.items():
         output = output.replace(key, value)
+
+    leftover = sorted(set(re.findall(r"\{\{[^}]*\}\}", output)))
+    if leftover:
+        raise SystemExit(f"[{lang}] unreplaced placeholders in template: {', '.join(leftover)}")
+    return output
+
+
+def apply_conditionals(template: str, flags: dict[str, bool]) -> str:
+    """Keep or drop `<!-- if:name -->…<!-- endif:name -->` blocks.
+
+    `if:!name` blocks are kept when the flag is false. Lets a section (and its
+    nav link / splitters) disappear while its content list is empty.
+    """
+    def repl(m: re.Match) -> str:
+        negate, name, body = m.group(1) == "!", m.group(2), m.group(3)
+        if name not in flags:
+            raise SystemExit(f"unknown template condition: {name}")
+        return body if flags[name] != negate else ""
+
+    output = re.sub(r"<!-- if:(!?)(\w+) -->(.*?)<!-- endif:\1\2 -->", repl, template, flags=re.S)
+    if "<!-- if:" in output or "<!-- endif:" in output:
+        raise SystemExit("unbalanced <!-- if: --> markers in template")
     return output
 
 

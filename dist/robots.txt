@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gonkohavim.com/sitemap.xml
+Sitemap: https://gankohavim.com/sitemap.xml

@@ -1,24 +1,39 @@
-# Connecting the Signup Form to Google Sheets (5-Minute Setup)
+# חיבור טופס האתר לגיליון Google (כ-10 דקות)
 
-1. **Create the Google Sheet**
-   - Go to [sheets.google.com](https://sheets.google.com) and create a new spreadsheet named **Kindergarten Leads**.
-2. **Add the Apps Script**
-   - In the spreadsheet menu, click **Extensions → Apps Script**.
-   - Delete any default code and paste the full contents of [`scripts/google-apps-script.gs`](../scripts/google-apps-script.gs).
-   - Update `NOTIFY_EMAILS` (your mom's email, or `"mom@...,you@..."`) and `KINDERGARTEN_NAME`.
-   - Click **Save** (💾).
-3. **Deploy as a Web App**
-   - Click **Deploy → New deployment**.
-   - Click the gear icon next to *Select type* and choose **Web app**.
-   - Set:
-     - **Execute as:** `Me`
-     - **Who has access:** `Anyone`
-   - Click **Deploy** and approve permissions when prompted.
-   - Copy the **Web app URL** (looks like `https://script.google.com/macros/s/.../exec`).
-4. **Connect to the Website**
-   - Open [`content/site.json`](../content/site.json).
-   - Paste the URL into `"form.appsScriptUrl"` and set `"demoMode": false`.
-   - Run `python3 build.py` to rebuild `dist/`.
-5. **Optional CRM Upgrade in Google Sheets**
-   - Select Column **I** (`Status`), go to **Data → Data validation**, and add a dropdown with:
-     - `New` (Blue), `Contacted` (Yellow), `Visit Scheduled` (Orange), `Enrolled` (Green), `Not Relevant` (Gray).
+עד שהחיבור הזה מוגדר, הטופס באתר שולח את הפרטים של ההורים **בוואטסאפ** לגן, כך שאף פנייה לא הולכת לאיבוד.
+אחרי החיבור, כל פנייה נשמרת אוטומטית בגיליון, ונשלח מייל התראה לחשבון ה-Google שלך.
+
+## 1. יצירת הגיליון
+1. נכנסים ל-[sheets.google.com](https://sheets.google.com) **עם חשבון ה-Google של הגן**.
+2. יוצרים גיליון חדש וקוראים לו **לידים מהאתר**.
+
+## 2. הדבקת הקוד
+1. בתפריט הגיליון: **תוספים (Extensions) ← Apps Script**.
+2. מוחקים את כל מה שכתוב שם, ומדביקים את כל התוכן של הקובץ [`scripts/google-apps-script.gs`](../scripts/google-apps-script.gs).
+3. לוחצים **שמירה** (💾).
+
+לא צריך לשנות כלום בקוד. ההתראות נשלחות אוטומטית למייל של החשבון שמפעיל אותו.
+כדי לשלוח גם לכתובת נוספת, כותבים אותה בשורה `NOTIFY_EMAILS`, למשל: `"a@gmail.com,b@gmail.com"`.
+
+## 3. הפעלה כאפליקציית אינטרנט
+1. לוחצים **פריסה (Deploy) ← פריסה חדשה (New deployment)**.
+2. ליד "בחירת סוג" לוחצים על גלגל השיניים ⚙️ ובוחרים **אפליקציית אינטרנט (Web app)**.
+3. מגדירים:
+   - **הפעלה בתור (Execute as):** אני (Me)
+   - **למי יש גישה (Who has access):** כל אחד (Anyone)
+4. לוחצים **פריסה** ומאשרים את ההרשאות.
+   אם מופיעה האזהרה "Google hasn't verified this app": לוחצים **Advanced ← Go to … (unsafe)**. זה הקוד שלך, וזה תקין.
+5. מעתיקים את **כתובת אפליקציית האינטרנט** (מתחילה ב-`https://script.google.com/macros/s/` ונגמרת ב-`/exec`) ושולחים אותה למי שמתחזק את האתר.
+
+## 4. חיבור לאתר (מי שמתחזק את האתר)
+1. מדביקים את הכתובת ב-[`content/site.json`](../content/site.json) בשדה `form.appsScriptUrl`.
+2. מריצים `python3 build.py`, ועושים commit ו-push (האתר מתעדכן אוטומטית).
+3. **בדיקה:** ממלאים את הטופס באתר מהטלפון, ובודקים שנוספה שורה בגיליון והגיע מייל.
+
+## עדכון הקוד בעתיד
+**לא** יוצרים פריסה חדשה, כי זה משנה את הכתובת. במקום זה:
+**פריסה ← ניהול פריסות ← ✏️ עריכה ← גרסה: גרסה חדשה ← פריסה**.
+
+## אופציונלי: מעקב סטטוס
+בעמודה **סטטוס** (I): **נתונים ← אימות נתונים**, ורשימה נפתחת עם:
+`חדש`, `נוצר קשר`, `נקבע ביקור`, `נרשם`, `לא רלוונטי`.

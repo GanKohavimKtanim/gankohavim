@@ -292,17 +292,82 @@
     });
   }
 
-  // 4. Lead Form -> Google Sheets (Google Apps Script Web App)
+  // 4. Lead Form
+  //    data-mode="sheet":    POST to the Google Apps Script and read its {ok} reply.
+  //                          Any failure keeps the form and offers WhatsApp instead.
+  //    data-mode="whatsapp": no Sheet connected yet, so hand the details to WhatsApp.
+  //    Either way, a lead is never shown a success message that didn't happen.
   const form = document.getElementById("lead-form");
   const formSuccess = document.getElementById("form-success");
-  const demoNotice = document.getElementById("demo-notice");
   const statusEl = document.getElementById("form-status");
   const submitBtn = document.getElementById("form-submit-btn");
+  const errorWaBtn = document.getElementById("form-error-wa");
+  const SUBMIT_TIMEOUT_MS = 15000;
+
+  function fieldLabel(el) {
+    const label =
+      form.querySelector('label[for="' + el.id + '"]') ||
+      (el.closest(".field") || {}).querySelector?.("label");
+    if (!label) return el.name;
+    // "Notes (optional)" -> "Notes", "How should we contact you?" -> "How should we contact you"
+    return label.textContent
+      .replace(/\*/g, "")
+      .replace(/\s*\([^)]*\)\s*$/, "")
+      .replace(/[?？:]\s*$/, "")
+      .trim();
+  }
+
+  // Human-readable lines for the WhatsApp message (visible labels, not codes).
+  function whatsappUrlFor() {
+    const lines = [];
+    ["parentName", "phone", "childAge", "startDate"].forEach((name) => {
+      const el = form.elements[name];
+      if (!el) return;
+      const value =
+        el.tagName === "SELECT" ? (el.options[el.selectedIndex] || {}).text : el.value.trim();
+      if (value) lines.push(fieldLabel(el) + ": " + value);
+    });
+    const pref = form.querySelector('input[name="contactPref"]:checked');
+    if (pref) {
+      const span = pref.parentElement.querySelector("span");
+      lines.push(fieldLabel(pref) + ": " + (span ? span.textContent.trim() : pref.value));
+    }
+    const notes = form.elements.notes && form.elements.notes.value.trim();
+    if (notes) lines.push(fieldLabel(form.elements.notes) + ": " + notes);
+
+    const text = [form.dataset.waPrefill || "", "", ...lines].join("\n").trim();
+    return "https://wa.me/" + form.dataset.waNumber + "?text=" + encodeURIComponent(text);
+  }
+
+  function showSuccess(viaWhatsapp, waUrl) {
+    form.hidden = true;
+    if (!formSuccess) return;
+    if (viaWhatsapp) {
+      ["form-success-title", "form-success-message", "form-success-wa"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.dataset.waText) el.textContent = el.dataset.waText;
+      });
+      const waLink = document.getElementById("form-success-wa");
+      if (waLink) waLink.href = waUrl;
+    }
+    formSuccess.hidden = false;
+  }
+
+  function showError(waUrl) {
+    if (statusEl) statusEl.textContent = form.dataset.errorMsg || "";
+    if (errorWaBtn) {
+      errorWaBtn.href = waUrl;
+      errorWaBtn.hidden = false;
+    }
+    submitBtn.disabled = false;
+    submitBtn.textContent = form.dataset.submitLabel || submitBtn.textContent;
+  }
 
   if (form && submitBtn) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (statusEl) statusEl.textContent = "";
+      if (errorWaBtn) errorWaBtn.hidden = true;
 
       // Basic native validation
       if (!form.checkValidity()) {
@@ -313,13 +378,22 @@
       // Honeypot check (if filled by a bot, silently pretend success)
       const hp = form.querySelector('input[name="website"]');
       if (hp && hp.value.trim() !== "") {
-        form.hidden = true;
-        if (formSuccess) formSuccess.hidden = false;
+        showSuccess(false);
         return;
       }
 
       const endpoint = (form.dataset.endpoint || "").trim();
-      const isDemo = form.dataset.demo === "true" || !endpoint;
+      const waUrl = whatsappUrlFor();
+
+      if (form.dataset.mode !== "sheet" || !endpoint) {
+        // Must run synchronously inside the submit event, or popup blockers stop it.
+        // The success panel also shows a WhatsApp button in case it was blocked.
+        const win = window.open(waUrl, "_blank");
+        if (win) win.opener = null;
+        showSuccess(true, waUrl);
+        return;
+      }
+
       const payload = {
         parentName: form.parentName.value.trim(),
         phone: form.phone.value.trim(),
@@ -335,32 +409,53 @@
       submitBtn.disabled = true;
       submitBtn.textContent = form.dataset.submitting || "...";
 
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), SUBMIT_TIMEOUT_MS);
       try {
-        if (isDemo) {
-          await new Promise((r) => setTimeout(r, 450));
-          form.hidden = true;
-          if (formSuccess) formSuccess.hidden = false;
-          if (demoNotice) demoNotice.hidden = false;
-          return;
-        }
-
-        // Google Apps Script Web Apps work reliably with no-cors JSON/form POST
-        await fetch(endpoint, {
+        // text/plain keeps this a "simple" CORS request (no preflight), which
+        // Apps Script web apps answer with a readable JSON body.
+        const res = await fetch(endpoint, {
           method: "POST",
-          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload),
+          signal: controller.signal,
         });
-
-        form.hidden = true;
-        if (formSuccess) formSuccess.hidden = false;
+        const data = await res.json();
+        if (!data || data.ok !== true) throw new Error((data && data.error) || "not ok");
+        showSuccess(false);
       } catch (err) {
-        if (statusEl) {
-          statusEl.textContent = form.dataset.errorMsg || "Error sending form.";
-        }
-        submitBtn.disabled = false;
-        submitBtn.textContent = form.dataset.submitLabel || "Submit";
+        showError(waUrl);
+      } finally {
+        clearTimeout(timer);
       }
     });
+  }
+
+  // 5. Registration countdown ("opens in N days" -> "open!"), recomputed in
+  //    the browser because the static HTML only knows the build date.
+  const regDataEl = document.getElementById("reg-data");
+  if (regDataEl) {
+    try {
+      const reg = JSON.parse(regDataEl.textContent);
+      const [y, m, d] = reg.openDate.split("-").map(Number);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const days = Math.round((new Date(y, m - 1, d) - today) / 86400000);
+      const lang = document.documentElement.lang || "he";
+      const plural = new Intl.PluralRules(lang);
+
+      const textFor = (strings) => {
+        if (days <= 0) return strings.open;
+        if (days === 1) return strings.tomorrow;
+        const tpl = strings.days[plural.select(days)] || strings.days.other;
+        return tpl.replace("{n}", String(days));
+      };
+      document.querySelectorAll("[data-reg]").forEach((el) => {
+        const strings = reg[el.dataset.reg];
+        if (strings) el.textContent = textFor(strings);
+      });
+    } catch (_) {
+      // Keep the build-time text.
+    }
   }
 })();

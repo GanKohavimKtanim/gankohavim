@@ -5,6 +5,11 @@
   box-sizing: border-box;
 }
 
+/* The `hidden` attribute must win over component display rules (e.g. .btn). */
+[hidden] {
+  display: none !important;
+}
+
 :root {
   --ink-soft: #4F6478;
   --border-warm: #E7E2D2;
@@ -556,13 +561,8 @@ a {
   font-weight: 700;
 }
 
-.demo-notice {
-  background: var(--honey-soft);
-  border-radius: 12px;
-  padding: 0.65rem 0.9rem;
-  font-size: 0.86rem;
-  color: #6B471C;
-  margin-bottom: 1rem;
+#form-error-wa {
+  margin-top: 0.4rem;
 }
 
 /* Hero Info Column */

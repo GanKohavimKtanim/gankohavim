@@ -62,7 +62,7 @@
   <div class="enrollment-ribbon">
     <div class="container ribbon-inner">
       <img class="ribbon-star" src="{{asset_prefix}}images/icons/star.png" alt="" width="24" height="24" />
-      <span>{{hero_badge}}</span>
+      <span data-reg="badge">{{reg_badge}}</span>
       <span class="ribbon-dot" aria-hidden="true">•</span>
       <a href="tel:{{phone_href}}" dir="ltr">{{phone_display}}</a>
     </div>
@@ -81,7 +81,7 @@
         <a href="#gallery">{{nav_gallery}}</a>
         <a href="#schedule">{{nav_schedule}}</a>
         <a href="#menu">{{nav_menu}}</a>
-        <a href="#reviews">{{nav_reviews}}</a>
+        <!-- if:reviews --><a href="#reviews">{{nav_reviews}}</a><!-- endif:reviews -->
         <a href="#location">{{nav_location}}</a>
       </nav>
 
@@ -104,14 +104,16 @@
         <div class="hero-form-col">
           <div class="reg-card">
             <div class="reg-card-head">
-              <span class="reg-pill">{{form_eyebrow}}</span>
+              <span class="reg-pill" data-reg="pill">{{reg_pill}}</span>
               <h2>{{form_title}}</h2>
               <p>{{form_subtitle}}</p>
             </div>
 
             <form id="lead-form" class="lead-form" novalidate
                   data-endpoint="{{form_endpoint}}"
-                  data-demo="{{form_demo_mode}}"
+                  data-mode="{{form_mode}}"
+                  data-wa-number="{{whatsapp_number}}"
+                  data-wa-prefill="{{whatsapp_prefill}}"
                   data-lang="{{lang}}"
                   data-submitting="{{form_submitting}}"
                   data-submit-label="{{form_submit}}"
@@ -170,14 +172,14 @@
 
               <p class="privacy-note">{{form_privacy_note}}</p>
               <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              <a href="{{whatsapp_url}}" id="form-error-wa" class="btn btn-whatsapp btn-block" target="_blank" rel="noopener noreferrer" hidden>{{form_wa_button}}</a>
             </form>
 
             <div id="form-success" class="form-success" hidden>
               <div class="success-mark" aria-hidden="true">✓</div>
-              <h3>{{form_success_title}}</h3>
-              <p>{{form_success_message}}</p>
-              <p class="demo-notice" id="demo-notice" hidden>{{form_demo_notice}}</p>
-              <a href="{{whatsapp_url}}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <h3 id="form-success-title" data-wa-text="{{form_wa_title}}">{{form_success_title}}</h3>
+              <p id="form-success-message" data-wa-text="{{form_wa_message}}">{{form_success_message}}</p>
+              <a href="{{whatsapp_url}}" id="form-success-wa" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-wa-text="{{form_wa_button}}">
                 {{hero_secondary_cta}}
               </a>
             </div>
@@ -308,6 +310,7 @@
       </div>
     </section>
 
+    <!-- if:reviews -->
     <!-- Illustrated Section Splitter: Cream -> Cream -->
     <div class="section-splitter split-cream" aria-hidden="true">
       <img src="{{asset_prefix}}images/splitter.png" alt="" loading="lazy" />
@@ -319,10 +322,6 @@
         <div class="section-header">
           <span class="section-kicker">{{reviews_eyebrow}}</span>
           <h2>{{reviews_title}}</h2>
-          <div class="rating-badge">
-            <span class="stars" aria-hidden="true">★★★★★</span>
-            <span>{{reviews_rating_label}}</span>
-          </div>
         </div>
 
         <div class="reviews-grid">
@@ -339,6 +338,7 @@
         </div>
       </div>
     </section>
+    <!-- endif:reviews -->
 
     <!-- Illustrated Section Splitter: Cream -> Sky -->
     <div class="section-splitter split-cream-to-sky" aria-hidden="true">
@@ -459,6 +459,7 @@
     </figure>
   </div>
 
+  <script type="application/json" id="reg-data">{{reg_json}}</script>
   <script src="{{asset_prefix}}main.js" defer></script>
 </body>
 </html>

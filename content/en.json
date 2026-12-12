@@ -6,7 +6,7 @@
   "shortLabel": "EN",
   "seo": {
     "title": "Little Stars Kindergarten | Warm Trilingual Preschool in Kiryat Gat",
-    "description": "Little Stars Kindergarten in Kiryat Gat (25 Shlomo HaMelech St). Private kindergarten under Ministry of Education supervision with security cameras by law, 12 years open, 4 age groups (half a year to 3), 2 separate age-based playgrounds, fresh kosher food cooked daily by a private cook, plus Music & Movement and Animals classes. 2027-2028 registration opens Jan 1!",
+    "description": "Little Stars Kindergarten in Kiryat Gat (25 Shlomo HaMelech St). Private kindergarten under Ministry of Education supervision with security cameras by law, 12 years open, 4 age groups (half a year to 3), 2 separate age-based playgrounds, fresh kosher food cooked daily by a private cook, plus Music & Movement and Animals classes. Places available mid-year too!",
     "keywords": "Little Stars, Little Stars Kindergarten, private kindergarten Kiryat Gat, Ministry of Education kindergarten Kiryat Gat, kosher kindergarten Kiryat Gat, daycare Kiryat Gat, גן כוכבים קטנים"
   },
   "nav": {
@@ -19,7 +19,6 @@
     "cta": "Book a Visit"
   },
   "hero": {
-    "badge": "2027-2028 School Year Registration Opens January 1",
     "headline": "Little Stars Kindergarten",
     "subheadline": "A warm private kindergarten in Kiryat Gat under Ministry of Education supervision, with security cameras by law, 4 age groups, 2 separate playgrounds, fresh kosher food made daily by our private cook, and Hebrew, English & Russian speaking staff.",
     "primaryCta": "Register & Book a Visit",
@@ -29,6 +28,24 @@
       { "icon": "sun", "value": "Sun-Thu 07:30-16:30" },
       { "icon": "rainbow", "value": "Hebrew, English & Russian" }
     ]
+  },
+  "registration": {
+    "badge": {
+      "before": "2027-2028 School Year Registration Opens January 1",
+      "tomorrow": "2027-2028 School Year Registration Opens Tomorrow!",
+      "days": {
+        "other": "2027-2028 School Year Registration Opens in {n} Days"
+      },
+      "open": "2027-2028 School Year Registration Is Open!"
+    },
+    "pill": {
+      "before": "2027-2028 School Year | Opens Jan 1",
+      "tomorrow": "2027-2028 School Year | Opens Tomorrow!",
+      "days": {
+        "other": "2027-2028 School Year | Opens in {n} Days"
+      },
+      "open": "2027-2028 Registration Is Open!"
+    }
   },
   "about": {
     "eyebrow": "About Us",
@@ -167,30 +184,12 @@
   "reviews": {
     "eyebrow": "Parent Reviews",
     "title": "What Parents Say",
-    "ratingLabel": "5.0 out of 5 on Google",
     "googleCta": "More reviews on Google",
     "leaveReviewCta": "Leave a review",
-    "items": [
-      {
-        "author": "Noa Levy",
-        "meta": "Mom of Ori",
-        "quote": "From day one it felt like family. Ori runs inside every morning with a huge smile, and the personal care means everything to us."
-      },
-      {
-        "author": "Daniel & Maya Katz",
-        "meta": "Parents of Tamar",
-        "quote": "Clean, organized, and full of warmth. The home-cooked food, the yard, and the open communication give us real peace of mind."
-      },
-      {
-        "author": "Anna Kuznetsov",
-        "meta": "Mom of Leo",
-        "quote": "We love the experienced team, the multilingual environment, and the patience they have with every child. Highly recommend!"
-      }
-    ]
+    "items": []
   },
   "form": {
-    "eyebrow": "2027-2028 School Year | Opens Jan 1",
-    "title": "Registration & Visit Request",
+    "title": "Book a Visit & Reserve a Place",
     "subtitle": "Leave your details and we'll get back to you to set up a visit.",
     "parentName": "Parent's Name",
     "parentNamePlaceholder": "e.g. Sarah Cohen",
@@ -215,10 +214,12 @@
     "submitting": "Sending...",
     "successTitle": "Thank you! We got your details",
     "successMessage": "We'll be in touch soon to set up a visit at the kindergarten.",
-    "errorMessage": "Something went wrong sending the form. Feel free to message us on WhatsApp or call directly.",
-    "demoNotice": "Test mode active (connect your Google Sheets URL in content/site.json).",
+    "errorMessage": "We couldn't send the form. You can send the same details on WhatsApp in one tap:",
     "consentHtml": "I have read and agree to the <a href=\"terms/\" target=\"_blank\" rel=\"noopener\">Terms of Use</a> and <a href=\"privacy/\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>, and voluntarily submit my details so you can contact me.",
-    "privacyNote": "Providing your details is completely voluntary. They are used only to contact you about the kindergarten and are never shared."
+    "privacyNote": "Providing your details is completely voluntary. They are stored in the kindergarten's Google account, used only to get back to you, and deleted on request by WhatsApp or phone.",
+    "waTitle": "Almost done!",
+    "waMessage": "Send us your details on WhatsApp and we'll get back to you soon.",
+    "waButton": "Send on WhatsApp"
   },
   "location": {
     "eyebrow": "Find Us",
