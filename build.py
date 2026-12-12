@@ -423,15 +423,17 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
     # Form options. Values are language-neutral codes (see START_DATE_CODES /
     # CONTACT_PREF_CODES) so the leads Sheet stays in one language; the Apps
     # Script maps them back to Hebrew labels.
+    assert len(START_DATE_CODES) == len(t["form"]["startDateOptions"])
+    assert len(CONTACT_PREF_CODES) == len(t["form"]["contactPrefOptions"])
     start_date_options_html = "\n                ".join(
         f'<option value="{code}">{esc(opt)}</option>'
-        for code, opt in zip(START_DATE_CODES, t["form"]["startDateOptions"], strict=True)
+        for code, opt in zip(START_DATE_CODES, t["form"]["startDateOptions"])
     )
     contact_pref_html = "\n                ".join(
         f'<label class="radio-pill">'
         f'<input type="radio" name="contactPref" value="{code}"{" checked" if idx == 0 else ""} />'
         f'<span>{esc(opt)}</span></label>'
-        for idx, (code, opt) in enumerate(zip(CONTACT_PREF_CODES, t["form"]["contactPrefOptions"], strict=True))
+        for idx, (code, opt) in enumerate(zip(CONTACT_PREF_CODES, t["form"]["contactPrefOptions"]))
     )
 
     # Hours list
