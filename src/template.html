@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{seo_title}}</title>
+  <meta name="description" content="{{seo_description}}" />
+  <meta name="keywords" content="{{seo_keywords}}" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Canonical & Trilingual hreflang for Google SEO -->
+  <link rel="canonical" href="{{canonical_url}}" />
+  <link rel="alternate" hreflang="he" href="{{url_he}}" />
+  <link rel="alternate" hreflang="en" href="{{url_en}}" />
+  <link rel="alternate" hreflang="ru" href="{{url_ru}}" />
+  <link rel="alternate" hreflang="x-default" href="{{url_he}}" />
+
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="{{locale}}" />
+  <meta property="og:site_name" content="{{brand_name}}" />
+  <meta property="og:title" content="{{seo_title}}" />
+  <meta property="og:description" content="{{seo_description}}" />
+  <meta property="og:url" content="{{canonical_url}}" />
+  <meta property="og:image" content="{{og_image_url}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Warm, Gentle Typography: Varela Round (HE/EN) + Nunito (EN/RU) + Assistant (HE) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&family=Varela+Round&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/png" href="{{asset_prefix}}{{logo_src}}" />
+  <link rel="stylesheet" href="{{asset_prefix}}styles.css" />
+  <style>
+    :root {
+      --primary: {{color_primary}};
+      --primary-dark: {{color_primary_dark}};
+      --ink: {{color_secondary}};
+      --honey: {{color_accent}};
+      --sage: {{color_sage}};
+      --cream: {{color_bg_warm}};
+      --sky: {{color_bg_soft}};
+    }
+  </style>
+
+  <!-- Structured Data (LocalBusiness / ChildCare) -->
+  <script type="application/ld+json">
+{{json_ld}}
+  </script>
+</head>
+<body>
+  <!-- Warm Enrollment Ribbon -->
+  <div class="enrollment-ribbon">
+    <div class="container ribbon-inner">
+      <img class="ribbon-star" src="{{asset_prefix}}images/icons/star.png" alt="" width="24" height="24" />
+      <span>{{hero_badge}}</span>
+      <span class="ribbon-dot" aria-hidden="true">•</span>
+      <a href="tel:{{phone_href}}" dir="ltr">{{phone_display}}</a>
+    </div>
+  </div>
+
+  <!-- Gentle Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="{{brand_name}}">
+        <img src="{{asset_prefix}}{{logo_src}}" alt="{{brand_name}}" class="brand-logo" width="44" height="44" />
+        <span class="brand-name">{{brand_name}}</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#gallery">{{nav_gallery}}</a>
+        <a href="#about">{{nav_about}}</a>
+        <a href="#schedule">{{nav_schedule}}</a>
+        <a href="#reviews">{{nav_reviews}}</a>
+        <a href="#location">{{nav_location}}</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" role="navigation" aria-label="Language switcher">
+          {{lang_switcher_html}}
+        </div>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero: Registration Form First + Joyful Watercolor Banner -->
+    <section id="contact-form" class="hero">
+      <div class="container hero-grid">
+        <!-- Registration Card First (Above the Fold) -->
+        <div class="hero-form-col">
+          <div class="reg-card">
+            <div class="reg-card-head">
+              <span class="reg-pill">{{form_eyebrow}}</span>
+              <h2>{{form_title}}</h2>
+              <p>{{form_subtitle}}</p>
+            </div>
+
+            <form id="lead-form" class="lead-form" novalidate
+                  data-endpoint="{{form_endpoint}}"
+                  data-demo="{{form_demo_mode}}"
+                  data-lang="{{lang}}"
+                  data-submitting="{{form_submitting}}"
+                  data-submit-label="{{form_submit}}"
+                  data-error-msg="{{form_error_message}}">
+              <div class="hp-field" aria-hidden="true">
+                <label for="website">Website</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="parentName">{{form_parent_name}} *</label>
+                  <input type="text" id="parentName" name="parentName" required placeholder="{{form_parent_name_ph}}" autocomplete="name" />
+                </div>
+
+                <div class="field">
+                  <label for="phone">{{form_phone}} *</label>
+                  <input type="tel" id="phone" name="phone" required placeholder="{{form_phone_ph}}" autocomplete="tel" dir="ltr" />
+                </div>
+
+                <div class="field">
+                  <label for="childAge">{{form_child_age}} *</label>
+                  <input type="text" id="childAge" name="childAge" required placeholder="{{form_child_age_ph}}" />
+                </div>
+
+                <div class="field">
+                  <label for="startDate">{{form_start_date}}</label>
+                  <select id="startDate" name="startDate">
+                    {{form_start_date_options}}
+                  </select>
+                </div>
+
+                <div class="field field-full">
+                  <label>{{form_contact_pref}}</label>
+                  <div class="radio-group">
+                    {{form_contact_pref_options}}
+                  </div>
+                </div>
+
+                <div class="field field-full">
+                  <label for="notes">{{form_notes}}</label>
+                  <textarea id="notes" name="notes" rows="2" placeholder="{{form_notes_ph}}"></textarea>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">
+                {{form_submit}}
+              </button>
+
+              <p class="privacy-note">{{form_privacy_note}}</p>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <div id="form-success" class="form-success" hidden>
+              <div class="success-mark" aria-hidden="true">✓</div>
+              <h3>{{form_success_title}}</h3>
+              <p>{{form_success_message}}</p>
+              <p class="demo-notice" id="demo-notice" hidden>{{form_demo_notice}}</p>
+              <a href="{{whatsapp_url}}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                {{hero_secondary_cta}}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Joyful Banner + Warm Kindergarten Intro -->
+        <div class="hero-info-col">
+          <div class="hero-banner-frame">
+            <img src="{{asset_prefix}}{{hero_image_src}}" alt="{{brand_name}}" width="800" height="450" />
+          </div>
+
+          <h1 class="hero-title">
+            <img src="{{asset_prefix}}images/icons/star.png" alt="" class="hero-title-icon" width="38" height="38" />
+            <span>{{hero_headline}}</span>
+          </h1>
+          <p class="hero-sub">{{hero_subheadline}}</p>
+
+          <div class="hero-tags">
+            {{hero_facts_html}}
+          </div>
+
+          <div class="hero-direct-links">
+            <a href="{{whatsapp_url}}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.01 2C6.5 2 2 6.48 2 11.98c0 1.76.46 3.49 1.34 5L2 22l5.17-1.35A9.96 9.96 0 0 0 12.01 22c5.51 0 10-4.48 10-9.98C22.01 6.48 17.52 2 12.01 2zm5.83 14.15c-.25.7-1.45 1.33-2.01 1.41-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.36-5.16-4.56-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .4 0 .58.01.19.01.43-.07.68.52.25.59.85 2.05.92 2.21.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.39-.45.53-.15.15-.31.32-.13.62.18.3.78 1.29 1.68 2.09 1.16 1.03 2.14 1.35 2.44 1.51.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.51.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+              {{hero_secondary_cta}}
+            </a>
+            <a href="tel:{{phone_href}}" class="btn btn-soft" dir="ltr">{{phone_display}}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Illustrated Section Splitter: Cream -> Cream -->
+    <div class="section-splitter split-cream" aria-hidden="true">
+      <img src="{{asset_prefix}}images/splitter.png" alt="" loading="lazy" />
+    </div>
+
+    <!-- About & Philosophy -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">{{about_eyebrow}}</span>
+          <h2>{{about_title}}</h2>
+          <p class="section-lead">{{about_lead}}</p>
+        </div>
+
+        <div class="milestones-strip">
+          {{about_milestones_html}}
+        </div>
+
+        <div class="age-groups-block">
+          <div class="age-groups-head">
+            <h3>{{about_groups_title}}</h3>
+            <p>{{about_groups_subtitle}}</p>
+          </div>
+          <div class="age-groups-row">
+            {{about_groups_html}}
+          </div>
+        </div>
+
+        <div class="about-grid">
+          {{about_highlights_html}}
+        </div>
+      </div>
+    </section>
+
+    <!-- Illustrated Section Splitter: Cream -> Sky -->
+    <div class="section-splitter split-cream-to-sky" aria-hidden="true">
+      <img src="{{asset_prefix}}images/splitter.png" alt="" loading="lazy" />
+    </div>
+
+    <!-- Photo Gallery -->
+    <section id="gallery" class="section section-sky">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">{{gallery_eyebrow}}</span>
+          <h2>{{gallery_title}}</h2>
+          <p class="section-lead">{{gallery_subtitle}}</p>
+        </div>
+
+        <div class="gallery-grid">
+          {{gallery_items_html}}
+        </div>
+      </div>
+    </section>
+
+    <!-- Illustrated Section Splitter: Sky -> Meadow -->
+    <div class="section-splitter split-sky-to-sage" aria-hidden="true">
+      <img src="{{asset_prefix}}images/splitter.png" alt="" loading="lazy" />
+    </div>
+
+    <!-- Daily Routine -->
+    <section id="schedule" class="section section-sage-tint">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">{{schedule_eyebrow}}</span>
+          <h2>{{schedule_title}}</h2>
+          <p class="section-lead">{{schedule_subtitle}}</p>
+        </div>
+
+        <ol class="rhythm-list">
+          {{schedule_items_html}}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Illustrated Section Splitter: Meadow -> Cream -->
+    <div class="section-splitter split-sage-to-cream" aria-hidden="true">
+      <img src="{{asset_prefix}}images/splitter.png" alt="" loading="lazy" />
+    </div>
+
+    <!-- Parent Reviews -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">{{reviews_eyebrow}}</span>
+          <h2>{{reviews_title}}</h2>
+          <div class="rating-badge">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span>{{reviews_rating_label}}</span>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          {{reviews_items_html}}
+        </div>
+
+        <div class="reviews-actions">
+          <a href="{{google_maps_profile_url}}" target="_blank" rel="noopener noreferrer" class="btn btn-soft">
+            {{reviews_google_cta}}
+          </a>
+          <a href="{{google_review_url}}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            {{reviews_leave_cta}}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Illustrated Section Splitter: Cream -> Sky -->
+    <div class="section-splitter split-cream-to-sky" aria-hidden="true">
+      <img src="{{asset_prefix}}images/splitter.png" alt="" loading="lazy" />
+    </div>
+
+    <!-- Location, Hours & Map -->
+    <section id="location" class="section section-sky">
+      <div class="container location-grid">
+        <div class="location-card">
+          <span class="section-kicker">{{location_eyebrow}}</span>
+          <h2>{{location_title}}</h2>
+
+          <div class="location-details">
+            <div>
+              <h3>{{location_address_label}}</h3>
+              <p>{{contact_address}}</p>
+            </div>
+            <div>
+              <h3>{{location_hours_label}}</h3>
+              <ul class="hours-list">
+                {{location_hours_html}}
+              </ul>
+            </div>
+            <div>
+              <h3>{{location_phone_label}}</h3>
+              <p><a href="tel:{{phone_href}}" class="phone-link" dir="ltr">{{phone_display}}</a></p>
+            </div>
+          </div>
+
+          <div class="location-actions">
+            <a href="#contact-form" class="btn btn-primary">{{nav_cta}}</a>
+            <a href="{{google_maps_profile_url}}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              {{location_open_maps}}
+            </a>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            title="{{brand_name}} - Google Maps"
+            src="{{google_maps_embed_url}}"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Warm Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="{{asset_prefix}}{{logo_src}}" alt="{{brand_name}}" width="38" height="38" />
+        <div>
+          <strong>{{brand_name}}</strong>
+          <span>{{footer_tagline}}</span>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div class="lang-switcher footer-langs">
+          {{lang_switcher_html}}
+        </div>
+        <span class="copyright">© {{year}} {{brand_name}}. {{footer_rights}}</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Friendly Floating WhatsApp Button -->
+  <a href="{{whatsapp_url}}" target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="{{hero_secondary_cta}}">
+    <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true">
+      <path d="M16.01 3C8.84 3 3 8.82 3 15.98c0 2.29.6 4.53 1.74 6.5L3 29l6.72-1.76a13 13 0 0 0 6.29 1.61h.01c7.17 0 13-5.82 13-12.98C29.02 8.82 23.18 3 16.01 3zm7.58 18.39c-.32.9-1.88 1.72-2.61 1.83-.67.1-1.52.14-2.46-.16-.57-.18-1.3-.42-2.24-.83-3.94-1.7-6.51-5.67-6.71-5.93-.2-.26-1.6-2.13-1.6-4.07 0-1.94 1.02-2.89 1.38-3.28.36-.39.79-.49 1.05-.49.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.77 1.1 2.67 1.2 2.87.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.8.23.39 1.02 1.68 2.19 2.72 1.51 1.34 2.78 1.76 3.17 1.96.39.2.62.16.85-.1.23-.26.98-1.15 1.24-1.54.26-.39.52-.33.88-.2.36.13 2.29 1.08 2.68 1.28.39.2.66.29.75.46.1.16.1.95-.22 1.85z"/>
+    </svg>
+  </a>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo preview">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="{{asset_prefix}}main.js" defer></script>
+</body>
+</html>

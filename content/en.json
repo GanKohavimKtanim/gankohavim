@@ -1,0 +1,192 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "locale": "en_US",
+  "label": "English",
+  "shortLabel": "EN",
+  "seo": {
+    "title": "Little Stars Kindergarten | Warm Trilingual Preschool in Kiryat Gat",
+    "description": "Little Stars Kindergarten in Kiryat Gat (25 Shlomo HaMelech St). Private kindergarten under Ministry of Education supervision with security cameras by law, 12 years open, 4 age groups (half a year to 3), 2 separate age-based playgrounds, fresh kosher food cooked daily by a private cook, plus Music & Movement and Animals classes. 2027-2028 registration opens Jan 1!",
+    "keywords": "Little Stars, Little Stars Kindergarten, private kindergarten Kiryat Gat, Ministry of Education kindergarten Kiryat Gat, kosher kindergarten Kiryat Gat, daycare Kiryat Gat, גן כוכבים קטנים"
+  },
+  "nav": {
+    "about": "About",
+    "schedule": "Daily Routine",
+    "gallery": "Gallery",
+    "reviews": "Reviews",
+    "location": "Location & Hours",
+    "cta": "Book a Visit"
+  },
+  "hero": {
+    "badge": "2027-2028 School Year Registration Opens January 1",
+    "headline": "Little Stars Kindergarten",
+    "subheadline": "A warm private kindergarten in Kiryat Gat under Ministry of Education supervision, with security cameras by law, 4 age groups, 2 separate playgrounds, fresh kosher food made daily by our private cook, and Hebrew, English & Russian speaking staff.",
+    "primaryCta": "Register & Book a Visit",
+    "secondaryCta": "Message on WhatsApp",
+    "facts": [
+      { "icon": "blocks", "value": "Ages half a year to 3" },
+      { "icon": "sun", "value": "Sun-Thu 07:30-16:30" },
+      { "icon": "rainbow", "value": "Hebrew, English & Russian" }
+    ]
+  },
+  "about": {
+    "eyebrow": "About Us",
+    "title": "A warm, happy second home for your little one",
+    "lead": "Little Stars Kindergarten has been open in Kiryat Gat for 12 years. 4 of our caregivers have been with us since the day we opened, and together with the rest of our team we make sure every child walks in smiling and feels right at home.",
+    "milestones": [
+      { "icon": "heart", "number": "4", "label": "Caregivers here since day one" },
+      { "icon": "star", "number": "12", "label": "Years open in Kiryat Gat" },
+      { "icon": "blocks", "number": "4", "label": "Separate age groups" }
+    ],
+    "groupsTitle": "4 Groups Split by Age",
+    "groupsSubtitle": "Children are grouped by age so everyone plays with peers at their own stage:",
+    "groups": [
+      { "icon": "cloud", "name": "Infants (Tinokia)", "desc": "A gentle, cozy start for babies from half a year old." },
+      { "icon": "blocks", "name": "Young Toddlers", "desc": "First steps, first words, and lots of hugs and play." },
+      { "icon": "art", "name": "Older Toddlers", "desc": "Arts & crafts, stories, playing with friends, and growing independence." },
+      { "icon": "star", "name": "Seniors (Bogrim)", "desc": "Language, friendships, confidence, and getting ready for the next stage." }
+    ],
+    "highlights": [
+      {
+        "icon": "ministry",
+        "title": "Private Kindergarten Under Ministry of Education Supervision",
+        "text": "A warm private kindergarten operating under full Ministry of Education supervision."
+      },
+      {
+        "icon": "camera",
+        "title": "Security Cameras by Law",
+        "text": "Equipped with security cameras in full compliance with the law for parents' complete peace of mind."
+      },
+      {
+        "icon": "heart",
+        "title": "Experienced, Steady Team",
+        "text": "4 of our caregivers have been here for all 12 years since opening day, alongside warm staff who know every child."
+      },
+      {
+        "icon": "utensils",
+        "title": "Fresh Kosher Food by a Private Cook",
+        "text": "Tasty, nutritious kosher meals cooked fresh every single day by our private in-house cook."
+      },
+      {
+        "icon": "sun",
+        "title": "2 Separate Playgrounds Split by Age",
+        "text": "Two separate shaded outdoor playgrounds: one designed specially for babies and one for older toddlers."
+      },
+      {
+        "icon": "music",
+        "title": "2 Weekly Classes: Music & Movement + Animals",
+        "text": "Every week the kids enjoy a Music & Movement class and an Animals class they look forward to."
+      },
+      {
+        "icon": "balloons",
+        "title": "Every Holiday & Every Birthday",
+        "text": "We celebrate every holiday together and make every child's birthday a joyful day."
+      },
+      {
+        "icon": "globe",
+        "title": "Hebrew, English & Russian",
+        "text": "Our team speaks Hebrew, English, and Russian for easy, warm communication with kids and parents."
+      }
+    ]
+  },
+  "schedule": {
+    "eyebrow": "Daily Routine",
+    "title": "A Typical Day With Us",
+    "subtitle": "A calm, clear routine that helps little ones feel comfortable and happy.",
+    "items": [
+      { "time": "07:30 - 08:30", "title": "Morning Welcome & Free Play", "desc": "Easy morning drop-off, hugs, and play corners." },
+      { "time": "08:30 - 09:15", "title": "Breakfast", "desc": "Fresh breakfast together around the table." },
+      { "time": "09:15 - 10:30", "title": "Circle Time, Crafts & Classes", "desc": "Songs, stories, crafts, Music & Movement, and Animals class." },
+      { "time": "10:30 - 11:45", "title": "Outdoor Yard & Fruit", "desc": "Playing outside, sandbox, slides, and fresh seasonal fruit." },
+      { "time": "12:00 - 13:00", "title": "Warm Home-Cooked Lunch", "desc": "Freshly cooked lunch served warm." },
+      { "time": "13:00 - 15:00", "title": "Nap Time", "desc": "Quiet, cozy rest for each group." },
+      { "time": "15:00 - 16:30", "title": "Afternoon Snack & Pickup", "desc": "Light snack, story time, and play until parents arrive." }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "Photos",
+    "title": "A Peek Inside Our Kindergarten",
+    "subtitle": "Click any photo to view it larger.",
+    "captions": {
+      "playroom": "Main playroom",
+      "yard": "Our 2 separate playgrounds (for babies and older toddlers)",
+      "art": "Arts and crafts corner",
+      "reading": "Story and reading corner",
+      "meals": "Dining area for home-cooked meals",
+      "music": "Music and movement time"
+    }
+  },
+  "reviews": {
+    "eyebrow": "Parent Reviews",
+    "title": "What Parents Say",
+    "ratingLabel": "5.0 out of 5 on Google",
+    "googleCta": "More reviews on Google",
+    "leaveReviewCta": "Leave a review",
+    "items": [
+      {
+        "author": "Noa Levy",
+        "meta": "Mom of Ori",
+        "quote": "From day one it felt like family. Ori runs inside every morning with a huge smile, and the personal care means everything to us."
+      },
+      {
+        "author": "Daniel & Maya Katz",
+        "meta": "Parents of Tamar",
+        "quote": "Clean, organized, and full of warmth. The home-cooked food, the yard, and the open communication give us real peace of mind."
+      },
+      {
+        "author": "Anna Kuznetsov",
+        "meta": "Mom of Leo",
+        "quote": "We love the experienced team, the multilingual environment, and the patience they have with every child. Highly recommend!"
+      }
+    ]
+  },
+  "form": {
+    "eyebrow": "2027-2028 School Year | Opens Jan 1",
+    "title": "Registration & Visit Request",
+    "subtitle": "Leave your details and we'll get back to you to set up a visit.",
+    "parentName": "Parent's Name",
+    "parentNamePlaceholder": "e.g. Sarah Cohen",
+    "phone": "Phone Number",
+    "phonePlaceholder": "050-000-0000",
+    "childAge": "Child's Age",
+    "childAgePlaceholder": "e.g. 1 year 4 months",
+    "startDate": "Desired Start Date",
+    "startDateOptions": [
+      "Immediate / Coming months",
+      "September 2027 (2027-28)",
+      "Flexible / Exploring options"
+    ],
+    "contactPref": "How should we reach you?",
+    "contactPrefOptions": [
+      "WhatsApp",
+      "Phone Call"
+    ],
+    "notes": "Notes or Questions (Optional)",
+    "notesPlaceholder": "Best time to call, or anything you'd like to ask...",
+    "submit": "Send Details",
+    "submitting": "Sending...",
+    "successTitle": "Thank you! We got your details",
+    "successMessage": "We'll be in touch soon to set up a visit at the kindergarten.",
+    "errorMessage": "Something went wrong sending the form. Feel free to message us on WhatsApp or call directly.",
+    "demoNotice": "Test mode active (connect your Google Sheets URL in content/site.json).",
+    "privacyNote": "Your details are only used to contact you about the kindergarten and are never shared."
+  },
+  "location": {
+    "eyebrow": "Find Us",
+    "title": "Location, Hours & Contact",
+    "addressLabel": "Address",
+    "hoursLabel": "Opening Hours",
+    "hoursLines": [
+      "Sunday to Thursday: 07:30 - 16:30",
+      "Friday & Saturday: Closed"
+    ],
+    "phoneLabel": "Phone",
+    "openInMaps": "Open in Google Maps",
+    "whatsappCta": "Chat on WhatsApp"
+  },
+  "whatsappPrefill": "Hi! I'd love to hear more about Little Stars Kindergarten and schedule a visit.",
+  "footer": {
+    "tagline": "A warm, family-style kindergarten in Kiryat Gat.",
+    "rights": "All rights reserved."
+  }
+}

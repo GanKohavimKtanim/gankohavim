@@ -1,0 +1,411 @@
+#!/usr/bin/env python3
+"""
+Zero-dependency static site generator for the trilingual (HE / EN / RU)
+kindergarten landing page.
+
+Usage:
+    python3 build.py
+    SITE_URL=https://my-domain.co.il python3 build.py
+
+Outputs a portable static website into ./dist/
+"""
+
+from __future__ import annotations
+
+import datetime
+import html
+import json
+import os
+import shutil
+import urllib.parse
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+CONTENT_DIR = ROOT / "content"
+SRC_DIR = ROOT / "src"
+DIST_DIR = ROOT / "dist"
+
+LANGUAGES = ["he", "en", "ru"]
+
+ABOUT_ICON_FILES = {
+    "heart": "images/icons/heart.png",
+    "utensils": "images/icons/apple.png",
+    "sun": "images/icons/slide.png",
+    "globe": "images/icons/rainbow.png",
+    "music": "images/icons/music.png",
+    "balloons": "images/icons/balloons.png",
+    "ministry": "images/icons/ministry.svg",
+    "camera": "images/icons/camera.svg",
+}
+
+SCHEDULE_ICON_FILES = [
+    "images/icons/house.png",
+    "images/icons/apple.png",
+    "images/icons/art.png",
+    "images/icons/slide.png",
+    "images/icons/apple.png",
+    "images/icons/cloud.png",
+    "images/icons/blocks.png",
+]
+
+
+def load_json(path: Path) -> dict:
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def esc(value: str) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def route_path(lang: str, default_lang: str) -> str:
+    return "/" if lang == default_lang else f"/{lang}/"
+
+
+def relative_lang_href(current_lang: str, target_lang: str, default_lang: str) -> str:
+    """Use relative links so the site works both on a custom domain and local preview."""
+    if current_lang == default_lang:
+        return "./" if target_lang == default_lang else f"./{target_lang}/"
+    return "../" if target_lang == default_lang else f"../{target_lang}/"
+
+
+def build_json_ld(site: dict, t: dict, canonical_url: str, site_url: str) -> str:
+    lang = t["lang"]
+    names = site["names"]
+    primary_name = names.get(lang, names["he"])
+    alternate_names = [v for k, v in names.items() if v != primary_name]
+
+    same_as = [
+        url
+        for url in [
+            site["contact"].get("googleMapsProfileUrl", ""),
+            site.get("social", {}).get("facebook", ""),
+            site.get("social", {}).get("instagram", ""),
+        ]
+        if url
+    ]
+
+    data = {
+        "@context": "https://schema.org",
+        "@type": ["ChildCare", "Preschool", "LocalBusiness"],
+        "name": primary_name,
+        "alternateName": alternate_names,
+        "description": t["seo"]["description"],
+        "url": canonical_url,
+        "image": f"{site_url}/{site['images']['ogImage']}",
+        "telephone": site["contact"]["phoneHref"],
+        "email": site["contact"].get("email", ""),
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": site["contact"]["address"].get(lang, ""),
+            "addressLocality": site["contact"].get("city", ""),
+            "postalCode": site["contact"].get("postalCode", ""),
+            "addressCountry": site["contact"].get("country", "IL"),
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": site["contact"]["geo"]["lat"],
+            "longitude": site["contact"]["geo"]["lng"],
+        },
+        "availableLanguage": ["Hebrew", "English", "Russian"],
+        "sameAs": same_as,
+    }
+    return json.dumps(data, ensure_ascii=False, indent=2)
+
+
+def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str, site_url: str, form_endpoint: str) -> str:
+    t = all_langs[lang]
+    default_lang = site.get("defaultLang", "he")
+    asset_prefix = "./" if lang == default_lang else "../"
+
+    url_he = f"{site_url}{route_path('he', default_lang)}"
+    url_en = f"{site_url}{route_path('en', default_lang)}"
+    url_ru = f"{site_url}{route_path('ru', default_lang)}"
+    canonical_url = f"{site_url}{route_path(lang, default_lang)}"
+    og_image_url = f"{site_url}/{site['images']['ogImage']}"
+
+    brand_name = site["names"].get(lang, site["names"]["he"])
+    wa_text = urllib.parse.quote(t.get("whatsappPrefill", ""))
+    whatsapp_url = f"https://wa.me/{site['contact']['whatsappNumber']}?text={wa_text}"
+
+    # Language switcher pills
+    switcher_parts = []
+    for code in LANGUAGES:
+        active_cls = " active" if code == lang else ""
+        aria_cur = ' aria-current="page"' if code == lang else ""
+        href = relative_lang_href(lang, code, default_lang)
+        short_label = esc(all_langs[code]["shortLabel"])
+        full_label = esc(all_langs[code]["label"])
+        switcher_parts.append(
+            f'<a href="{href}" class="lang-pill{active_cls}" data-lang="{code}" title="{full_label}"{aria_cur}>{short_label}</a>'
+        )
+    lang_switcher_html = "\n          ".join(switcher_parts)
+
+    # Hero quick visual highlights (with watercolor icons, no boring text dump)
+    facts_html = "\n            ".join(
+        f'<span class="hero-tag">'
+        f'<img src="{asset_prefix}images/icons/{esc(f.get("icon", "star"))}.png" alt="" width="28" height="28" />'
+        f'<span>{esc(f["value"])}</span>'
+        f'</span>'
+        for f in t["hero"]["facts"]
+    )
+
+    # About milestones (12 years, 4 core team, 3 languages)
+    milestones_html = "\n          ".join(
+        f'<div class="milestone-item">'
+        f'<img src="{asset_prefix}images/icons/{esc(m["icon"])}.png" alt="" width="48" height="48" loading="lazy" />'
+        f'<strong class="milestone-num">{esc(m["number"])}</strong>'
+        f'<span class="milestone-label">{esc(m["label"])}</span>'
+        f'</div>'
+        for m in t["about"].get("milestones", [])
+    )
+
+    # Age groups progression (4 groups split by age)
+    groups_html = "\n          ".join(
+        f'<div class="age-group-step">'
+        f'<img src="{asset_prefix}images/icons/{esc(g["icon"])}.png" alt="" width="54" height="54" loading="lazy" />'
+        f'<h3>{esc(g["name"])}</h3>'
+        f'<p>{esc(g["desc"])}</p>'
+        f'</div>'
+        for g in t["about"].get("groups", [])
+    )
+
+    # About highlights (watercolor illustrated icons)
+    highlights_html = "\n          ".join(
+        f'<article class="about-card">'
+        f'<div class="about-icon" aria-hidden="true">'
+        f'<img src="{asset_prefix}{ABOUT_ICON_FILES.get(h.get("icon", ""), "images/icons/star.png")}" alt="" width="68" height="68" loading="lazy" />'
+        f'</div>'
+        f'<div class="about-card-body"><h3>{esc(h["title"])}</h3><p>{esc(h["text"])}</p></div>'
+        f'</article>'
+        for h in t["about"]["highlights"]
+    )
+
+    # Daily routine (gentle rhythm rows with watercolor icons)
+    schedule_html = "\n          ".join(
+        f'<li class="rhythm-item">'
+        f'<img class="rhythm-icon" src="{asset_prefix}{SCHEDULE_ICON_FILES[idx % len(SCHEDULE_ICON_FILES)]}" alt="" width="48" height="48" loading="lazy" />'
+        f'<span class="rhythm-time" dir="ltr">{esc(item["time"])}</span>'
+        f'<div class="rhythm-body"><h3>{esc(item["title"])}</h3><p>{esc(item["desc"])}</p></div>'
+        f'</li>'
+        for idx, item in enumerate(t["schedule"]["items"])
+    )
+
+    # Gallery
+    captions = t["gallery"]["captions"]
+    gallery_html = "\n          ".join(
+        f'<figure class="gallery-card" tabindex="0">'
+        f'<img src="{asset_prefix}{esc(photo["src"])}" alt="{esc(captions.get(photo["key"], brand_name))}" loading="lazy" width="600" height="450" />'
+        f'<figcaption>{esc(captions.get(photo["key"], ""))}</figcaption>'
+        f'</figure>'
+        for photo in site["images"]["gallery"]
+    )
+
+    # Reviews
+    reviews_html = "\n          ".join(
+        f'<article class="review-card">'
+        f'<p class="review-quote">“{esc(r["quote"])}”</p>'
+        f'<div class="review-author"><strong>{esc(r["author"])}</strong><span>{esc(r["meta"])}</span></div>'
+        f'</article>'
+        for r in t["reviews"]["items"]
+    )
+
+    # Form options
+    start_date_options_html = "\n                ".join(
+        f'<option value="{esc(opt)}">{esc(opt)}</option>'
+        for opt in t["form"]["startDateOptions"]
+    )
+    contact_pref_html = "\n                ".join(
+        f'<label class="radio-pill">'
+        f'<input type="radio" name="contactPref" value="{esc(opt)}"{" checked" if idx == 0 else ""} />'
+        f'<span>{esc(opt)}</span></label>'
+        for idx, opt in enumerate(t["form"]["contactPrefOptions"])
+    )
+
+    # Hours list
+    hours_html = "\n                ".join(
+        f"<li>{esc(line)}</li>" for line in t["location"]["hoursLines"]
+    )
+
+    brand = site["brand"]
+    demo_mode = "true" if (not form_endpoint or site["form"].get("demoMode", False)) else "false"
+
+    replacements = {
+        "{{lang}}": esc(lang),
+        "{{dir}}": esc(t["dir"]),
+        "{{locale}}": esc(t["locale"]),
+        "{{seo_title}}": esc(t["seo"]["title"]),
+        "{{seo_description}}": esc(t["seo"]["description"]),
+        "{{seo_keywords}}": esc(t["seo"]["keywords"]),
+        "{{canonical_url}}": esc(canonical_url),
+        "{{url_he}}": esc(url_he),
+        "{{url_en}}": esc(url_en),
+        "{{url_ru}}": esc(url_ru),
+        "{{og_image_url}}": esc(og_image_url),
+        "{{brand_name}}": esc(brand_name),
+        "{{asset_prefix}}": asset_prefix,
+        "{{logo_src}}": esc(site["images"]["logo"]),
+        "{{hero_image_src}}": esc(site["images"]["hero"]),
+        "{{color_primary}}": esc(brand["primaryColor"]),
+        "{{color_primary_dark}}": esc(brand["primaryDark"]),
+        "{{color_secondary}}": esc(brand["secondaryColor"]),
+        "{{color_accent}}": esc(brand["accentColor"]),
+        "{{color_sage}}": esc(brand["sageColor"]),
+        "{{color_bg_warm}}": esc(brand["bgWarm"]),
+        "{{color_bg_soft}}": esc(brand["bgSoft"]),
+        "{{json_ld}}": build_json_ld(site, t, canonical_url, site_url),
+        "{{nav_about}}": esc(t["nav"]["about"]),
+        "{{nav_schedule}}": esc(t["nav"]["schedule"]),
+        "{{nav_gallery}}": esc(t["nav"]["gallery"]),
+        "{{nav_reviews}}": esc(t["nav"]["reviews"]),
+        "{{nav_location}}": esc(t["nav"]["location"]),
+        "{{nav_cta}}": esc(t["nav"]["cta"]),
+        "{{lang_switcher_html}}": lang_switcher_html,
+        "{{hero_badge}}": esc(t["hero"]["badge"]),
+        "{{hero_headline}}": esc(t["hero"]["headline"]),
+        "{{hero_subheadline}}": esc(t["hero"]["subheadline"]),
+        "{{hero_primary_cta}}": esc(t["hero"]["primaryCta"]),
+        "{{hero_secondary_cta}}": esc(t["hero"]["secondaryCta"]),
+        "{{whatsapp_url}}": esc(whatsapp_url),
+        "{{hero_facts_html}}": facts_html,
+        "{{about_eyebrow}}": esc(t["about"]["eyebrow"]),
+        "{{about_title}}": esc(t["about"]["title"]),
+        "{{about_lead}}": esc(t["about"]["lead"]),
+        "{{about_milestones_html}}": milestones_html,
+        "{{about_groups_title}}": esc(t["about"].get("groupsTitle", "")),
+        "{{about_groups_subtitle}}": esc(t["about"].get("groupsSubtitle", "")),
+        "{{about_groups_html}}": groups_html,
+        "{{about_highlights_html}}": highlights_html,
+        "{{schedule_eyebrow}}": esc(t["schedule"]["eyebrow"]),
+        "{{schedule_title}}": esc(t["schedule"]["title"]),
+        "{{schedule_subtitle}}": esc(t["schedule"]["subtitle"]),
+        "{{schedule_items_html}}": schedule_html,
+        "{{gallery_eyebrow}}": esc(t["gallery"]["eyebrow"]),
+        "{{gallery_title}}": esc(t["gallery"]["title"]),
+        "{{gallery_subtitle}}": esc(t["gallery"]["subtitle"]),
+        "{{gallery_items_html}}": gallery_html,
+        "{{reviews_eyebrow}}": esc(t["reviews"]["eyebrow"]),
+        "{{reviews_title}}": esc(t["reviews"]["title"]),
+        "{{reviews_rating_label}}": esc(t["reviews"]["ratingLabel"]),
+        "{{reviews_items_html}}": reviews_html,
+        "{{reviews_google_cta}}": esc(t["reviews"]["googleCta"]),
+        "{{reviews_leave_cta}}": esc(t["reviews"]["leaveReviewCta"]),
+        "{{google_maps_profile_url}}": esc(site["contact"]["googleMapsProfileUrl"]),
+        "{{google_review_url}}": esc(site["contact"]["googleReviewUrl"]),
+        "{{form_eyebrow}}": esc(t["form"]["eyebrow"]),
+        "{{form_title}}": esc(t["form"]["title"]),
+        "{{form_subtitle}}": esc(t["form"]["subtitle"]),
+        "{{form_endpoint}}": esc(form_endpoint),
+        "{{form_demo_mode}}": demo_mode,
+        "{{form_submitting}}": esc(t["form"]["submitting"]),
+        "{{form_submit}}": esc(t["form"]["submit"]),
+        "{{form_error_message}}": esc(t["form"]["errorMessage"]),
+        "{{form_parent_name}}": esc(t["form"]["parentName"]),
+        "{{form_parent_name_ph}}": esc(t["form"]["parentNamePlaceholder"]),
+        "{{form_phone}}": esc(t["form"]["phone"]),
+        "{{form_phone_ph}}": esc(t["form"]["phonePlaceholder"]),
+        "{{form_child_age}}": esc(t["form"]["childAge"]),
+        "{{form_child_age_ph}}": esc(t["form"]["childAgePlaceholder"]),
+        "{{form_start_date}}": esc(t["form"]["startDate"]),
+        "{{form_start_date_options}}": start_date_options_html,
+        "{{form_contact_pref}}": esc(t["form"]["contactPref"]),
+        "{{form_contact_pref_options}}": contact_pref_html,
+        "{{form_notes}}": esc(t["form"]["notes"]),
+        "{{form_notes_ph}}": esc(t["form"]["notesPlaceholder"]),
+        "{{form_privacy_note}}": esc(t["form"]["privacyNote"]),
+        "{{form_success_title}}": esc(t["form"]["successTitle"]),
+        "{{form_success_message}}": esc(t["form"]["successMessage"]),
+        "{{form_demo_notice}}": esc(t["form"]["demoNotice"]),
+        "{{location_eyebrow}}": esc(t["location"]["eyebrow"]),
+        "{{location_title}}": esc(t["location"]["title"]),
+        "{{location_address_label}}": esc(t["location"]["addressLabel"]),
+        "{{contact_address}}": esc(site["contact"]["address"].get(lang, "")),
+        "{{location_hours_label}}": esc(t["location"]["hoursLabel"]),
+        "{{location_hours_html}}": hours_html,
+        "{{location_phone_label}}": esc(t["location"]["phoneLabel"]),
+        "{{phone_href}}": esc(site["contact"]["phoneHref"]),
+        "{{phone_display}}": esc(site["contact"]["phoneDisplay"]),
+        "{{location_open_maps}}": esc(t["location"]["openInMaps"]),
+        "{{location_whatsapp_cta}}": esc(t["location"]["whatsappCta"]),
+        "{{google_maps_embed_url}}": esc(site["contact"]["googleMapsEmbedUrl"]),
+        "{{footer_tagline}}": esc(t["footer"]["tagline"]),
+        "{{footer_rights}}": esc(t["footer"]["rights"]),
+        "{{year}}": str(datetime.date.today().year),
+    }
+
+    output = template
+    for key, value in replacements.items():
+        output = output.replace(key, value)
+    return output
+
+
+def build_sitemap(site_url: str, default_lang: str) -> str:
+    today = datetime.date.today().isoformat()
+    urls = {lang: f"{site_url}{route_path(lang, default_lang)}" for lang in LANGUAGES}
+    entries = []
+    for lang in LANGUAGES:
+        alternates = "\n".join(
+            f'    <xhtml:link rel="alternate" hreflang="{alt}" href="{urls[alt]}" />'
+            for alt in LANGUAGES
+        )
+        alternates += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{urls[default_lang]}" />'
+        entries.append(
+            f"  <url>\n"
+            f"    <loc>{urls[lang]}</loc>\n"
+            f"    <lastmod>{today}</lastmod>\n"
+            f"{alternates}\n"
+            f"  </url>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "\n".join(entries)
+        + "\n</urlset>\n"
+    )
+
+
+def build_robots(site_url: str) -> str:
+    return f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n"
+
+
+def main() -> None:
+    site = load_json(CONTENT_DIR / "site.json")
+    all_langs = {lang: load_json(CONTENT_DIR / f"{lang}.json") for lang in LANGUAGES}
+    template = (SRC_DIR / "template.html").read_text(encoding="utf-8")
+
+    site_url = os.environ.get("SITE_URL", site["siteUrl"]).rstrip("/")
+    form_endpoint = os.environ.get("FORM_ENDPOINT", site["form"].get("appsScriptUrl", "")).strip()
+    default_lang = site.get("defaultLang", "he")
+
+    # Clean and recreate dist/
+    if DIST_DIR.exists():
+        shutil.rmtree(DIST_DIR)
+    DIST_DIR.mkdir(parents=True)
+
+    # Copy static assets
+    shutil.copy2(SRC_DIR / "styles.css", DIST_DIR / "styles.css")
+    shutil.copy2(SRC_DIR / "main.js", DIST_DIR / "main.js")
+    if (SRC_DIR / "images").exists():
+        shutil.copytree(SRC_DIR / "images", DIST_DIR / "images")
+
+    # Render each language route
+    for lang in LANGUAGES:
+        rendered = render_page(template, site, all_langs, lang, site_url, form_endpoint)
+        out_dir = DIST_DIR if lang == default_lang else DIST_DIR / lang
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(rendered, encoding="utf-8")
+
+    # Write SEO files
+    (DIST_DIR / "sitemap.xml").write_text(build_sitemap(site_url, default_lang), encoding="utf-8")
+    (DIST_DIR / "robots.txt").write_text(build_robots(site_url), encoding="utf-8")
+
+    print(f"Built trilingual static site -> {DIST_DIR}")
+    print(f"  - {DIST_DIR / 'index.html'} (he - default)")
+    print(f"  - {DIST_DIR / 'en' / 'index.html'} (en)")
+    print(f"  - {DIST_DIR / 'ru' / 'index.html'} (ru)")
+    print(f"  - {DIST_DIR / 'sitemap.xml'} & robots.txt (SITE_URL={site_url})")
+
+
+if __name__ == "__main__":
+    main()

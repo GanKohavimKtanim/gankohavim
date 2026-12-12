@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <rect width="600" height="450" fill="#FFF2DF"/>
+  <circle cx="510" cy="90" r="55" fill="#FCE0A6" opacity="0.7"/>
+  <!-- Soft Wooden Blocks & Arch Rainbow -->
+  <path d="M180 330 A120 120 0 0 1 420 330" fill="none" stroke="#E0876A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M210 330 A90 90 0 0 1 390 330" fill="none" stroke="#F4C97A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M240 330 A60 60 0 0 1 360 330" fill="none" stroke="#8EB89D" stroke-width="26" stroke-linecap="round"/>
+  <rect x="110" y="340" width="380" height="16" rx="8" fill="#E8D2B8"/>
+</svg>

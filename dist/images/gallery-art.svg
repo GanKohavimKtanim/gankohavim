@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <rect width="600" height="450" fill="#FDF1E8"/>
+  <!-- Watercolor Palette Blobs -->
+  <circle cx="215" cy="230" r="58" fill="#E89276" opacity="0.75"/>
+  <circle cx="305" cy="195" r="54" fill="#F4C97A" opacity="0.8"/>
+  <circle cx="385" cy="245" r="56" fill="#8BB79B" opacity="0.75"/>
+  <circle cx="290" cy="285" r="48" fill="#9BC3D3" opacity="0.7"/>
+</svg>

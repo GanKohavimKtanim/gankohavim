@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <rect width="600" height="450" fill="#FFF6E5"/>
+  <!-- Warm Bowl & Steam -->
+  <path d="M190 235 H410 A110 100 0 0 1 190 235 Z" fill="#E0876A"/>
+  <ellipse cx="300" cy="235" rx="110" ry="18" fill="#F4C97A"/>
+  <path d="M260 195 Q250 170 265 150" fill="none" stroke="#D7BFA8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M300 185 Q290 160 305 140" fill="none" stroke="#D7BFA8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M340 195 Q330 170 345 150" fill="none" stroke="#D7BFA8" stroke-width="5" stroke-linecap="round"/>
+</svg>

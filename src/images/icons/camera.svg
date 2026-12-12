@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <!-- Soft Watercolor-Palette Safety & Cameras Shield -->
+  <path d="M40 12 L62 21 V39 C62 53 52 64 40 69 C28 64 18 53 18 39 V21 Z" fill="#EAF4FA" stroke="#1B3B59" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Simple Friendly Camera Icon Inside -->
+  <rect x="27" y="34" width="19" height="14" rx="3.5" fill="#F4C553" stroke="#1B3B59" stroke-width="2"/>
+  <polygon points="46,38 54,34 54,48 46,44" fill="#9CC7E2" stroke="#1B3B59" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="33.5" cy="41" r="2.2" fill="#1B3B59"/>
+</svg>

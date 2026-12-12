@@ -1,0 +1,79 @@
+{
+  "siteUrl": "https://example-kindergarten.co.il",
+  "defaultLang": "he",
+  "registrationOpenDate": "2027-01-01",
+  "brand": {
+    "primaryColor": "#E2785E",
+    "primaryDark": "#C96147",
+    "secondaryColor": "#1B3B59",
+    "accentColor": "#F4C553",
+    "sageColor": "#7BA87E",
+    "bgWarm": "#FAF8F0",
+    "bgSoft": "#EAF4FA"
+  },
+  "contact": {
+    "phoneDisplay": "050-791-9763",
+    "phoneHref": "+972507919763",
+    "whatsappNumber": "972507919763",
+    "email": "mom-kindergarten@example.com",
+    "address": {
+      "he": "שלמה המלך 25, קרית גת",
+      "en": "25 Shlomo HaMelech St, Kiryat Gat",
+      "ru": "ул. Шломо ха-Мелех 25, Кирьят-Гат"
+    },
+    "city": "Kiryat Gat",
+    "country": "IL",
+    "postalCode": "8200000",
+    "geo": {
+      "lat": 31.61,
+      "lng": 34.7642
+    },
+    "googleMapsEmbedUrl": "https://www.google.com/maps?q=%D7%A9%D7%9C%D7%9E%D7%94+%D7%94%D7%9E%D7%9C%D7%9A+25%2C+%D7%A7%D7%A8%D7%99%D7%AA+%D7%92%D7%AA&z=16&output=embed",
+    "googleMapsProfileUrl": "https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%9C%D7%9E%D7%94+%D7%94%D7%9E%D7%9C%D7%9A+25%2C+%D7%A7%D7%A8%D7%99%D7%AA+%D7%92%D7%AA",
+    "googleReviewUrl": "https://www.google.com/maps/search/?api=1&query=%D7%A9%D7%9C%D7%9E%D7%94+%D7%94%D7%9E%D7%9C%D7%9A+25%2C+%D7%A7%D7%A8%D7%99%D7%AA+%D7%92%D7%AA"
+  },
+  "form": {
+    "appsScriptUrl": "",
+    "demoMode": true
+  },
+  "social": {
+    "facebook": "",
+    "instagram": ""
+  },
+  "names": {
+    "he": "גן כוכבים קטנים",
+    "en": "Little Stars Kindergarten",
+    "ru": "Детский сад «Маленькие звёздочки»"
+  },
+  "images": {
+    "logo": "images/logo.png",
+    "hero": "images/banner.jpg",
+    "ogImage": "images/banner.jpg",
+    "gallery": [
+      {
+        "src": "images/gallery-playroom.svg",
+        "key": "playroom"
+      },
+      {
+        "src": "images/gallery-yard.svg",
+        "key": "yard"
+      },
+      {
+        "src": "images/gallery-art.svg",
+        "key": "art"
+      },
+      {
+        "src": "images/gallery-reading.svg",
+        "key": "reading"
+      },
+      {
+        "src": "images/gallery-meals.svg",
+        "key": "meals"
+      },
+      {
+        "src": "images/gallery-music.svg",
+        "key": "music"
+      }
+    ]
+  }
+}

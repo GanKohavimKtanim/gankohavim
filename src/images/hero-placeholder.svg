@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE7C8"/>
+      <stop offset="100%" stop-color="#FFFDF9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="660" cy="115" r="56" fill="#F2CC8F"/>
+  <circle cx="660" cy="115" r="40" fill="#E07A5F" opacity="0.85"/>
+  <path d="M0 440 Q220 385 430 430 T800 410 L800 600 L0 600 Z" fill="#81B29A" opacity="0.45"/>
+  <path d="M0 480 Q280 445 560 485 T800 470 L800 600 L0 600 Z" fill="#81B29A" opacity="0.75"/>
+  <!-- Cozy Kindergarten House -->
+  <rect x="210" y="250" width="320" height="210" rx="18" fill="#FFFDF9" stroke="#3D405B" stroke-width="5"/>
+  <polygon points="180,260 370,135 560,260" fill="#E07A5F" stroke="#3D405B" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="335" y="345" width="70" height="115" rx="35" fill="#F2CC8F" stroke="#3D405B" stroke-width="4"/>
+  <rect x="245" y="300" width="60" height="60" rx="12" fill="#A8DADC" stroke="#3D405B" stroke-width="4"/>
+  <rect x="435" y="300" width="60" height="60" rx="12" fill="#A8DADC" stroke="#3D405B" stroke-width="4"/>
+  <!-- Decorative Clouds -->
+  <g fill="#FFFFFF" opacity="0.9">
+    <ellipse cx="150" cy="120" rx="52" ry="24"/>
+    <ellipse cx="185" cy="115" rx="38" ry="22"/>
+    <ellipse cx="480" cy="95" rx="46" ry="20"/>
+  </g>
+  <text x="400" y="555" text-anchor="middle" font-family="Rubik, sans-serif" font-size="22" font-weight="600" fill="#3D405B">Hero Photo Placeholder — Replace with Kindergarten Photo</text>
+</svg>
