@@ -371,6 +371,7 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{form_notes}}": esc(t["form"]["notes"]),
         "{{form_notes_ph}}": esc(t["form"]["notesPlaceholder"]),
         "{{form_privacy_note}}": esc(t["form"]["privacyNote"]),
+        "{{form_consent_html}}": t["form"].get("consentHtml", ""),
         "{{form_success_title}}": esc(t["form"]["successTitle"]),
         "{{form_success_message}}": esc(t["form"]["successMessage"]),
         "{{form_demo_notice}}": esc(t["form"]["demoNotice"]),
@@ -389,12 +390,85 @@ def render_page(template: str, site: dict, all_langs: dict[str, dict], lang: str
         "{{footer_tagline}}": esc(t["footer"]["tagline"]),
         "{{footer_rights}}": esc(t["footer"]["rights"]),
         "{{year}}": str(datetime.date.today().year),
+        "{{skip_to_content}}": esc(t["a11y"]["skipToContent"]),
+        "{{a11y_menu_label}}": esc(t["a11y"]["menuLabel"]),
+        "{{a11y_font_inc}}": esc(t["a11y"]["fontInc"]),
+        "{{a11y_font_dec}}": esc(t["a11y"]["fontDec"]),
+        "{{a11y_contrast}}": esc(t["a11y"]["contrast"]),
+        "{{a11y_grayscale}}": esc(t["a11y"]["grayscale"]),
+        "{{a11y_links}}": esc(t["a11y"]["links"]),
+        "{{a11y_readable}}": esc(t["a11y"]["readable"]),
+        "{{a11y_reset}}": esc(t["a11y"]["reset"]),
+        "{{legal_accessibility}}": esc(t["legal"]["accessibilityLabel"]),
+        "{{legal_privacy}}": esc(t["legal"]["privacyLabel"]),
+        "{{legal_terms}}": esc(t["legal"]["termsLabel"]),
     }
 
     output = template
     for key, value in replacements.items():
         output = output.replace(key, value)
     return output
+
+
+def render_legal_page(legal_template: str, site: dict, t: dict, page_key: str, site_url: str) -> str:
+    lang = t["lang"]
+    default_lang = site.get("defaultLang", "he")
+    asset_prefix = "./" if lang == default_lang else "../"
+    brand_name = site["names"].get(lang, site["names"]["he"])
+    brand = site["brand"]
+    page = t["legal"][page_key]
+    canonical_url = f"{site_url}{route_path(lang, default_lang)}{page_key}.html"
+
+    body_parts = []
+    for sec in page.get("sections", []):
+        body_parts.append(f'<h2>{esc(sec["heading"])}</h2>')
+        for p in sec.get("paragraphs", []):
+            body_parts.append(f"<p>{esc(p)}</p>")
+        if sec.get("list"):
+            items = "".join(f"<li>{esc(item)}</li>" for item in sec["list"])
+            body_parts.append(f"<ul>{items}</ul>")
+
+    replacements = {
+        "{{lang}}": esc(lang),
+        "{{dir}}": esc(t["dir"]),
+        "{{page_title}}": esc(page["title"]),
+        "{{page_description}}": esc(page["description"]),
+        "{{canonical_url}}": esc(canonical_url),
+        "{{brand_name}}": esc(brand_name),
+        "{{asset_prefix}}": asset_prefix,
+        "{{logo_src}}": esc(site["images"]["logo"]),
+        "{{color_primary}}": esc(brand["primaryColor"]),
+        "{{color_primary_dark}}": esc(brand["primaryDark"]),
+        "{{color_secondary}}": esc(brand["secondaryColor"]),
+        "{{color_accent}}": esc(brand["accentColor"]),
+        "{{color_sage}}": esc(brand["sageColor"]),
+        "{{color_bg_warm}}": esc(brand["bgWarm"]),
+        "{{color_bg_soft}}": esc(brand["bgSoft"]),
+        "{{back_to_home}}": esc(t["legal"]["backToHome"]),
+        "{{last_updated_label}}": esc(t["legal"]["lastUpdated"]),
+        "{{today_date}}": datetime.date.today().strftime("%d.%m.%Y"),
+        "{{page_body_html}}": "\n        ".join(body_parts),
+        "{{footer_tagline}}": esc(t["footer"]["tagline"]),
+        "{{footer_rights}}": esc(t["footer"]["rights"]),
+        "{{year}}": str(datetime.date.today().year),
+        "{{skip_to_content}}": esc(t["a11y"]["skipToContent"]),
+        "{{a11y_menu_label}}": esc(t["a11y"]["menuLabel"]),
+        "{{a11y_font_inc}}": esc(t["a11y"]["fontInc"]),
+        "{{a11y_font_dec}}": esc(t["a11y"]["fontDec"]),
+        "{{a11y_contrast}}": esc(t["a11y"]["contrast"]),
+        "{{a11y_grayscale}}": esc(t["a11y"]["grayscale"]),
+        "{{a11y_links}}": esc(t["a11y"]["links"]),
+        "{{a11y_readable}}": esc(t["a11y"]["readable"]),
+        "{{a11y_reset}}": esc(t["a11y"]["reset"]),
+        "{{legal_accessibility}}": esc(t["legal"]["accessibilityLabel"]),
+        "{{legal_privacy}}": esc(t["legal"]["privacyLabel"]),
+        "{{legal_terms}}": esc(t["legal"]["termsLabel"]),
+    }
+
+    out = legal_template
+    for k, v in replacements.items():
+        out = out.replace(k, v)
+    return out
 
 
 def build_sitemap(site_url: str, default_lang: str) -> str:
@@ -431,6 +505,7 @@ def main() -> None:
     site = load_json(CONTENT_DIR / "site.json")
     all_langs = {lang: load_json(CONTENT_DIR / f"{lang}.json") for lang in LANGUAGES}
     template = (SRC_DIR / "template.html").read_text(encoding="utf-8")
+    legal_template = (SRC_DIR / "legal-template.html").read_text(encoding="utf-8")
 
     site_url = os.environ.get("SITE_URL", site["siteUrl"]).rstrip("/")
     form_endpoint = os.environ.get("FORM_ENDPOINT", site["form"].get("appsScriptUrl", "")).strip()
@@ -447,12 +522,15 @@ def main() -> None:
     if (SRC_DIR / "images").exists():
         shutil.copytree(SRC_DIR / "images", DIST_DIR / "images")
 
-    # Render each language route
+    # Render each language route + legal pages (accessibility, privacy, terms)
     for lang in LANGUAGES:
         rendered = render_page(template, site, all_langs, lang, site_url, form_endpoint)
         out_dir = DIST_DIR if lang == default_lang else DIST_DIR / lang
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(rendered, encoding="utf-8")
+        for page_key in ("accessibility", "privacy", "terms"):
+            legal_html = render_legal_page(legal_template, site, all_langs[lang], page_key, site_url)
+            (out_dir / f"{page_key}.html").write_text(legal_html, encoding="utf-8")
 
     # Write SEO files
     (DIST_DIR / "sitemap.xml").write_text(build_sitemap(site_url, default_lang), encoding="utf-8")

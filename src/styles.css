@@ -1314,6 +1314,275 @@ a {
   transform: scale(1.06);
 }
 
+/* Skip to Content Link (Keyboard Accessibility IS 5568) */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: 16px;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.65rem 1.15rem;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  inset-block-start: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Consent Checkbox in Form */
+.consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  line-height: 1.45;
+}
+
+.consent-label input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.consent-label a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Footer Legal Links */
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.25rem;
+  font-size: 0.88rem;
+}
+
+.footer-legal-links a {
+  color: #E2ECF5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-legal-links a:hover {
+  color: #FDF0C7;
+}
+
+/* Legal Pages Layout */
+.legal-main {
+  padding-block: clamp(2rem, 5vw, 3.75rem);
+  min-height: 70vh;
+}
+
+.legal-container {
+  max-width: 780px;
+}
+
+.legal-container h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+}
+
+.legal-updated {
+  margin: 0 0 1.75rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.legal-body h2 {
+  margin: 1.75rem 0 0.55rem;
+  font-size: 1.28rem;
+  color: var(--ink);
+}
+
+.legal-body p,
+.legal-body li {
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.legal-body ul {
+  padding-inline-start: 1.35rem;
+}
+
+.legal-body a {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.legal-footer-nav {
+  margin-top: 2.5rem;
+}
+
+.btn-back {
+  padding: 0.45rem 1.05rem;
+  min-height: 40px;
+  font-size: 0.9rem;
+}
+
+/* Built-in Accessibility Toolbar (IS 5568) */
+.a11y-widget {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-start: 20px;
+  z-index: 60;
+}
+
+.a11y-toggle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  background: var(--ink);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(27, 59, 89, 0.28);
+  transition: transform 0.15s ease;
+}
+
+.a11y-toggle:hover {
+  transform: scale(1.06);
+}
+
+.a11y-panel {
+  position: absolute;
+  inset-block-end: 60px;
+  inset-inline-start: 0;
+  width: min(280px, calc(100vw - 32px));
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  padding: 1rem;
+  box-shadow: 0 16px 36px rgba(27, 59, 89, 0.22);
+}
+
+.a11y-panel[hidden] {
+  display: none;
+}
+
+.a11y-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+.a11y-close {
+  background: transparent;
+  border: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.a11y-controls {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.a11y-controls button {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.45rem 0.75rem;
+  border-radius: 10px;
+  border: 1.5px solid #DCE3EA;
+  background: #FAF8F0;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.a11y-controls button:hover,
+.a11y-controls button.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.a11y-controls button.a11y-reset {
+  background: #FDF2CE;
+  border-color: #EBD497;
+  color: #5B3B18;
+}
+
+.a11y-statement-link {
+  display: block;
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* Accessibility Modes */
+html.a11y-contrast body,
+html.a11y-contrast .section,
+html.a11y-contrast .hero,
+html.a11y-contrast .site-header,
+html.a11y-contrast .reg-card,
+html.a11y-contrast .menu-table,
+html.a11y-contrast .menu-day-panel {
+  background: #000000 !important;
+  color: #FFFF00 !important;
+  border-color: #FFFF00 !important;
+}
+
+html.a11y-contrast h1,
+html.a11y-contrast h2,
+html.a11y-contrast h3,
+html.a11y-contrast h4,
+html.a11y-contrast p,
+html.a11y-contrast span,
+html.a11y-contrast label,
+html.a11y-contrast td,
+html.a11y-contrast th,
+html.a11y-contrast li,
+html.a11y-contrast a {
+  color: #FFFF00 !important;
+}
+
+html.a11y-grayscale {
+  filter: grayscale(100%);
+}
+
+html.a11y-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+html.a11y-readable body,
+html.a11y-readable h1,
+html.a11y-readable h2,
+html.a11y-readable h3 {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
 /* Lightbox */
 .lightbox {
   position: fixed;

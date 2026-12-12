@@ -210,6 +210,88 @@
     });
   }
 
+  // 3d. Built-in Accessibility Toolbar (IS 5568)
+  const a11yToggle = document.getElementById("a11y-toggle");
+  const a11yPanel = document.getElementById("a11y-panel");
+  const a11yClose = document.getElementById("a11y-close");
+  const rootEl = document.documentElement;
+
+  let a11yState = {
+    fontScale: 100,
+    contrast: false,
+    grayscale: false,
+    links: false,
+    readable: false,
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem("kg_a11y") || "null");
+    if (saved && typeof saved === "object") {
+      a11yState = Object.assign(a11yState, saved);
+    }
+  } catch (_) {}
+
+  function applyA11y() {
+    rootEl.style.fontSize = a11yState.fontScale + "%";
+    rootEl.classList.toggle("a11y-contrast", !!a11yState.contrast);
+    rootEl.classList.toggle("a11y-grayscale", !!a11yState.grayscale);
+    rootEl.classList.toggle("a11y-links", !!a11yState.links);
+    rootEl.classList.toggle("a11y-readable", !!a11yState.readable);
+    if (a11yPanel) {
+      a11yPanel.querySelectorAll("[data-a11y]").forEach((btn) => {
+        const key = btn.getAttribute("data-a11y");
+        if (key === "contrast") btn.classList.toggle("active", !!a11yState.contrast);
+        if (key === "grayscale") btn.classList.toggle("active", !!a11yState.grayscale);
+        if (key === "links") btn.classList.toggle("active", !!a11yState.links);
+        if (key === "readable-font") btn.classList.toggle("active", !!a11yState.readable);
+      });
+    }
+    try {
+      localStorage.setItem("kg_a11y", JSON.stringify(a11yState));
+    } catch (_) {}
+  }
+
+  applyA11y();
+
+  if (a11yToggle && a11yPanel) {
+    a11yToggle.addEventListener("click", () => {
+      const opening = a11yPanel.hidden;
+      a11yPanel.hidden = !opening;
+      a11yToggle.setAttribute("aria-expanded", String(opening));
+    });
+
+    if (a11yClose) {
+      a11yClose.addEventListener("click", () => {
+        a11yPanel.hidden = true;
+        a11yToggle.setAttribute("aria-expanded", "false");
+        a11yToggle.focus();
+      });
+    }
+
+    a11yPanel.querySelectorAll("[data-a11y]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const action = btn.getAttribute("data-a11y");
+        if (action === "font-inc") a11yState.fontScale = Math.min(150, a11yState.fontScale + 10);
+        else if (action === "font-dec") a11yState.fontScale = Math.max(90, a11yState.fontScale - 10);
+        else if (action === "contrast") a11yState.contrast = !a11yState.contrast;
+        else if (action === "grayscale") a11yState.grayscale = !a11yState.grayscale;
+        else if (action === "links") a11yState.links = !a11yState.links;
+        else if (action === "readable-font") a11yState.readable = !a11yState.readable;
+        else if (action === "reset") {
+          a11yState = { fontScale: 100, contrast: false, grayscale: false, links: false, readable: false };
+        }
+        applyA11y();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !a11yPanel.hidden) {
+        a11yPanel.hidden = true;
+        a11yToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   // 4. Lead Form -> Google Sheets (Google Apps Script Web App)
   const form = document.getElementById("lead-form");
   const formSuccess = document.getElementById("form-success");

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{page_title}} | {{brand_name}}</title>
+  <meta name="description" content="{{page_description}}" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="{{canonical_url}}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&family=Varela+Round&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="{{asset_prefix}}{{logo_src}}" />
+  <link rel="stylesheet" href="{{asset_prefix}}styles.css" />
+  <style>
+    :root {
+      --primary: {{color_primary}};
+      --primary-dark: {{color_primary_dark}};
+      --ink: {{color_secondary}};
+      --honey: {{color_accent}};
+      --sage: {{color_sage}};
+      --cream: {{color_bg_warm}};
+      --sky: {{color_bg_soft}};
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">{{skip_to_content}}</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" aria-label="{{brand_name}}">
+        <img src="{{asset_prefix}}{{logo_src}}" alt="{{brand_name}}" class="brand-logo" width="44" height="44" />
+        <span class="brand-name">{{brand_name}}</span>
+      </a>
+
+      <div class="header-actions">
+        <a href="./" class="btn btn-outline btn-back">{{back_to_home}}</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="legal-main">
+    <div class="container legal-container">
+      <h1>{{page_title}}</h1>
+      <p class="legal-updated">{{last_updated_label}}: {{today_date}}</p>
+      <div class="legal-body">
+        {{page_body_html}}
+      </div>
+      <div class="legal-footer-nav">
+        <a href="./" class="btn btn-primary">{{back_to_home}}</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="{{asset_prefix}}{{logo_src}}" alt="{{brand_name}}" width="38" height="38" />
+        <div>
+          <strong>{{brand_name}}</strong>
+          <span>{{footer_tagline}}</span>
+        </div>
+      </div>
+      <div class="footer-right">
+        <nav class="footer-legal-links" aria-label="Legal">
+          <a href="accessibility.html">{{legal_accessibility}}</a>
+          <a href="privacy.html">{{legal_privacy}}</a>
+          <a href="terms.html">{{legal_terms}}</a>
+        </nav>
+        <span class="copyright">© {{year}} {{brand_name}}. {{footer_rights}}</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Built-in Accessibility Toolbar (IS 5568) -->
+  <div class="a11y-widget" id="a11y-widget">
+    <button type="button" class="a11y-toggle" id="a11y-toggle" aria-label="{{a11y_menu_label}}" aria-expanded="false" aria-controls="a11y-panel">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+        <circle cx="12" cy="4.5" r="2"/>
+        <path d="M19 8.5h-5.2v4.3l2.7 5.7-1.8.8-2.7-5.5-2.7 5.5-1.8-.8 2.7-5.7V8.5H5v-2h14v2z"/>
+      </svg>
+    </button>
+    <div class="a11y-panel" id="a11y-panel" hidden role="dialog" aria-label="{{a11y_menu_label}}">
+      <div class="a11y-panel-head">
+        <strong>{{a11y_menu_label}}</strong>
+        <button type="button" class="a11y-close" id="a11y-close" aria-label="Close">×</button>
+      </div>
+      <div class="a11y-controls">
+        <button type="button" data-a11y="font-inc">{{a11y_font_inc}}</button>
+        <button type="button" data-a11y="font-dec">{{a11y_font_dec}}</button>
+        <button type="button" data-a11y="contrast">{{a11y_contrast}}</button>
+        <button type="button" data-a11y="grayscale">{{a11y_grayscale}}</button>
+        <button type="button" data-a11y="links">{{a11y_links}}</button>
+        <button type="button" data-a11y="readable-font">{{a11y_readable}}</button>
+        <button type="button" data-a11y="reset" class="a11y-reset">{{a11y_reset}}</button>
+      </div>
+      <a href="accessibility.html" class="a11y-statement-link">{{legal_accessibility}}</a>
+    </div>
+  </div>
+
+  <script src="{{asset_prefix}}main.js" defer></script>
+</body>
+</html>

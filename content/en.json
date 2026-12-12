@@ -217,7 +217,8 @@
     "successMessage": "We'll be in touch soon to set up a visit at the kindergarten.",
     "errorMessage": "Something went wrong sending the form. Feel free to message us on WhatsApp or call directly.",
     "demoNotice": "Test mode active (connect your Google Sheets URL in content/site.json).",
-    "privacyNote": "Your details are only used to contact you about the kindergarten and are never shared."
+    "consentHtml": "I have read and agree to the <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Terms of Use</a> and <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>, and voluntarily submit my details so you can contact me.",
+    "privacyNote": "Providing your details is completely voluntary. They are used only to contact you about the kindergarten and are never shared."
   },
   "location": {
     "eyebrow": "Find Us",
@@ -236,5 +237,139 @@
   "footer": {
     "tagline": "A warm, family-style kindergarten in Kiryat Gat.",
     "rights": "All rights reserved."
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "menuLabel": "Accessibility Menu",
+    "fontInc": "Increase Text (+)",
+    "fontDec": "Decrease Text (-)",
+    "contrast": "High Contrast",
+    "grayscale": "Grayscale",
+    "links": "Highlight Links",
+    "readable": "Readable Font",
+    "reset": "Reset Settings"
+  },
+  "legal": {
+    "backToHome": "Back to Home",
+    "lastUpdated": "Last updated",
+    "accessibilityLabel": "Accessibility Statement",
+    "privacyLabel": "Privacy Policy",
+    "termsLabel": "Terms of Use",
+    "accessibility": {
+      "title": "Accessibility Statement",
+      "description": "Accessibility statement for Little Stars Kindergarten website in accordance with Israeli Standard IS 5568.",
+      "sections": [
+        {
+          "heading": "Our Commitment to Accessibility",
+          "paragraphs": [
+            "Little Stars Kindergarten is committed to providing an equal, respectful, and accessible experience for all parents and visitors, including people with disabilities.",
+            "This website has been designed and adapted in accordance with Israeli Standard IS 5568 for Web Content Accessibility (Level AA, aligned with WCAG 2.0/2.1)."
+          ]
+        },
+        {
+          "heading": "Accessibility Features Implemented",
+          "list": [
+            "Full keyboard-only navigation (Tab, Shift+Tab, Enter, Esc) and a Skip to Main Content link.",
+            "Clear semantic heading hierarchy and ARIA labels for screen readers.",
+            "Built-in Accessibility Menu offering text resizing, high contrast, grayscale, link underlining, and a readable standard font.",
+            "Alternative text (Alt) descriptions for images and responsive mobile-friendly design.",
+            "Clear color contrast and properly labeled accessible forms."
+          ]
+        },
+        {
+          "heading": "Physical Accessibility",
+          "paragraphs": [
+            "The kindergarten is located at 25 Shlomo HaMelech St, Kiryat Gat. If you require any physical assistance or special arrangements when visiting, please call us in advance and we will gladly help."
+          ]
+        },
+        {
+          "heading": "Accessibility Contact",
+          "paragraphs": [
+            "Despite our efforts to keep every page accessible, some areas may still need improvement. If you encounter any accessibility barrier on the website or at the kindergarten, please reach out and we will address it promptly:"
+          ],
+          "list": [
+            "Accessibility Coordinator: Little Stars Kindergarten Management",
+            "Phone & WhatsApp: 050-791-9763",
+            "Address: 25 Shlomo HaMelech St, Kiryat Gat"
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "Privacy policy for Little Stars Kindergarten in accordance with Israel's Privacy Protection Law (including Amendment 13).",
+      "sections": [
+        {
+          "heading": "Overview",
+          "paragraphs": [
+            "This Privacy Policy explains how Little Stars Kindergarten (25 Shlomo HaMelech St, Kiryat Gat) collects, stores, and uses personal information submitted through this website, in compliance with Israel's Privacy Protection Law, 1981 (including Amendment 13)."
+          ]
+        },
+        {
+          "heading": "Information We Collect",
+          "paragraphs": [
+            "You can browse this site without registering. The only personal details we collect are those you voluntarily enter in the visit/registration form: parent's name, phone number, child's age, desired start date, preferred contact method, and optional notes.",
+            "You are under no legal obligation to provide any personal details on this website. If you prefer not to use the form, you can always call us directly at 050-791-9763."
+          ]
+        },
+        {
+          "heading": "How We Use Your Information",
+          "paragraphs": [
+            "Your details are used solely to respond to your inquiry, answer questions, and coordinate a visit or registration at Little Stars Kindergarten. We never sell, rent, or share your details with marketers, and we do not send unsolicited promotional messages."
+          ]
+        },
+        {
+          "heading": "Third-Party Services & Cookies",
+          "list": [
+            "Inquiry storage: Form submissions are stored securely using Google services (Google Sheets / Google Apps Script) strictly for managing kindergarten inquiries.",
+            "Maps & fonts: The site embeds Google Maps for directions and loads fonts from Google Fonts.",
+            "Cookies & tracking: We do not run advertising pixels or third-party behavioral trackers. Local browser storage (localStorage) is used strictly to remember your chosen language and accessibility settings."
+          ]
+        },
+        {
+          "heading": "Your Privacy Rights",
+          "paragraphs": [
+            "Under Israeli privacy law, you have the right to access, correct, or request deletion of your personal details at any time. To make a request, please contact us at 050-791-9763 and we will handle it promptly."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "description": "Terms of Use for the Little Stars Kindergarten website in Kiryat Gat.",
+      "sections": [
+        {
+          "heading": "General",
+          "paragraphs": [
+            "Use of the Little Stars Kindergarten website is subject to these Terms of Use. By browsing this website or submitting the contact form, you agree to these terms."
+          ]
+        },
+        {
+          "heading": "Informational Nature & Registration Inquiries",
+          "paragraphs": [
+            "This website provides general information about Little Stars Kindergarten, its activities, weekly menu, daily routine, and contact options. Submitting the registration form is a request for a visit or availability check only and does not create a binding enrollment contract or guarantee a spot. Actual enrollment is completed in person with a signed kindergarten agreement.",
+            "Opening hours, weekly meals, enrichment classes, and schedules may be updated from time to time according to the kindergarten's needs and calendar."
+          ]
+        },
+        {
+          "heading": "Intellectual Property",
+          "paragraphs": [
+            "All content on this website, including the logo, illustrations, photos, design, and text, belongs to Little Stars Kindergarten and may not be copied or used commercially without prior written permission."
+          ]
+        },
+        {
+          "heading": "External Links & Liability",
+          "paragraphs": [
+            "The site contains links to external services such as WhatsApp and Google Maps. Little Stars Kindergarten is not responsible for the availability or policies of third-party services. While we strive to keep all information accurate, occasional typos or temporary updates may occur."
+          ]
+        },
+        {
+          "heading": "Governing Law",
+          "paragraphs": [
+            "These Terms of Use and your use of this website are governed exclusively by the laws of the State of Israel, and the competent courts in Israel shall have exclusive jurisdiction."
+          ]
+        }
+      ]
+    }
   }
 }

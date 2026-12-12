@@ -87,6 +87,8 @@
   </script>
 </head>
 <body>
+  <a href="#top" class="skip-link">Skip to main content</a>
+
   <!-- Warm Enrollment Ribbon -->
   <div class="enrollment-ribbon">
     <div class="container ribbon-inner">
@@ -189,13 +191,20 @@
                   <label for="notes">Notes or Questions (Optional)</label>
                   <textarea id="notes" name="notes" rows="2" placeholder="Best time to call, or anything you&#x27;d like to ask..."></textarea>
                 </div>
+
+                <div class="field field-full">
+                  <label class="consent-label">
+                    <input type="checkbox" id="legalConsent" name="legalConsent" required />
+                    <span>I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and voluntarily submit my details so you can contact me.</span>
+                  </label>
+                </div>
               </div>
 
               <button type="submit" class="btn btn-primary btn-block" id="form-submit-btn">
                 Send Details
               </button>
 
-              <p class="privacy-note">Your details are only used to contact you about the kindergarten and are never shared.</p>
+              <p class="privacy-note">Providing your details is completely voluntary. They are used only to contact you about the kindergarten and are never shared.</p>
               <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             </form>
 
@@ -461,6 +470,11 @@
           <a href="../en/" class="lang-pill active" data-lang="en" title="English" aria-current="page">EN</a>
           <a href="../ru/" class="lang-pill" data-lang="ru" title="Русский">RU</a>
         </div>
+        <nav class="footer-legal-links" aria-label="Legal">
+          <a href="accessibility.html">Accessibility Statement</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </nav>
         <span class="copyright">© 2026 Little Stars Kindergarten. All rights reserved.</span>
       </div>
     </div>
@@ -472,6 +486,32 @@
       <path d="M16.01 3C8.84 3 3 8.82 3 15.98c0 2.29.6 4.53 1.74 6.5L3 29l6.72-1.76a13 13 0 0 0 6.29 1.61h.01c7.17 0 13-5.82 13-12.98C29.02 8.82 23.18 3 16.01 3zm7.58 18.39c-.32.9-1.88 1.72-2.61 1.83-.67.1-1.52.14-2.46-.16-.57-.18-1.3-.42-2.24-.83-3.94-1.7-6.51-5.67-6.71-5.93-.2-.26-1.6-2.13-1.6-4.07 0-1.94 1.02-2.89 1.38-3.28.36-.39.79-.49 1.05-.49.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.77 1.1 2.67 1.2 2.87.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.51-.59.69-.2.2-.4.41-.17.8.23.39 1.02 1.68 2.19 2.72 1.51 1.34 2.78 1.76 3.17 1.96.39.2.62.16.85-.1.23-.26.98-1.15 1.24-1.54.26-.39.52-.33.88-.2.36.13 2.29 1.08 2.68 1.28.39.2.66.29.75.46.1.16.1.95-.22 1.85z"/>
     </svg>
   </a>
+
+  <!-- Built-in Accessibility Toolbar (IS 5568) -->
+  <div class="a11y-widget" id="a11y-widget">
+    <button type="button" class="a11y-toggle" id="a11y-toggle" aria-label="Accessibility Menu" aria-expanded="false" aria-controls="a11y-panel">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+        <circle cx="12" cy="4.5" r="2"/>
+        <path d="M19 8.5h-5.2v4.3l2.7 5.7-1.8.8-2.7-5.5-2.7 5.5-1.8-.8 2.7-5.7V8.5H5v-2h14v2z"/>
+      </svg>
+    </button>
+    <div class="a11y-panel" id="a11y-panel" hidden role="dialog" aria-label="Accessibility Menu">
+      <div class="a11y-panel-head">
+        <strong>Accessibility Menu</strong>
+        <button type="button" class="a11y-close" id="a11y-close" aria-label="Close">×</button>
+      </div>
+      <div class="a11y-controls">
+        <button type="button" data-a11y="font-inc">Increase Text (+)</button>
+        <button type="button" data-a11y="font-dec">Decrease Text (-)</button>
+        <button type="button" data-a11y="contrast">High Contrast</button>
+        <button type="button" data-a11y="grayscale">Grayscale</button>
+        <button type="button" data-a11y="links">Highlight Links</button>
+        <button type="button" data-a11y="readable-font">Readable Font</button>
+        <button type="button" data-a11y="reset" class="a11y-reset">Reset Settings</button>
+      </div>
+      <a href="accessibility.html" class="a11y-statement-link">Accessibility Statement</a>
+    </div>
+  </div>
 
   <!-- Lightbox Modal for Gallery -->
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo preview">
